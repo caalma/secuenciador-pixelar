@@ -311,6 +311,16 @@ SequencerView.prototype._buildDOM = function (state) {
   this.tag.appendChild(this.tagNombre);
 
   this.element.appendChild(header);
+  // si el menú flotante se sale por la derecha de la ventana, se corre hacia adentro
+  var acomodar = function () {
+    requestAnimationFrame(function () {
+      header.style.marginLeft = '';
+      var sobra = header.getBoundingClientRect().right - document.documentElement.clientWidth + 4;
+      if (sobra > 4) header.style.marginLeft = -sobra + 'px';
+    });
+  };
+  this.element.addEventListener('pointerover', acomodar);
+  this.element.addEventListener('focusin', acomodar);
   this.element.appendChild(canvasDiv);
   this.element.appendChild(this.tag);
   this.element.appendChild(this.controlsDiv);

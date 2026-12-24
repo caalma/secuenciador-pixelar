@@ -37,16 +37,20 @@
 .knob em { font-style: normal; font-size: 10px; }
 .knob em input { width: 46px; font-size: 10px; text-align: center; background: var(--field); color: var(--text); border: 1px solid var(--accent); }
 .tag { display: none; }
-:is(.pista.minimized, body.zen .pista) { flex: 0 1 230px; min-width: 150px; padding: 6px; gap: 4px; }
+/* compacta: el ancho lo define solo la matriz (según ZOOM); etiqueta y menú flotan sobre el borde */
+:is(.pista.minimized, body.zen .pista) { container-type: normal; flex: 0 0 auto; width: max-content; min-width: 40px; max-width: 100%; padding: 7px 4px 4px; gap: 0; border-radius: 8px; }
 :is(.pista.minimized, body.zen .pista) :is(.card-body, .status-line) { display: none; }
-/* etiqueta arriba a la izquierda, fuera de la grilla */
-:is(.pista.minimized, body.zen .pista) .tag { display: flex; order: -1; align-self: flex-start; align-items: center; gap: 6px; height: 18px; padding: 0 7px; font-size: 10px; background: var(--panel-2); border-radius: 5px; cursor: pointer; }
-.tag .dot { width: 6px; height: 6px; }
-/* la cabecera se despliega hacia arriba: su borde inferior queda donde empieza la grilla */
-:is(.pista.minimized, body.zen .pista) header { position: absolute; z-index: 20; left: 0; right: 0; bottom: calc(100% - 28px); padding: 4px; gap: 2px; border-radius: 8px; background: #0d1017f5; border: 1px solid var(--border-soft); opacity: 0; pointer-events: none; }
+:is(.pista.minimized, body.zen .pista) .lienzo { overflow: hidden; align-items: flex-start; justify-content: center; }
+:is(.pista.minimized, body.zen .pista) .lienzo canvas { width: var(--w) !important; max-width: 100% !important; min-width: 0; flex: 0 1 auto; margin: 0; }
+:is(.pista.minimized, body.zen .pista) .tag { display: flex; position: absolute; z-index: 5; top: -12px; left: 6px; max-width: calc(100% - 8px); height: 27px; align-items: center; gap: 6px; padding: 0 7px; font-size: 11px; white-space: nowrap; background: var(--panel-2); border: 1px solid var(--border-soft); border-radius: 7px; cursor: pointer; }
+.tag span { overflow: hidden; text-overflow: ellipsis; }
+.tag .dot { width: 7px; height: 7px; }
+:is(.pista.minimized, body.zen .pista) header { display: none; position: absolute; z-index: 20; left: 0; bottom: calc(100% - 7px); width: max-content; padding: 3px; gap: 2px; border-radius: 8px; background: #0d1017f5; border: 1px solid var(--border-soft); }
 :is(.pista.minimized, body.zen .pista):is(:has(.tag:hover), :has(.tag:focus)) header,
-:is(.pista.minimized, body.zen .pista) header:is(:hover, :focus-within) { opacity: 1; pointer-events: auto; }
-:is(.pista.minimized, body.zen .pista) header button, :is(.pista.minimized, body.zen .pista) header summary { min-width: 24px; padding: 0 5px; }
+:is(.pista.minimized, body.zen .pista) header:is(:hover, :focus-within) { display: flex; }
+:is(.pista.minimized, body.zen .pista) header .id-input { flex: none; width: 9ch; }
+:is(.pista.minimized, body.zen .pista) header :is(button, summary) { min-width: 24px; padding: 0 5px; }
+#sequencers-container:has(.minimized), body.zen #sequencers-container { gap: 12px 4px; }
 
 /* modo zen */
 body.zen > h1, body.zen > .toolbar { display: none; }
@@ -68,8 +72,3 @@ body.zen #zen-salir:is(:hover, :focus) { opacity: 1; }
 
 /* barras de scroll delgadas */
 * { scrollbar-width: thin; scrollbar-color: #343d52 transparent; }
-
-/* compacta: la tarjeta toma el ancho de la matriz (según ZOOM); solo si no entra en la ventana se reduce */
-:is(.pista.minimized, body.zen .pista) { container-type: normal; flex: 0 1 auto; width: max-content; min-width: min(170px, 100%); max-width: 100%; }
-:is(.pista.minimized, body.zen .pista) .lienzo { overflow: hidden; align-items: flex-start; justify-content: center; }
-:is(.pista.minimized, body.zen .pista) .lienzo canvas { width: var(--w) !important; max-width: 100% !important; min-width: 0; flex: 0 1 auto; margin: 0; }
