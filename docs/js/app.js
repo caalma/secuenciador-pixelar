@@ -18,7 +18,7 @@ var App = {
     var volLabel = document.createElement('label');
     volLabel.textContent = 'VOL';
 
-    this.globalVolSlider = new VSlider({
+    this.globalVolSlider = new Knob({
       min: 0,
       max: 1,
       step: 0.01,
@@ -112,6 +112,16 @@ var App = {
 
     var grid = new PixelGrid(width, height, data);
     var sequencer = new Sequencer(grid);
+
+    var id = state && state.id !== undefined ? String(state.id) : '';
+    var usado = function (x) { return App.sequencers.some(function (s) { return s.id === x; }); };
+    if (!id || usado(id)) {
+      var n = 1;
+      while (usado(String(n))) n++;
+      id = String(n);
+    }
+    sequencer.id = id;
+    if (state && state.wave) Muestras.registrar(state.wave);
 
     if (state) {
       sequencer.isReversed = !!state.isReversed;

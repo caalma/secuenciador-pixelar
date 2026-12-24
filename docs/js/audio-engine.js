@@ -59,9 +59,11 @@ var AudioEngine = {
     return this.ctx.createGain();
   },
 
-  createSource: function (type, freq) {
+  createSource: function (type, freq, ini) {
     this.init();
     if (!this.ctx) return null;
+
+    if (Muestras.es(type)) return Muestras.fuente(type, freq, ini);
 
     if (!isOscWave(type)) {
       var buffer = this.noiseBuffers[type] || this.noiseBuffers.white;

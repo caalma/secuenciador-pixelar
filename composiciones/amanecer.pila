@@ -1,0 +1,56 @@
+/* AMANECER EN LA PAMPA · evaluá de a un bloque y dejá que cada ave se instale */
+: sig P 1 SUM ELEG ;
+: canta SWP sig FREC sig GLIS ;
+PARAR DELT 0 SYNC 0.7 VOL
+"Todavía está oscuro. Cada pájaro va a tener su propio reloj, así que no los voy a alinear." DECIR
+
+viento NVO 16x1 MAT 9 CICLO pink ONDA 350 FREC 0 FADE 0.15 AMP
+"40,60,90,130,170,200,170,140,110,150,190,140,100,70,50,40" DATOS 1 PLAY
+900 25 [ FREC ] HACIA
+"El campo abierto. Imagino mucho cielo y pasto moviéndose." DECIR
+
+torcaza NVO 16x1 MAT 4.8 CICLO sine ONDA 470 FREC 80 FADE 0.6 AMP -0.5 PAN
+0.3 TIME 0.2 FDBK 0.2 MIX
+"170,0,255,230,0,190,0,0,0,0,0,0,0,0,0,0" DATOS
+1 [ "470,0,520,480,0,440,0,0,0,0,0,0,0,0,0,0" "0,0,-1,-1,0,-2,0,0,0,0,0,0,0,0,0,0" canta ] CADA  1 PLAY
+"La torcaza, redonda y paciente. Es la que me hace bajar la voz." DECIR
+
+jilguero NVO 16x1 MAT 0.9 CICLO sine ONDA 3200 FREC 30 FADE 0.22 AMP 0.55 PAN
+16 AZARS DATOS
+1 [ P 0 = [ 16 AZARS DATOS  0 1 AZAR 0.22 MUL AMP ] SI
+    "3200,4100,3600,4600,2900,3900,5000" P 1 SUM ELEG FREC  -9 9 AZAR GLIS ] CADA  1 PLAY
+"El jilguero no respeta nada, improvisa. Nunca va a decir dos veces lo mismo." DECIR
+
+gorrion NVO 12x1 MAT 1.08 CICLO triangle ONDA 3500 FREC 25 FADE 0.3 AMP -0.2 PAN
+"255,0,200,0,0,0,255,180,0,0,0,0" DATOS
+1 [ 2800 4200 AZAR FREC  -7 7 AZAR GLIS  P 0 = [ 0 2 AZAR 0 > 0.3 MUL AMP  -70 70 AZAR 100 DIV PAN ] SI ] CADA  1 PLAY
+"Gorriones: charla de vereda. Van saltando de un lado a otro." DECIR
+
+venteveo NVO 24x1 MAT 3.6 CICLO triangle ONDA 2000 FREC 25 FADE 0.55 AMP 0.2 PAN
+0.25 TIME 0.3 FDBK 0.25 MIX
+"230,0,210,0,255,255,200,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0" DATOS
+1 [ "2000,0,2300,0,3100,2800,2400,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    "2,0,1,0,-1,-2,-4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0" canta ] CADA  1 PLAY
+"¡Bien-te-veo! Me dan ganas de contestarle que yo no." DECIR
+
+tero NVO 32x1 MAT 4.8 CICLO sawtooth ONDA 2400 FREC 20 FADE 0.18 AMP -0.8 PAN bp FILTRO 2300 CUT 2 Q
+"255,180,0,255,180,0,255,220,0,255,220,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0" DATOS
+1 [ "2400,1700,0,2400,1700,0,2700,1900,0,2700,1900,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    "-3,-2,0,-3,-2,0,-4,-3,0,-4,-3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0" canta ] CADA  1 PLAY
+"El tero grita. Algo se le acercó demasiado; yo me quedo quieto." DECIR
+
+chimango NVO 24x1 MAT 7.2 CICLO sawtooth ONDA 1900 FREC 40 FADE 0.2 AMP 0.8 PAN
+lp FILTRO 2600 CUT 4 Q 0.4 TIME 0.35 FDBK 0.3 MIX
+"200,255,230,150,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0" DATOS
+1 [ "1900,1600,1350,1100,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    "-3,-3,-4,-5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0" canta ] CADA  1 PLAY
+"El chimango, áspero, desde arriba. Ya es de día." DECIR
+
+viento FOC 1800 10 [ FREC ] HACIA
+tero FOC 0 6 [ AMP ] HACIA
+chimango FOC 0 8 [ AMP ] HACIA
+venteveo FOC 0 12 [ AMP ] HACIA
+"Calienta el sol y se van callando. Quedan los chiquitos." DECIR
+
+PARAR 0 TPLAY
+"Listo. Ahora escuchá los de verdad." DECIR

@@ -102,6 +102,23 @@ SequencerView.prototype.ctrlHidden = function () {
   return this.controlsDiv.classList.contains('hidden');
 };
 
+// INICIO solo se muestra cuando la onda es un audio propio
+SequencerView.prototype.verPos = function () {
+  this.posGroup.style.display = Muestras.es(this.waveSelect.value) ? '' : 'none';
+};
+
+SequencerView.prototype.setId = function (id) {
+  id = String(id).trim();
+  var seq = this.sequencer;
+  if (!id || id.indexOf('"') >= 0) throw new Error('id inválido');
+  if (App.sequencers.some(function (s) { return s !== seq && s.id === id; })) {
+    throw new Error('el id ' + id + ' ya está en uso');
+  }
+  seq.id = id;
+  this.idInput.value = id;
+  this.tagNombre.textContent = id;
+};
+
 SequencerView.prototype.markDirty = function () {
   this.dirty = true;
 };
@@ -117,22 +134,17 @@ SequencerView.prototype.updateStepDurationFromCycle = function () {
 SequencerView.prototype.applyAudioSettings = function () {
   this.updateStepDurationFromCycle();
 
-  var fx = this.sequencer.fx;
-
-  fx.setFilterMode(this.getFilterMode());
-  fx.setCutoff(this.getCutoff());
-  fx.setQ(this.getQ());
-  fx.setDelayTime(this.getDelayTime());
-  fx.setFeedback(this.getFeedback());
-  fx.setMix(this.getDelayMix());
-  fx.setPan(this.getPan());
+  var self = this;
+  Params.forEach(function (p) {
+    if (p.alCargar) p.aplicar(self, self[p.ctl].value);
+  });
 };
 
 SequencerView.prototype._makeSliderGroup = function (labelText, options) {
   var group = this._el('div', 'control-group');
   group.appendChild(this._el('label', '', labelText));
 
-  var slider = new VSlider(options);
+  var slider = new Knob(options);
   this.sliders.push(slider);
 
   group.appendChild(slider.getElement());
@@ -175,37 +187,56 @@ SequencerView.prototype._buildDOM = function (state) {
 
   var dimsValue = grid.width + 'x' + grid.height;
 
-  var grayValue = state && state.gray !== undefined ? state.gray : 255;
-  var brushValue = state && state.brush !== undefined ? state.brush : 1;
-  var zoomValue = state && state.zoom !== undefined ? state.zoom : this.zoom;
-  var freqValue = state && state.freq !== undefined ? state.freq : 220;
-  var waveValue = state && state.wave !== undefined ? state.wave : 'sine';
-  var cycleValue = state && state.cycle !== undefined ? state.cycle : 2.0;
-  var fadeValue = state && state.fade !== undefined ? state.fade : 50;
-  var panValue = state && state.pan !== undefined ? state.pan : 0;
-  var filterValue = state && state.filterMode !== undefined ? state.filterMode : 'off';
-  var cutValue = state && state.cutoff !== undefined ? state.cutoff : 1000;
-  var qValue = state && state.q !== undefined ? state.q : 1;
-  var timeValue = state && state.delayTime !== undefined ? state.delayTime : 0.25;
-  var fdbkValue = state && state.feedback !== undefined ? state.feedback : 0.3;
-  var mixValue = state && state.delayMix !== undefined ? state.delayMix : 0;
+  this.element = this._el('div', 'pista');
+  this.element.dataset.tab = 'sonido';
+  this.element.tabIndex = -1;
 
-  this.element = this._el('div', 'grp-sequencer');
+  var header = this._el('header');
+  var boton = function (padre, texto, titulo) {
+    var b = self._el('button', '', texto);
+    b.type = 'button';
+    b.title = titulo;
+    padre.appendChild(b);
+    return b;
+  };
+  header.appendChild(this._el('i', 'dot'));
+  this.idInput = this._el('input', 'id-input');
+  this.idInput.value = this.sequencer.id;
+  this.idInput.title = 'Identificador de la pista';
+  this.idInput.addEventListener('change', function () {
+    try { self.setId(self.idInput.value); }
+    catch (e) { alert(e.message); self.idInput.value = self.sequencer.id; }
+  });
+  header.appendChild(this.idInput);
+  this.playPauseBtn = boton(header, '|>', 'Play/Pause');
+  this.muteBtn = boton(header, 'M', 'Silenciar');
+  this.soloBtn = boton(header, 'S', 'Solo');
+  var mas = this._el('details', 'mas');
+  var resumen = this._el('summary', '', '⋯');
+  resumen.title = 'Más acciones';
+  var menu = this._el('div');
+  mas.appendChild(resumen);
+  mas.appendChild(menu);
+  header.appendChild(mas);
+  this.stopBtn = boton(menu, 'Detener', 'Detener y volver al inicio');
+  this.reverseBtn = boton(menu, 'Invertir', 'Invertir dirección');
+  this.ctrlShowBtn = boton(menu, 'Compactar / abrir', 'Mostrar u ocultar controles (Alt+C)');
+  boton(menu, 'Ajustar grilla', 'La grilla vuelve a ocupar el ancho').addEventListener('click', function () {
+    self.element.classList.remove('manual');
+    self.markDirty();
+  });
+  boton(menu, 'Duplicar', 'Crear una copia').addEventListener('click', function (e) {
+    e.stopPropagation();
+    var copia = self.sequencer.getState();
+    delete copia.id;
+    App.addSequencer(copia);
+  });
+  this.deleteBtn = boton(menu, 'Borrar', 'Eliminar pista');
+  menu.addEventListener('click', function () { mas.open = false; });
+  this.element.addEventListener('focusout', function (e) { if (!mas.contains(e.relatedTarget)) mas.open = false; });
+  this.miniPlayBtn = this._el('button'); // ya no se muestra: el header cumple su función
 
-  this.deleteBtn = this._el('button', 'delete-btn', 'x');
-  this.deleteBtn.title = 'Eliminar pista';
-  this.element.appendChild(this.deleteBtn);
-
-  this.ctrlShowBtn = this._el('button', 'ctrlConmute-btn', '=');
-  this.ctrlShowBtn.title = 'Mostrar u ocultar controles';
-  this.element.appendChild(this.ctrlShowBtn);
-
-  this.miniPlayBtn = this._el('button', 'mini-play-btn', '>');
-  this.miniPlayBtn.title = 'Play/Pause';
-  this.element.appendChild(this.miniPlayBtn);
-
-  this.controlsDiv = this._el('div', 'grp-control');
-
+  this.controlsDiv = this._el('div', 'card-body');
   if (state && state.ctrlHidden) {
     this.controlsDiv.classList.add('hidden');
     this.element.classList.add('minimized');
@@ -213,7 +244,7 @@ SequencerView.prototype._buildDOM = function (state) {
 
   /* Matrix controls */
 
-  var matrixControls = this._el('div', 'controls');
+  var matrixControls = this._el('div', 'card-controls');
 
   var dimsGroup = this._el('div', 'control-group');
   dimsGroup.appendChild(this._el('label', '', 'WxH'));
@@ -222,40 +253,6 @@ SequencerView.prototype._buildDOM = function (state) {
   this.dimsInput.type = 'text';
   this.dimsInput.value = dimsValue;
   dimsGroup.appendChild(this.dimsInput);
-
-  var zoomG = this._makeSliderGroup('ZOOM', {
-    min: 10,
-    max: 30,
-    step: 1,
-    value: zoomValue,
-    format: function (v) {
-      return Math.round(v) + 'x';
-    },
-    onChange: function (v) {
-      self.zoom = Math.round(v);
-      self.markDirty();
-    }
-  });
-
-  var grayG = this._makeSliderGroup('GRIS', {
-    min: 0,
-    max: 255,
-    step: 1,
-    value: grayValue,
-    format: function (v) {
-      return String(Math.round(v));
-    }
-  });
-
-  var brushG = this._makeSliderGroup('PINCEL', {
-    min: 1,
-    max: 10,
-    step: 1,
-    value: brushValue,
-    format: function (v) {
-      return String(Math.round(v));
-    }
-  });
 
   var matrixButtonsGroup = this._el('div', 'control-group');
   matrixButtonsGroup.appendChild(this._el('label', '', 'MATRIZ'));
@@ -273,220 +270,80 @@ SequencerView.prototype._buildDOM = function (state) {
   matrixButtonsGroup.appendChild(matrixRow);
 
   matrixControls.appendChild(dimsGroup);
-  matrixControls.appendChild(zoomG.group);
-  matrixControls.appendChild(grayG.group);
-  matrixControls.appendChild(brushG.group);
+  this._grupo(matrixControls, 'matriz', state);
   matrixControls.appendChild(matrixButtonsGroup);
 
   /* Sound controls */
 
-  var soundControls = this._el('div', 'controls');
+  var soundControls = this._el('div', 'card-controls');
 
-  var waveGroup = this._createSelectGroup('ONDA', WAVE_OPTIONS, waveValue);
-  this.waveSelect = waveGroup.select;
-  this.waveSelect.title = 'Onda';
-
-  var freqG = this._makeSliderGroup('FREQ', {
-    min: 20,
-    max: 20000,
-    step: 1,
-    log: true,
-    value: freqValue,
-    format: function (v) {
-      v = Math.round(v);
-      return v >= 1000 ? (v / 1000).toFixed(1) + 'k' : String(v);
-    }
-  });
-
-  var cycleG = this._makeSliderGroup('CICLO', {
-    min: 0.01,
-    max: 20,
-    step: 0.01,
-    value: cycleValue,
-    format: function (v) {
-      return v.toFixed(2) + 's';
-    },
-    onChange: function () {
-      self.updateStepDurationFromCycle();
-    }
-  });
-
-  var fadeG = this._makeSliderGroup('FADE', {
-    min: 0,
-    max: 100,
-    step: 1,
-    value: fadeValue,
-    format: function (v) {
-      return Math.round(v) + '%';
-    }
-  });
-
-  var panG = this._makeSliderGroup('PAN', {
-    min: -1,
-    max: 1,
-    step: 0.01,
-    value: panValue,
-    format: function (v) {
-      return v.toFixed(2);
-    },
-    onChange: function (v) {
-      self.sequencer.fx.setPan(v);
-    }
-  });
-
-  var transportGroup = this._el('div', 'control-group');
-  transportGroup.appendChild(this._el('label', '', 'TRANSPORTE'));
-
-  var transportRow = this._el('div', 'btn-row');
-
-  this.playPauseBtn = this._el('button', '', 'Play');
-  this.playPauseBtn.title = 'Play/Pause';
-
-  this.reverseBtn = this._el('button', '', 'Rev');
-  this.reverseBtn.title = 'Invertir direccion';
-
-  this.stopBtn = this._el('button', '', 'Stop');
-  this.stopBtn.title = 'Detener y volver al inicio';
-
-  this.muteBtn = this._el('button', 'small-btn', 'M');
-  this.muteBtn.title = 'Mute';
-
-  this.soloBtn = this._el('button', 'small-btn', 'S');
-  this.soloBtn.title = 'Solo';
-
-  transportRow.appendChild(this.playPauseBtn);
-  transportRow.appendChild(this.reverseBtn);
-  transportRow.appendChild(this.stopBtn);
-  transportRow.appendChild(this.muteBtn);
-  transportRow.appendChild(this.soloBtn);
-  transportGroup.appendChild(transportRow);
-
-  soundControls.appendChild(waveGroup.group);
-  soundControls.appendChild(freqG.group);
-  soundControls.appendChild(cycleG.group);
-  soundControls.appendChild(fadeG.group);
-  soundControls.appendChild(panG.group);
-  soundControls.appendChild(transportGroup);
-
+  this._grupo(soundControls, 'sonido', state);
   /* FX controls */
 
-  var fxControls = this._el('div', 'controls');
+  var fxControls = this._el('div', 'card-controls');
 
-  var filterGroup = this._createSelectGroup('FILTRO', FILTER_OPTIONS, filterValue);
-  this.filterSelect = filterGroup.select;
-  this.filterSelect.title = 'Modo de filtro';
-
-  var cutG = this._makeSliderGroup('CUT', {
-    min: 20,
-    max: 20000,
-    step: 1,
-    log: true,
-    value: cutValue,
-    format: function (v) {
-      v = Math.round(v);
-      return v >= 1000 ? (v / 1000).toFixed(1) + 'k' : String(v);
-    },
-    onChange: function (v) {
-      self.sequencer.fx.setCutoff(v);
-    }
-  });
-
-  var qG = this._makeSliderGroup('Q', {
-    min: 0.1,
-    max: 20,
-    step: 0.1,
-    log: true,
-    value: qValue,
-    format: function (v) {
-      return v.toFixed(1);
-    },
-    onChange: function (v) {
-      self.sequencer.fx.setQ(v);
-    }
-  });
-
-  var timeG = this._makeSliderGroup('TIME', {
-    min: 0.01,
-    max: 1.8,
-    step: 0.01,
-    value: timeValue,
-    format: function (v) {
-      return v.toFixed(2) + 's';
-    },
-    onChange: function (v) {
-      self.sequencer.fx.setDelayTime(v);
-    }
-  });
-
-  var fdbkG = this._makeSliderGroup('FDBK', {
-    min: 0,
-    max: 0.95,
-    step: 0.01,
-    value: fdbkValue,
-    format: function (v) {
-      return Math.round(v * 100) + '%';
-    },
-    onChange: function (v) {
-      self.sequencer.fx.setFeedback(v);
-    }
-  });
-
-  var mixG = this._makeSliderGroup('MIX', {
-    min: 0,
-    max: 1,
-    step: 0.01,
-    value: mixValue,
-    format: function (v) {
-      return Math.round(v * 100) + '%';
-    },
-    onChange: function (v) {
-      self.sequencer.fx.setMix(v);
-    }
-  });
-
-  fxControls.appendChild(filterGroup.group);
-  fxControls.appendChild(cutG.group);
-  fxControls.appendChild(qG.group);
-  fxControls.appendChild(timeG.group);
-  fxControls.appendChild(fdbkG.group);
-  fxControls.appendChild(mixG.group);
-
-  /* Status */
+  this._grupo(fxControls, 'fx', state);
 
   this.statusLine = this._el('div', 'status-line', '');
 
-  this.controlsDiv.appendChild(matrixControls);
-  this.controlsDiv.appendChild(soundControls);
-  this.controlsDiv.appendChild(fxControls);
-  this.controlsDiv.appendChild(this.statusLine);
+  var nav = this._el('nav');
+  var paneles = this._el('div', 'paneles');
+  [['sonido', 'Sonido', soundControls], ['fx', 'FX', fxControls], ['matriz', 'Matriz', matrixControls]].forEach(function (t) {
+    var b = boton(nav, t[1], t[1]);
+    b.dataset.t = t[0];
+    b.addEventListener('click', function () { self.element.dataset.tab = t[0]; });
+    t[2].classList.add('p-' + t[0]);
+    paneles.appendChild(t[2]);
+  });
+  dimsGroup.classList.add('ancho');
+  matrixButtonsGroup.classList.add('ancho');
+  this.controlsDiv.appendChild(nav);
+  this.controlsDiv.appendChild(paneles);
 
-  /* Canvas */
-
-  var canvasDiv = this._el('div', 'grp-canvas');
-
+  var canvasDiv = this._el('div', 'lienzo');
   this.canvas = document.createElement('canvas');
   canvasDiv.appendChild(this.canvas);
-
   this.ctx = this.canvas.getContext('2d', { willReadFrequently: true });
 
-  this.element.appendChild(this.controlsDiv);
+  this.tag = this._el('div', 'tag');
+  this.tag.appendChild(this._el('i', 'dot'));
+  this.tagNombre = this._el('span', '', this.sequencer.id);
+  this.tag.appendChild(this.tagNombre);
+
+  this.element.appendChild(header);
   this.element.appendChild(canvasDiv);
+  this.element.appendChild(this.tag);
+  this.element.appendChild(this.controlsDiv);
+  this.element.appendChild(this.statusLine);
   this.container.appendChild(this.element);
+};
 
-  /* References */
-
-  this.zoomSlider = zoomG.slider;
-  this.graySlider = grayG.slider;
-  this.brushSlider = brushG.slider;
-  this.freqSlider = freqG.slider;
-  this.cycleSlider = cycleG.slider;
-  this.fadeSlider = fadeG.slider;
-  this.panSlider = panG.slider;
-  this.cutSlider = cutG.slider;
-  this.qSlider = qG.slider;
-  this.timeSlider = timeG.slider;
-  this.fdbkSlider = fdbkG.slider;
-  this.mixSlider = mixG.slider;
+// crea los controles de un grupo a partir del registro Params
+SequencerView.prototype._grupo = function (destino, grupo, state) {
+  var self = this;
+  Params.filter(function (p) { return p.grupo === grupo; }).forEach(function (p) {
+    var def = p.clave === 'zoom' ? self.zoom : p.def;
+    var valor = state && state[p.clave] !== undefined ? state[p.clave] : def;
+    var g;
+    if (p.opciones) {
+      g = self._createSelectGroup(p.etiqueta, p.opciones(), valor);
+      self[p.ctl] = g.select;
+      g.select.title = p.etiqueta;
+      g.select.addEventListener('change', function () { p.aplicar(self, g.select.value); });
+    } else {
+      g = self._makeSliderGroup(p.etiqueta, {
+        min: p.min, max: p.max, step: p.step, log: !!p.log, value: valor, format: p.fmt,
+        onChange: function (v) { if (p.aplicar) p.aplicar(self, v); }
+      });
+      self[p.ctl] = g.slider;
+    }
+    if (p.clave === 'pos') {
+      self.posGroup = g.group;
+      g.group.style.display = state && Muestras.es(state.wave) ? '' : 'none';
+    }
+    if (p.opciones) g.group.classList.add('ancho');
+    destino.appendChild(g.group);
+  });
 };
 
 SequencerView.prototype._bindEvents = function () {
@@ -572,18 +429,15 @@ SequencerView.prototype._bindEvents = function () {
     self.sequencer.setSolo(!self.sequencer.solo);
   });
 
-  this.filterSelect.addEventListener('change', function () {
-    self.sequencer.fx.setFilterMode(self.getFilterMode());
-  });
-
   this.canvas.addEventListener('contextmenu', function (e) {
     e.preventDefault();
   });
 
-  this.canvas.addEventListener('mousedown', function (e) {
+  this.canvas.addEventListener('pointerdown', function (e) {
     e.preventDefault();
 
     App.focusView(self);
+    self.element.focus({ preventScroll: true });
     AudioEngine.resume();
 
     drawing = true;
@@ -592,17 +446,17 @@ SequencerView.prototype._bindEvents = function () {
     self.paintAtEvent(e, erasing);
   });
 
-  this.canvas.addEventListener('mousemove', function (e) {
+  this.canvas.addEventListener('pointermove', function (e) {
     if (!drawing) return;
     self.paintAtEvent(e, erasing);
   });
 
-  window.addEventListener('mouseup', function () {
+  window.addEventListener('pointerup', function () {
     drawing = false;
     erasing = false;
   });
 
-  this.canvas.addEventListener('mouseleave', function () {
+  this.canvas.addEventListener('pointerleave', function () {
     drawing = false;
     erasing = false;
   });
@@ -711,6 +565,12 @@ SequencerView.prototype.render = function () {
   if (this.canvas.height !== displayHeight) {
     this.canvas.height = displayHeight;
   }
+
+  // píxeles siempre cuadrados: se fija el ancho y el alto sigue la proporción
+  var manual = this.element.classList.contains('manual');
+  this.canvas.style.setProperty('--w', displayWidth + 'px'); // ancho en modo compacto
+  this.canvas.style.width = manual ? displayWidth + 'px' : '100%';
+  this.canvas.style.maxWidth = manual ? 'none' : Math.round(360 * w / h) + 'px';
 
   var ctx = this.ctx;
 

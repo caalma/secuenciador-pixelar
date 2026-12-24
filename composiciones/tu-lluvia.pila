@@ -1,0 +1,14 @@
+/* TU LLUVIA · cargá tu grabación con el botón Audio y poné su nombre acá */
+: mia "lluvia" ;
+PARAR DELT 1 SYNC 0.8 VOL
+
+tierra NVO 1x1 MAT 20 CICLO mia ONDA 440 FREC -1 INI 0 FADE "220" DATOS 1 PLAY
+"Ahí está tu lluvia, tal como la escuchaste. Primero quiero oírla sola, o imaginar que la oigo." DECIR
+
+lejos NVO 1x1 MAT 16 CICLO mia ONDA 220 FREC -1 INI 30 FADE 0.8 AMP lp FILTRO 700 CUT "255" DATOS 1 PLAY
+"La misma, una octava abajo. Se vuelve algo enorme y lejano." DECIR
+
+granos NVO 16x1 MAT 3.2 CICLO mia ONDA 100 FADE 0.45 TIME 0.5 FDBK 0.4 MIX
+"255,0,0,160,0,0,200,0,0,0,180,0,0,120,0,0" DATOS
+1 [ 0 100 AZAR 100 DIV INI  "69,72,76,81" 0 3 AZAR ELEG NOTA FREC  -80 80 AZAR 100 DIV PAN ] CADA  1 PLAY
+"Pedacitos sueltos de tu tarde, afinados. Esto no lo podía hacer sin vos." DECIR

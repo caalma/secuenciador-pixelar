@@ -67,7 +67,17 @@ var Recorder = {
         return AudioEngine.ctx.decodeAudioData(arrayBuffer);
       })
       .then(function (audioBuffer) {
-        var wavBlob = encodeWav(audioBuffer);
+        var rate = +document.getElementById('rec-rate').value;
+        if (!rate || rate === audioBuffer.sampleRate) return audioBuffer;
+        var off = new OfflineAudioContext(audioBuffer.numberOfChannels, Math.ceil(audioBuffer.duration * rate), rate);
+        var src = off.createBufferSource();
+        src.buffer = audioBuffer;
+        src.connect(off.destination);
+        src.start();
+        return off.startRendering();
+      })
+      .then(function (buffer) {
+        var wavBlob = encodeWav(buffer);
         downloadBlob(wavBlob, 'secuenciador-grabacion.wav');
       })
       .catch(function (err) {

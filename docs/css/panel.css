@@ -1,0 +1,51 @@
+#panel-codigo { display: flex; flex-direction: column; gap: 6px; padding: 8px; background: var(--panel); border: 1px solid var(--border); z-index: 50; }
+#panel-codigo.dock { position: fixed; top: 0; right: 0; bottom: 0; width: var(--dock); }
+#panel-codigo.flot { position: fixed; top: 80px; right: 24px; width: 480px; height: 520px; resize: both; overflow: hidden; min-width: 300px; min-height: 240px; box-shadow: 0 12px 40px #000a; }
+#panel-codigo.ventana { flex: 1; width: 100%; min-height: 0; border: 0; }
+body.popup { margin: 0; padding: 0; gap: 0; height: 100vh; height: 100dvh; min-height: 0; align-items: stretch; overflow: hidden; }
+:root { --dock: min(440px, 45vw); }
+body.con-dock { padding-right: calc(var(--dock) + 16px); }
+#panel-codigo header { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; }
+#panel-codigo header span { flex: 1; min-width: 4px; }
+#panel-codigo header { cursor: move; }
+#panel-codigo header b { margin-right: auto; color: var(--accent); font-weight: 500; }
+#panel-codigo button { background: var(--panel-2); color: var(--text); border: 1px solid var(--border-soft); border-radius: 4px; padding: 2px 7px; font-size: 12px; cursor: pointer; }
+#panel-codigo textarea, #panel-codigo pre { background: var(--field); color: var(--text); border: 1px solid var(--border); border-radius: 4px; padding: 8px; font-size: 13px; line-height: 1.5; }
+#panel-codigo main { flex: 1; min-height: 0; display: flex; gap: 6px; container-type: inline-size; }
+#panel-codigo { container-type: inline-size; }
+#panel-codigo textarea { flex: 1; min-width: 0; resize: none; white-space: pre; }
+#panel-codigo aside { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+#panel-codigo.con-ayuda .editor { display: none; }
+@container (min-width: 700px) { #panel-codigo.con-ayuda .editor { display: block; } #panel-codigo aside { flex: 0 0 320px; } }
+#panel-codigo aside input { background: var(--field); color: var(--text); border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; }
+#panel-codigo dl { overflow: auto; display: grid; grid-template-columns: max-content 1fr; gap: 3px 10px; align-content: start; font-size: 12px; }
+#panel-codigo dt { color: var(--accent); cursor: pointer; }
+#panel-codigo dd { color: var(--muted); }
+#panel-codigo pre { flex: none; min-height: 2.4em; max-height: 140px; overflow: auto; color: var(--muted); white-space: pre-wrap; padding: 4px 8px; }
+.id-input { position: absolute; top: -9px; right: -6px; width: 7ch; height: 20px; z-index: 20; text-align: center; font-size: 11px; background: var(--panel-2); color: var(--accent); border: 1px solid var(--border-soft); border-radius: 999px; }
+.id-input.vivo { border-color: var(--accent); background: #1c2741; }
+.grp-canvas { min-width: 48px; min-height: 40px; }
+
+#rec-rate { width: auto; flex: 0 0 auto; align-self: center; height: 30px; padding: 0 6px; font-size: 12px; }
+
+#panel-codigo .asa { display: none; }
+#panel-codigo.dock .asa { display: block; position: absolute; top: 0; bottom: 0; left: -4px; width: 9px; cursor: col-resize; touch-action: none; }
+#panel-codigo.dock .asa:hover, #panel-codigo.dock .asa:active { background: linear-gradient(90deg, transparent 3px, var(--accent) 3px 6px, transparent 6px); }
+
+/* editor con resaltado: ambas capas deben tener idéntica métrica */
+#panel-codigo .editor { flex: 1; min-width: 0; position: relative; background: var(--field); border-radius: 4px; }
+#panel-codigo .editor textarea, #panel-codigo .capa { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 8px; border: 1px solid var(--border); font: 13px/1.5 'Fira Code', ui-monospace, monospace; font-variant-ligatures: none; letter-spacing: 0; tab-size: 2; white-space: pre; }
+#panel-codigo .editor textarea { background: transparent; color: transparent; caret-color: var(--text); }
+#panel-codigo .editor textarea::placeholder { color: var(--muted); }
+#panel-codigo .editor textarea::selection { background: #5b7cc466; color: transparent; }
+#panel-codigo .capa { overflow: hidden; color: var(--text); pointer-events: none; border-color: transparent; }
+#panel-codigo .capa code { display: block; font: inherit; }
+.s-com { color: #6b7688; } .s-str { color: #9ece6a; } .s-num { color: #e0af68; }
+.s-pal { color: #7aa2f7; } .s-def { color: #bb9af7; } .s-sig { color: #f7768e; }
+
+#panel-codigo button.active { border-color: var(--accent); color: var(--accent); }
+#panel-codigo .editor textarea, #panel-codigo .capa { white-space: pre-wrap; overflow-wrap: anywhere; }
+#panel-codigo .editor.sin-wrap textarea, #panel-codigo .editor.sin-wrap .capa { white-space: pre; overflow-wrap: normal; }
+/* ayuda: sin scroll horizontal */
+#panel-codigo dl { overflow-x: hidden; grid-template-columns: fit-content(35%) minmax(0, 1fr); }
+#panel-codigo dt, #panel-codigo dd { min-width: 0; overflow-wrap: anywhere; }

@@ -1,0 +1,41 @@
+/* HORMIGAS · ritmo nervioso con una melodía tranquila encima */
+: compas 16x1 MAT 1.44 CICLO ;
+: redoble 0 3 AZAR 0 = [ 0.48 CICLO ] [ 1.44 CICLO ] SINO ;
+PARAR DELT 1 SYNC 0.7 VOL
+"Atención: esto va a picar." DECIR
+
+bombo NVO compas sine ONDA 50 FREC 60 FADE 1.6 AMP
+"255,0,0,0,0,0,200,0,0,0,255,0,0,0,0,0" DATOS 1 PLAY
+"Un bombo rengo. La renguera es la gracia." DECIR
+
+caja NVO compas pink ONDA 1800 FREC 100 FADE 1.2 AMP
+"0,0,0,0,255,0,0,70,0,60,0,0,255,0,0,90" DATOS
+16 [ redoble ] CADA  1 PLAY
+"Cada tanto la caja se atolondra. Me hace reír que no sé cuándo." DECIR
+
+bichos NVO compas white ONDA 9000 FREC 100 FADE 0.3 AMP
+16 AZARS DATOS
+1 [ 0 15 AZAR 0 160 AZAR PIX  -90 90 AZAR 100 DIV PAN ] CADA  1 PLAY
+"Las hormigas. Caminan por los dos lados de la cabeza." DECIR
+
+acido NVO compas sawtooth ONDA 33 NOTA FREC 30 FADE 0.3 AMP lp FILTRO 600 CUT 12 Q
+"255,0,180,255,0,0,200,0,255,180,0,0,230,0,150,0" DATOS
+1 [ 200 2400 AZAR CUT  "33,33,45,33,36,33,31,43" P ELEG NOTA FREC ] CADA  1 PLAY
+"Algo se retuerce abajo. Es terco y simpático." DECIR
+
+nana NVO 8x1 MAT 5.76 CICLO triangle ONDA 69 NOTA FREC 80 FADE 0.55 AMP
+0.54 TIME 0.5 FDBK 0.45 MIX "220,0,160,0,200,0,0,0" DATOS
+1 [ "69,69,76,76,74,74,72,72,67,67,72,72,71,71,64,64" N ELEG NOTA FREC ] CADA  1 PLAY
+"Y arriba, una nana. Esta es la parte que más quiero." DECIR
+
+bombo FOC 0 PLAY
+caja FOC 0 PLAY
+acido FOC 250 6 [ CUT ] HACIA NOCADA
+"Se corta el ruido y la nana queda sola. Ahí se me aprieta algo." DECIR
+
+bombo FOC 1 PLAY  caja FOC 1 PLAY
+acido FOC 1 [ 400 5000 AZAR CUT  "33,45,57,36" P ELEG NOTA FREC ] CADA
+"¡Vuelven todas!" DECIR
+
+PARAR 0 TPLAY
+"Listo. Sacudite las hormigas." DECIR

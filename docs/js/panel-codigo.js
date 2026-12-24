@@ -1,0 +1,210 @@
+// Panel de código: flotante, acoplado o en ventana propia.
+const PanelCodigo = {
+  init() {
+    const caja = this.caja = document.createElement('section');
+    caja.id = 'panel-codigo';
+    caja.innerHTML = `<header><button data-a="blk" title="Evaluar bloque (Alt+Enter)">▶ Bloque</button>
+      <button data-a="all" title="Evaluar todo (Alt+Shift+Enter)">▶▶ Todo</button>
+      <button data-a="get" title="Traer datos (Alt+G)">Traer</button>
+      <button data-a="stop" title="Quitar todas las repeticiones CADA">■ CADA</button>
+      <button data-a="wrap" title="Ajuste de línea">✓ Ajuste</button>
+      <button data-a="ayu" title="Ayuda">?</button><span></span>
+      <button data-a="flot" title="Flotar">❐</button><button data-a="dock" title="Acoplar">◨</button>
+      <button data-a="win" title="Ventana propia">↗</button><button data-a="x" title="Ocultar (Alt+E)">✕</button></header>
+      <main><textarea spellcheck="false" placeholder="1 FOC&#10;square ONDA  110 FREC&#10;4 [ 100 400 AZAR FREC ] CADA  1 PLAY"></textarea>
+      <aside class="hidden"><input type="search" placeholder="Buscar palabra"><dl></dl></aside></main><pre></pre>`;
+    document.body.append(caja);
+    const area = this.area = caja.querySelector('textarea'), salida = caja.querySelector('pre');
+    try { area.value = localStorage.getItem('pixelar.codigo') || ''; } catch {}
+    this.pintar = Resaltado.crear(area);
+    this.pintar();
+    area.addEventListener('input', () => this.guardar());
+    vm.decir = t => { salida.textContent = t; };
+    vm.insertar = [];
+    caja.addEventListener('click', e => this.accion(e.target.dataset.a));
+    caja.addEventListener('keydown', e => {
+      e.stopPropagation();
+      if (e.ctrlKey && (e.key === '/' || e.code === 'Slash')) { e.preventDefault(); this.comentar(); }
+      else if (e.altKey && e.key === 'Enter') { e.preventDefault(); this.accion(e.shiftKey ? 'all' : 'blk'); }
+      else if (e.altKey && e.code === 'KeyG') { e.preventDefault(); this.accion('get'); }
+      else if (e.altKey && e.code === 'KeyE') { e.preventDefault(); this.accion('x'); }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.altKey && e.code === 'KeyE') { e.preventDefault(); this.alternar(); }
+    });
+    const btn = document.createElement('button');
+    btn.textContent = 'pila-code'; btn.title = 'Alt+E';
+    btn.onclick = () => this.alternar();
+    document.getElementById('sitio-codigo').replaceWith(btn);
+    this.arrastrable(caja.querySelector('header'));
+    window.addEventListener('pagehide', () => this.ventana && this.ventana.close());
+    this.ayuda = caja.querySelector('aside');
+    const filtro = this.ayuda.querySelector('input'), dl = this.ayuda.querySelector('dl');
+    const listar = () => {
+      const q = filtro.value.toLowerCase();
+      dl.textContent = '';
+      for (const [n, t] of vm.ayuda) {
+        if (!(n + ' ' + t).toLowerCase().includes(q)) continue;
+        const dt = document.createElement('dt'), dd = document.createElement('dd');
+        dt.textContent = n; dd.textContent = t; dt.title = 'Insertar';
+        dt.onclick = () => { this.area.setRangeText(n + ' ', this.area.selectionStart, this.area.selectionEnd, 'end'); this.guardar(); };
+        dl.append(dt, dd);
+      }
+    };
+    filtro.addEventListener('input', listar);
+    listar();
+    this.redimensionable();
+    let ajuste = true;
+    try { ajuste = localStorage.getItem('pixelar.ajuste') !== '0'; } catch {}
+    this.ajustar(ajuste);
+    this.modo('dock');
+  },
+
+  ajustar(si) {
+    const boton = this.caja.querySelector('[data-a=wrap]');
+    this.area.parentElement.classList.toggle('sin-wrap', !si);
+    boton.classList.toggle('active', si);
+    boton.setAttribute('aria-pressed', si);
+    try { localStorage.setItem('pixelar.ajuste', si ? '1' : '0'); } catch {}
+    this.pintar();
+  },
+
+  verAyuda(ver = this.ayuda.classList.contains('hidden')) {
+    this.ayuda.classList.toggle('hidden', !ver);
+    this.caja.classList.toggle('con-ayuda', ver);
+  },
+
+  guardar() { this.pintar(); try { localStorage.setItem('pixelar.codigo', this.area.value); } catch {} },
+
+  // líneas contiguas no vacías alrededor del cursor
+  bloque() {
+    // las líneas dentro de /* */ no cortan el bloque
+    const tapado = this.area.value.replace(/"[^"]*"|\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$)/g,
+      t => t.startsWith('/*') ? t.split('\n').map(() => '\u0001').join('\n') : t);
+    const l = tapado.split('\n');
+    let i = this.area.value.slice(0, this.area.selectionStart).split('\n').length - 1, a = i, b = i;
+    if (!l[i].trim()) return '';
+    while (a > 0 && l[a - 1].trim()) a--;
+    while (b < l.length - 1 && l[b + 1].trim()) b++;
+    return l.slice(a, b + 1).join('\n').replace(/\u0001/g, ' ');
+  },
+
+  comentar() {
+    const t = this.area, v = t.value;
+    const a = v.lastIndexOf('\n', t.selectionStart - 1) + 1;
+    let b = v.indexOf('\n', Math.max(t.selectionEnd - 1, a));
+    if (b < 0) b = v.length;
+    const l = v.slice(a, b).split('\n'), quitar = l.every(x => /^\s*(\/\/|$)/.test(x));
+    t.setRangeText(l.map(x => quitar ? x.replace(/\/\/ ?/, '') : '// ' + x).join('\n'), a, b, 'select');
+    this.guardar();
+  },
+
+  accion(a) {
+    if (!a) return;
+    if (a === 'flot' || a === 'dock') return this.modo(a);
+    if (a === 'win') return this.separar();
+    if (a === 'x') return this.alternar();
+    if (a === 'ayu') return this.verAyuda();
+    if (a === 'wrap') return this.ajustar(this.area.parentElement.classList.contains('sin-wrap'));
+    if (a === 'stop') return vm.eval('PARAR');
+    const codigo = { all: this.area.value, blk: this.bloque(), get: 'GET' }[a];
+    vm.insertar = [];
+    vm.mensajes = [];
+    vm.decir('');
+    const error = vm.eval(codigo);
+    if (vm.insertar.length) this.insertar(vm.insertar.join('\n\n'), a !== 'get');
+    if (error) vm.decir('✗ ' + error);
+    else vm.decir(vm.mensajes.join('\n') || 'ok  [' + vm.pila.join(' ') + ']');
+    vm.mensajes = null;
+    this.area.focus();
+  },
+
+  // inserta en el cursor; si justo antes está la palabra GET/GETT, la reemplaza
+  insertar(texto, reemplazar) {
+    const t = this.area, fin = t.selectionEnd;
+    let ini = t.selectionStart;
+    const m = reemplazar && t.value.slice(0, ini).match(/GETT?[ \t]*$/);
+    if (m) ini -= m[0].length;
+    const antes = ini > 0 && t.value[ini - 1] !== '\n' ? '\n' : '';
+    const despues = t.value[fin] && t.value[fin] !== '\n' ? '\n' : '';
+    t.setRangeText(antes + texto + despues, ini, fin, 'end');
+    this.guardar();
+  },
+
+  modo(m) {
+    this.volver();
+    this.caja.className = m + (this.ayuda.classList.contains('hidden') ? '' : ' con-ayuda');
+    this.caja.style.cssText = '';
+    document.body.classList.toggle('con-dock', m === 'dock');
+  },
+
+  alternar() {
+    if (this.ventana) return this.modo('dock');
+    const oculto = this.caja.classList.toggle('hidden');
+    document.body.classList.toggle('con-dock', !oculto && this.caja.classList.contains('dock'));
+    if (!oculto) this.area.focus();
+  },
+
+  separar() {
+    if (this.ventana) return;
+    const v = window.open('', 'pila-web', 'width=560,height=720');
+    if (!v) return vm.decir('El navegador bloqueó la ventana: permití las emergentes.');
+    this.modo('ventana');
+    this.ventana = v;
+    v.document.title = 'pila-code';
+    v.document.head.innerHTML = '';
+    v.document.body.innerHTML = '';
+    v.document.body.className = 'popup';
+    document.querySelectorAll('link[rel=stylesheet]').forEach(l => {
+      const c = v.document.createElement('link');
+      c.rel = 'stylesheet'; c.href = l.href;
+      v.document.head.append(c);
+    });
+    v.document.body.append(this.caja);
+    v.addEventListener('pagehide', () => { if (this.ventana === v) this.modo('dock'); });
+  },
+
+  volver() {
+    const v = this.ventana;
+    if (!v) return;
+    this.ventana = null;
+    document.body.append(this.caja);
+    v.close();
+  },
+
+  // ancho del panel acoplado: arrastrar el borde izquierdo (doble clic restaura)
+  redimensionable() {
+    const asa = document.createElement('div'), raiz = document.documentElement.style;
+    asa.className = 'asa';
+    asa.title = 'Arrastrar para cambiar el ancho';
+    this.caja.append(asa);
+    const ancho = w => raiz.setProperty('--dock', clamp(w, 280, Math.max(280, innerWidth - 320)) + 'px');
+    try { const w = +localStorage.getItem('pixelar.dock'); if (w) ancho(w); } catch {}
+    asa.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      asa.setPointerCapture(e.pointerId);
+      asa.onpointermove = ev => ancho(document.documentElement.clientWidth - ev.clientX);
+      asa.onpointerup = asa.onpointercancel = () => {
+        asa.onpointermove = null;
+        try { localStorage.setItem('pixelar.dock', this.caja.offsetWidth); } catch {}
+      };
+    });
+    asa.addEventListener('dblclick', () => {
+      raiz.removeProperty('--dock');
+      try { localStorage.removeItem('pixelar.dock'); } catch {}
+    });
+  },
+
+  arrastrable(h) {
+    h.addEventListener('pointerdown', e => {
+      if (!this.caja.classList.contains('flot') || e.target.tagName === 'BUTTON') return;
+      const r = this.caja.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
+      h.setPointerCapture(e.pointerId);
+      h.onpointermove = ev => Object.assign(this.caja.style, {
+        left: clamp(ev.clientX - dx, 0, innerWidth - 80) + 'px',
+        top: clamp(ev.clientY - dy, 0, innerHeight - 40) + 'px', right: 'auto'
+      });
+      h.onpointerup = () => { h.onpointermove = null; };
+    });
+  }
+};

@@ -27,21 +27,10 @@ PixelGrid.prototype.fill = function (value) {
   this.data.fill(value);
 };
 
+// los píxeles se conservan en orden de lectura; solo se pierden los que no entran
 PixelGrid.prototype.resize = function (newW, newH) {
   var newData = new Uint8Array(newW * newH);
-
-  var oldW = this.width;
-  var oldH = this.height;
-
-  var copyW = Math.min(oldW, newW);
-  var copyH = Math.min(oldH, newH);
-
-  for (var y = 0; y < copyH; y++) {
-    for (var x = 0; x < copyW; x++) {
-      newData[y * newW + x] = this.data[y * oldW + x];
-    }
-  }
-
+  newData.set(this.data.subarray(0, newData.length));
   this.width = newW;
   this.height = newH;
   this.data = newData;

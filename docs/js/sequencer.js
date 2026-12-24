@@ -64,7 +64,7 @@ Sequencer.prototype.playStep = function (index) {
   var now = AudioEngine.now() + 0.005;
   var stepEnd = now + stepSecs;
 
-  var src = AudioEngine.createSource(type, freq);
+  var src = AudioEngine.createSource(type, freq, this.view ? this.view.posSlider.value : -1);
   if (!src) return;
 
   var gain = AudioEngine.createGain();
@@ -99,6 +99,14 @@ Sequencer.prototype.playStep = function (index) {
     g.exponentialRampToValueAtTime(minValue, stepEnd);
   }
 
+  // GLIS: la altura se desliza esos semitonos a lo largo del paso
+  var glis = this.view ? this.view.glisSlider.value : 0;
+  var altura = src.out.frequency || src.out.playbackRate;
+  if (glis && altura) {
+    altura.setValueAtTime(altura.value, now);
+    altura.exponentialRampToValueAtTime(altura.value * Math.pow(2, glis / 12), stepEnd);
+  }
+
   src.start(now);
   src.stop(stepEnd);
 
@@ -108,6 +116,7 @@ Sequencer.prototype.playStep = function (index) {
   };
 
   this.activeIndex = index;
+  if (this.cada) vm.alPaso(this);
 
   if (this.view) {
     this.view.updateStepIndicator();
@@ -267,29 +276,17 @@ Sequencer.prototype.setSolo = function (value) {
 
 Sequencer.prototype.getState = function () {
   var view = this.view;
-
-  return {
+  var estado = {
+    id: this.id,
     width: this.grid.width,
     height: this.grid.height,
     pixelData: this.grid.toJSON(),
-    zoom: view ? view.zoom : 15,
     isReversed: this.isReversed,
     currentIndex: this.currentIndex,
-    gray: view ? view.getGray() : 255,
-    brush: view ? view.getBrush() : 1,
-    freq: view ? view.getFreq() : 220,
-    wave: view ? view.getWave() : 'sine',
-    cycle: view ? view.getCycle() : 2.0,
-    fade: view ? view.getFade() : 50,
-    pan: view ? view.getPan() : 0,
-    filterMode: view ? view.getFilterMode() : 'off',
-    cutoff: view ? view.getCutoff() : 1000,
-    q: view ? view.getQ() : 1,
-    delayTime: view ? view.getDelayTime() : 0.25,
-    feedback: view ? view.getFeedback() : 0.3,
-    delayMix: view ? view.getDelayMix() : 0,
     mute: this.mute,
     solo: this.solo,
     ctrlHidden: view ? view.ctrlHidden() : false
   };
+  Params.forEach(function (p) { estado[p.clave] = leerParam(view, p); });
+  return estado;
 };

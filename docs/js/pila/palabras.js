@@ -1,0 +1,247 @@
+// Palabras del sintetizador. Actúan sobre la pista enfocada.
+const vm = new Maquina();
+const foco = () => {
+  const s = vm.objetivo || App.sequencers[App.focusedIndex];
+  if (!s) throw new Error('no hay pista enfocada');
+  return s;
+};
+const porId = id => App.sequencers.findIndex(s => s.id === String(id));
+const bool = m => m.num() !== 0;
+const opcion = (m, lista) => {
+  const v = String(m.pop()).toLowerCase();
+  if (!lista.some(o => o.value === v)) throw new Error('opciones: ' + lista.map(o => o.value).join(' '));
+  return v;
+};
+const lista = v => String(v).split(',').map(x => x.trim()).filter(Boolean)
+  .map(x => clamp(Math.round(vm.num(x)), 0, 255));
+const poner = (s, datos) => { s.grid.data.set(datos); s.view.markDirty(); };
+
+// palabra -> [control de la vista, clave en getState, explicación], tomado del registro
+const SLIDERS = Object.fromEntries(Params.filter(p => !p.opciones).map(p => [p.palabra, [p.ctl, p.clave, p.ayuda]]));
+const sliders = { nombre: 'controles', palabras: {}, ayuda: {} };
+for (const [n, [sl, , rango]] of Object.entries(SLIDERS)) {
+  sliders.palabras[n] = m => foco().view[sl].setValue(m.num(), true);
+  sliders.ayuda[n] = 'n →  ' + rango;
+}
+vm.usar(sliders);
+
+const texto = v => /[\s"]/.test(v) ? '"' + v.replace(/"/g, '') + '"' : v;
+function codigoDe(s) {
+  const e = s.getState(), n = v => Math.round(v * 1000) / 1000;
+  const linea = g => Params.filter(p => p.grupo === g)
+    .map(p => (p.opciones ? e[p.clave] : n(e[p.clave])) + ' ' + p.palabra).join('  ');
+  return [
+    texto(s.id) + ' NVO',
+    `${e.width}x${e.height} MAT`,
+    `"${e.pixelData.join(',')}" DATOS`,
+    linea('matriz'),
+    linea('sonido'),
+    linea('fx'),
+    `${+e.isReversed} REV  ${+e.mute} MUTE  ${+e.solo} SOLO  ${+!e.ctrlHidden} CTRL  ${+s.isPlaying} PLAY`
+  ].concat(s.cada ? [`${s.cada.n} [ ${s.cada.b.join(' ')} ] CADA`] : []).join('\n');
+}
+
+// palabras de los selectores: validan la opción y aplican su efecto solo si cambia
+function elegir(m, clave) {
+  const p = Params.find(x => x.clave === clave), vista = foco().view;
+  const v = opcion(m, p.opciones()), antes = vista[p.ctl].value;
+  vista[p.ctl].value = v;
+  if (v !== antes || clave === 'filterMode') p.aplicar(vista, v);
+}
+
+vm.usar({
+  nombre: 'pistas',
+  palabras: {
+    FOC: m => {
+      const id = m.pop(), i = porId(id);
+      if (i < 0) throw new Error('no existe la pista ' + id);
+      if (vm.objetivo) vm.objetivo = App.sequencers[i];
+      else App.setFocused(i);
+    },
+    NVO: m => {
+      const id = String(m.pop()), i = porId(id);
+      if (i >= 0) App.setFocused(i); else App.addSequencer({ id }, false);
+    },
+    DEL: () => App.removeSequencer(foco()),
+    DELT: () => App.clearAll(),
+    ID: m => foco().view.setId(String(m.pop())),
+    MAT: m => {
+      const r = String(m.pop()).match(/^(\d+)x(\d+)$/);
+      if (!r || +r[1] < 1 || +r[2] < 1 || +r[1] > 100 || +r[2] > 100) throw new Error('usa WxH (1..100)');
+      foco().view.applyResize(+r[1], +r[2]);
+    },
+    DATOS: m => {
+      const d = lista(m.pop()), s = foco();
+      if (!d.length) throw new Error('lista vacía');
+      poner(s, Array.from({ length: s.getTotal() }, (_, i) => d[i % d.length]));
+    },
+    PIX: m => {
+      const v = m.num(), i = m.num(), s = foco();
+      s.grid.set(i, clamp(v, 0, 255)); s.view.markDirty();
+    },
+    LIMPIAR: () => foco().view.clearBtn.click(),
+    RELLENAR: () => foco().view.fillBtn.click(),
+    ROTAR: m => {
+      const s = foco(), t = s.getTotal(), k = ((Math.round(m.num()) % t) + t) % t, d = s.grid.toJSON();
+      poner(s, d.map((_, i) => d[(i - k + t) % t]));
+    },
+    ONDA: m => elegir(m, 'wave'),
+    FILTRO: m => elegir(m, 'filterMode'),
+    CARGAR: () => Muestras.elegir(),
+    ZEN: m => Zen.poner(bool(m)),
+    AUDIOS: () => { const t = [...Muestras.buffers.keys()].join('  ') || 'no hay audios cargados'; vm.mensajes ? vm.mensajes.push(t) : vm.decir(t); },
+    OLVIDAR: m => { Muestras.olvidar(String(m.pop())); },
+    FILTRO: m => {
+      const s = foco(), v = opcion(m, FILTER_OPTIONS);
+      s.view.filterSelect.value = v;
+      s.fx.setFilterMode(v);
+      if (v !== 'off') { s.fx.setCutoff(s.view.getCutoff()); s.fx.setQ(s.view.getQ()); }
+    },
+    PLAY: m => { const v = bool(m), s = foco(); v ? s.start() : s.pause(); },
+    STOP: () => foco().stop(),
+    REV: m => { const v = bool(m), s = foco(); if (s.isReversed !== v) s.toggleReverse(); },
+    MUTE: m => foco().setMute(bool(m)),
+    SOLO: m => foco().setSolo(bool(m)),
+    CTRL: m => { const v = bool(m), w = foco().view; if (w.ctrlHidden() === v) w.toggleControls(); },
+    TCTRL: () => foco().view.toggleControls(),
+    GET: () => { vm.insertar.push(codigoDe(foco())); },
+    GETT: () => { vm.insertar.push(App.sequencers.map(codigoDe).join('\n\n')); }
+  },
+  ayuda: {
+    FOC: 'id →  enfoca la pista', NVO: 'id →  crea la pista (o la enfoca si ya existe)',
+    DEL: 'borra la pista enfocada', DELT: 'borra todas', ID: 'id →  renombra',
+    MAT: 'WxH →  redimensiona (conserva los píxeles en orden)', DATOS: '"0,255,22" →  patrón (se repite hasta llenar)', PIX: 'índice gris →',
+    LIMPIAR: 'matriz a negro', RELLENAR: 'matriz con GRIS', ROTAR: 'n →  desplaza el patrón',
+    ONDA: WAVE_OPTIONS.map(o => o.value).join('|') + ' o nombre de audio →',
+    ZEN: '1|0 →  modo zen (también Alt+Z)',
+    CARGAR: 'elige audios del disco (también botón Audio)', AUDIOS: 'lista los audios cargados',
+    OLVIDAR: 'nombre →  borra un audio guardado', FILTRO: 'off|lp|hp|bp →',
+    PLAY: '1|0 →', STOP: 'detiene', REV: '1|0 →', MUTE: '1|0 →', SOLO: '1|0 →',
+    CTRL: '1|0 →  muestra/oculta controles', TCTRL: 'conmuta controles',
+    GET: 'inserta el código de la pista enfocada', GETT: 'inserta el de todas'
+  }
+});
+
+vm.usar({
+  nombre: 'globales',
+  palabras: {
+    VOL: m => App.globalVolSlider.setValue(m.num(), true),
+    SYNC: m => { const v = bool(m), c = document.getElementById('sync-switch'); if (c.checked !== v) c.click(); },
+    TPLAY: m => { const v = bool(m); App.sequencers.forEach(s => v ? s.start() : s.pause()); },
+    CERO: () => App.alignAllToZero(),
+    SUM: m => { const b = m.num(); m.push(m.num() + b); },
+    RES: m => { const b = m.num(); m.push(m.num() - b); },
+    MUL: m => { const b = m.num(); m.push(m.num() * b); },
+    DIV: m => { const b = m.num(); m.push(m.num() / b); },
+    DUP: m => { const a = m.pop(); m.push(a); m.push(a); },
+    DRP: m => { m.pop(); },
+    SWP: m => { const b = m.pop(), a = m.pop(); m.push(b); m.push(a); },
+    AZAR: m => { const b = m.num(), a = m.num(); m.push(Math.floor(a + Math.random() * (b - a + 1))); },
+    AZARS: m => { const n = clamp(m.num(), 1, 10000); m.push(Array.from({ length: n }, () => Math.random() < 0.5 ? 0 : Math.floor(Math.random() * 256)).join(',')); },
+    AYU: () => PanelCodigo.verAyuda(true),
+    REC: m => { if (bool(m) !== Recorder.recording) document.getElementById('rec-btn').click(); }
+  },
+  ayuda: {
+    VOL: 'n →  volumen general 0..1', SYNC: '1|0 →', TPLAY: '1|0 →  todas las pistas',
+    CERO: 'alinea todas al inicio', REC: '1 graba, 0 detiene y descarga', AYU: 'abre esta ayuda',
+    SUM: 'a b → a+b', RES: 'a b → a−b', MUL: 'a b → a×b', DIV: 'a b → a÷b',
+    DUP: 'a → a a', DRP: 'a →', SWP: 'a b → b a', AZAR: 'min max → n', AZARS: 'n →  patrón al azar',
+    ':': ': NOMBRE ... ;  define una palabra'
+  }
+});
+
+// Condicionales y repetición
+const comparar = f => m => { const b = m.num(), a = m.num(); m.push(+f(a, b)); };
+vm.usar({
+  nombre: 'control',
+  palabras: {
+    P: m => { const s = foco(); m.push(s.isPlaying && s.activeIndex >= 0 ? s.activeIndex : s.currentIndex); },
+    '=': comparar((a, b) => a === b), '<>': comparar((a, b) => a !== b),
+    '<': comparar((a, b) => a < b), '>': comparar((a, b) => a > b),
+    '<=': comparar((a, b) => a <= b), '>=': comparar((a, b) => a >= b),
+    MOD: m => { const b = m.num(), a = m.num(); m.push(a % b); },
+    Y: comparar((a, b) => a && b), O: comparar((a, b) => a || b),
+    NO: m => m.push(+!m.num()),
+    SI: m => { const b = m.bloque(); if (bool(m)) m.correr(b, 1); },
+    SINO: m => { const no = m.bloque(), si = m.bloque(); m.correr(bool(m) ? si : no, 1); },
+    CADA: m => {
+      const b = m.bloque(), n = Math.round(m.num()), s = foco();
+      if (n < 1) throw new Error('n debe ser 1 o más');
+      s.cada = { n, b, k: 0, v: 0 };
+      s.view.idInput.classList.add('vivo');
+    },
+    NOCADA: () => quitarCada(foco()),
+    PARAR: () => { App.sequencers.forEach(quitarCada); relojes.forEach(clearTimeout); relojes.clear(); },
+    N: m => m.push(vm.vuelta || 0),
+    LUEGO: m => {
+      const b = m.bloque(), seg = m.num(), s = foco();
+      const r = setTimeout(() => { relojes.delete(r); ejecutar(s, b, 0); }, seg * 1000);
+      relojes.add(r);
+    },
+    HACIA: m => {
+      const [w] = m.bloque(), seg = m.num(), fin = m.num(), s = foco();
+      if (!SLIDERS[w]) throw new Error('usa un control numérico, ej. [ CUT ]');
+      const [sl, clave] = SLIDERS[w], ini = s.getState()[clave], t0 = Date.now();
+      s.rampas = s.rampas || {};
+      clearInterval(s.rampas[w]); relojes.delete(s.rampas[w]);
+      const r = s.rampas[w] = setInterval(() => {
+        const x = Math.min(1, (Date.now() - t0) / (seg * 1000 || 1));
+        if (App.sequencers.includes(s)) s.view[sl].setValue(ini + (fin - ini) * x, true);
+        if (x === 1 || !App.sequencers.includes(s)) { clearInterval(r); relojes.delete(r); }
+      }, 50);
+      relojes.add(r);
+    },
+    ELEG: m => {
+      const i = Math.floor(m.num()), l = String(m.pop()).split(',');
+      m.push(l[((i % l.length) + l.length) % l.length].trim());
+    },
+    NOTA: m => m.push(440 * Math.pow(2, (m.num() - 69) / 12)),
+    DECIR: m => {
+      const t = String(m.pop());
+      if (vm.mensajes) vm.mensajes.push(t); else vm.decir(t);
+    },
+    RATE: m => {
+      const r = m.num(), sel = document.getElementById('rec-rate');
+      if (![...sel.options].some(o => +o.value === r)) throw new Error('opciones: ' + [...sel.options].map(o => o.value).join(' '));
+      sel.value = r;
+    }
+  },
+  ayuda: {
+    P: '→ n  paso actual de la pista (desde 0)',
+    '=': 'a b → 1|0   también <> < > <= >=', MOD: 'a b → resto', Y: 'a b → 1|0', O: 'a b → 1|0', NO: 'a → 1|0',
+    SI: 'cond [ ... ] →', SINO: 'cond [ si ] [ no ] →',
+    CADA: 'n [ ... ] →  repite cada n pasos de la pista (una por pista)',
+    NOCADA: 'quita la repetición de la pista', PARAR: 'quita repeticiones, rampas y esperas',
+    N: '→ n  veces que se ejecutó el CADA actual', LUEGO: 'seg [ ... ] →  ejecuta una vez, después',
+    HACIA: 'valor seg [ CUT ] →  cambia gradualmente un control', ELEG: '"a,b,c" i →  elemento i (cíclico)',
+    NOTA: 'midi → Hz   (69 = La 440)', DECIR: '"texto" →  lo muestra en el registro',
+    RATE: 'Hz →  del WAV grabado: 0 (original) 8000 11025 22050 32000 44100 48000 96000',
+    '//': 'comentario hasta fin de línea', '/* */': 'comentario de bloque (Ctrl+/ comenta líneas)',
+    '[ ]': 'bloque de código para SI, CADA, LUEGO', '"..."': 'texto literal',
+    Teclas: 'Alt+Enter bloque · Alt+Shift+Enter todo · Alt+G traer · Alt+E ocultar panel · Alt+Z zen · Alt+C compactar pista (con Shift: todas) · Ctrl+/ comentar',
+    Panel: 'se acopla (arrastrar su borde), flota o sale a ventana propia'
+  }
+});
+
+function quitarCada(s) { s.cada = null; s.view.idInput.classList.remove('vivo'); }
+
+const relojes = new Set();
+
+// ejecuta un bloque sobre la pista s sin alterar la pila ni el foco
+function ejecutar(s, b, vuelta) {
+  if (!App.sequencers.includes(s)) return;
+  const pila = vm.pila;
+  vm.pila = []; vm.objetivo = s; vm.vuelta = vuelta; vm.insertar = [];
+  try { vm.correr(b); }
+  catch (e) { quitarCada(s); vm.decir('✗ pista ' + s.id + ': ' + e.message); }
+  finally { vm.pila = pila; vm.objetivo = null; vm.vuelta = 0; }
+}
+
+// lo llama el secuenciador en cada paso; se difiere para no cortar su planificación
+vm.alPaso = s => {
+  const c = s.cada;
+  if (!c || ++c.k % c.n) return;
+  setTimeout(() => {
+    if (s.cada === c) ejecutar(s, c.b, ++c.v);
+  }, 0);
+};

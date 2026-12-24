@@ -1,0 +1,31 @@
+/* SUEÑO DE PÁJARO · qué soñaría un jilguero en la siesta */
+: trino "72,76,79,84,81,79,76,74" P 1 SUM ELEG NOTA FREC ;
+: ala white ONDA 100 FADE 24 GLIS ;
+PARAR DELT 0 SYNC 0.7 VOL
+"Siesta. Todo lo que sigue pasa adentro de una cabeza muy chiquita." DECIR
+
+soñador NVO 8x1 MAT 0.64 CICLO sine ONDA 72 NOTA FREC 40 FADE 0.35 AMP
+"255,200,230,180,255,0,210,0" DATOS  1 [ trino  -4 4 AZAR GLIS ] CADA
+0.45 TIME 0.45 FDBK 0.35 MIX  1 PLAY
+"Primero canta como de día, rapidito y claro." DECIR
+
+soñador FOC 9 14 [ CICLO ] HACIA 0.8 14 [ FDBK ] HACIA 90 FADE
+1 [ "48,52,55,60,57,55,52,50" P 1 SUM ELEG NOTA FREC  -2 2 AZAR GLIS ] CADA
+"El canto se estira dos octavas abajo. En cámara lenta aparece otro animal, enorme y manso." DECIR
+
+alas NVO 8x1 MAT 0.56 CICLO ala 300 FREC 0.25 AMP "255,0,180,0,255,0,140,0" DATOS
+1 [ -90 90 AZAR 100 DIV PAN  200 900 AZAR FREC ] CADA  1 PLAY
+8 [ 0 PLAY ] LUEGO
+"Sueña que despega toda la bandada a la vez." DECIR
+
+cielo NVO 16x4 MAT 12.8 CICLO triangle ONDA 100 FADE 0.3 AMP 36 NOTA FREC
+"0" DATOS 1 PLAY  0.9 TIME 0.5 FDBK 0.45 MIX
+1 [ 0 63 AZAR 0 220 AZAR PIX  "72,74,76,79,81,84" 0 5 AZAR ELEG NOTA FREC  0 1 AZAR 24 MUL 12 RES GLIS ] CADA
+"Desde arriba el campo es un dibujo que se va llenando. Mirá la grilla." DECIR
+
+soñador FOC 0.64 3 [ CICLO ] HACIA 1 REV 0.35 AMP
+1 [ trino  0 0 AZAR GLIS ] CADA
+"Vuelve el canto, al revés y apurado: se está por despertar." DECIR
+
+PARAR 0 TPLAY
+"Abrió los ojos." DECIR

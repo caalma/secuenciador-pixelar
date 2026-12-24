@@ -1,0 +1,75 @@
+/* Tarjetas de pista */
+#sequencers-container { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 12px; width: min(1440px, 100%); }
+.pista { position: relative; flex: 1 1 320px; max-width: 720px; min-width: min(280px, 100%); container-type: inline-size; display: flex; flex-direction: column; gap: 8px; padding: 10px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; outline: none; }
+.pista header { display: flex; align-items: center; gap: 4px; }
+.pista .dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: #4a5368; }
+.pista.focused .dot { background: #f6c177; box-shadow: 0 0 0 4px #f6c17740; }
+.pista .id-input { position: static; flex: 1; min-width: 0; width: auto; height: 28px; margin-left: 4px; text-align: left; font-size: 13px; font-weight: 600; color: var(--text); background: none; border: 0; border-radius: 6px; }
+.pista button, .pista summary, .pista select, .pista .card-controls input, .toolbar button, .toolbar select { background: var(--panel-2); color: var(--text); border: 1px solid var(--border-soft); border-radius: 7px; }
+.pista button, .pista summary { min-width: 30px; height: 28px; padding: 0 8px; font-size: 11px; cursor: pointer; }
+.pista button.active { background: var(--accent); color: #0d1017; }
+.mas { position: relative; }
+.mas summary { list-style: none; display: grid; place-items: center; }
+.mas > div { position: absolute; right: 0; top: 32px; z-index: 30; display: flex; flex-direction: column; gap: 3px; padding: 6px; min-width: 140px; background: var(--field); border: 1px solid var(--border-soft); border-radius: 8px; }
+.lienzo { display: flex; overflow: auto; }
+.lienzo canvas { display: block; margin: 0 auto; height: auto; image-rendering: pixelated; touch-action: none; cursor: crosshair; }
+.manual .lienzo canvas { margin: 0; flex: none; }
+.pista nav { display: flex; gap: 14px; border-bottom: 1px solid var(--border-soft); }
+.pista nav button { background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; height: 24px; min-width: 0; padding: 0 2px; color: var(--muted); }
+.pista[data-tab=sonido] [data-t=sonido], .pista[data-tab=fx] [data-t=fx], .pista[data-tab=matriz] [data-t=matriz] { color: var(--text); border-bottom-color: var(--accent); }
+.paneles { display: flex; gap: 14px; }
+.card-controls { flex: 1; display: none; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 8px 2px; align-content: start; }
+.pista[data-tab=sonido] .p-sonido, .pista[data-tab=fx] .p-fx, .pista[data-tab=matriz] .p-matriz { display: grid; }
+@container (max-width: 300px) { .card-controls { grid-template-columns: repeat(3, 1fr); } }
+@container (min-width: 600px) {
+  .pista[data-tab=sonido] .p-fx, .pista[data-tab=fx] .p-sonido { display: grid; }
+  .pista[data-tab=sonido] [data-t=fx], .pista[data-tab=fx] [data-t=sonido] { color: var(--text); border-bottom-color: var(--accent); }
+}
+.card-controls .control-group { align-items: center; min-width: 0; }
+.card-controls .control-group.ancho { grid-column: 1 / -1; flex-direction: row; justify-content: flex-start; gap: 8px; }
+.ancho select, .ancho input { height: 26px; font-size: 11px; max-width: 160px; padding: 0 6px; }
+.card-controls label { font-size: 9px; color: var(--muted); }
+.knob { display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: ns-resize; touch-action: none; user-select: none; outline: none; }
+.knob .dial { position: relative; width: 40px; height: 40px; border-radius: 50%; background: conic-gradient(from 225deg, var(--accent) 0 calc(var(--n) * 270deg), var(--border-soft) 0 270deg, transparent 0); }
+.knob:focus-visible .dial { box-shadow: 0 0 0 2px var(--accent); }
+.knob .aguja { position: absolute; inset: 5px; border-radius: 50%; background: var(--panel-2); transform: rotate(calc(var(--n) * 270deg - 135deg)); }
+.knob .aguja::after { content: ''; position: absolute; left: 14px; top: 2px; width: 2px; height: 9px; background: var(--text); }
+.knob em { font-style: normal; font-size: 10px; }
+.knob em input { width: 46px; font-size: 10px; text-align: center; background: var(--field); color: var(--text); border: 1px solid var(--accent); }
+.tag { display: none; }
+:is(.pista.minimized, body.zen .pista) { flex: 0 1 230px; min-width: 150px; padding: 6px; gap: 4px; }
+:is(.pista.minimized, body.zen .pista) :is(.card-body, .status-line) { display: none; }
+/* etiqueta arriba a la izquierda, fuera de la grilla */
+:is(.pista.minimized, body.zen .pista) .tag { display: flex; order: -1; align-self: flex-start; align-items: center; gap: 6px; height: 18px; padding: 0 7px; font-size: 10px; background: var(--panel-2); border-radius: 5px; cursor: pointer; }
+.tag .dot { width: 6px; height: 6px; }
+/* la cabecera se despliega hacia arriba: su borde inferior queda donde empieza la grilla */
+:is(.pista.minimized, body.zen .pista) header { position: absolute; z-index: 20; left: 0; right: 0; bottom: calc(100% - 28px); padding: 4px; gap: 2px; border-radius: 8px; background: #0d1017f5; border: 1px solid var(--border-soft); opacity: 0; pointer-events: none; }
+:is(.pista.minimized, body.zen .pista):is(:has(.tag:hover), :has(.tag:focus)) header,
+:is(.pista.minimized, body.zen .pista) header:is(:hover, :focus-within) { opacity: 1; pointer-events: auto; }
+:is(.pista.minimized, body.zen .pista) header button, :is(.pista.minimized, body.zen .pista) header summary { min-width: 24px; padding: 0 5px; }
+
+/* modo zen */
+body.zen > h1, body.zen > .toolbar { display: none; }
+body.zen { padding-top: 40px; }
+#zen-salir { display: none; }
+body.zen #zen-salir { display: block; position: fixed; top: 8px; left: 8px; z-index: 40; opacity: .25; font-size: 11px; background: var(--panel); color: var(--text); border: 1px solid var(--border-soft); border-radius: 6px; padding: 3px 8px; cursor: pointer; }
+body.zen #zen-salir:is(:hover, :focus) { opacity: 1; }
+
+/* barra superior en un solo grupo */
+.toolbar > * { margin-left: 0 !important; margin-right: 0 !important; }
+.toolbar svg { display: block; }
+#audio-btn { font-size: 15px; }
+#global-volume { display: flex; align-items: center; gap: 6px; }
+#global-volume .knob { flex-direction: row; gap: 5px; }
+#global-volume .dial { width: 28px; height: 28px; }
+#global-volume .aguja { inset: 4px; }
+#global-volume .aguja::after { left: 9px; top: 1px; height: 7px; }
+#global-volume em { min-width: 4ch; }
+
+/* barras de scroll delgadas */
+* { scrollbar-width: thin; scrollbar-color: #343d52 transparent; }
+
+/* compacta: la tarjeta toma el ancho de la matriz (según ZOOM); solo si no entra en la ventana se reduce */
+:is(.pista.minimized, body.zen .pista) { container-type: normal; flex: 0 1 auto; width: max-content; min-width: min(170px, 100%); max-width: 100%; }
+:is(.pista.minimized, body.zen .pista) .lienzo { overflow: hidden; align-items: flex-start; justify-content: center; }
+:is(.pista.minimized, body.zen .pista) .lienzo canvas { width: var(--w) !important; max-width: 100% !important; min-width: 0; flex: 0 1 auto; margin: 0; }

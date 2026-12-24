@@ -1,0 +1,20 @@
+/* ESCAMPÓ · un canon: la misma melodía entra tres veces */
+: tema "69,72,76,74,72,71,69,64,65,69,72,71,69,68,69,0" SWP ELEG DUP 0 > [ NOTA FREC ] [ DRP ] SINO ;
+: voz 16x1 MAT 4.8 CICLO 70 FADE 0.45 TIME 0.3 FDBK 0.25 MIX 255 GRIS RELLENAR ;
+PARAR DELT 1 SYNC 0.7 VOL
+uno NVO voz triangle ONDA 69 NOTA FREC 0.5 AMP 1 [ N tema ] CADA
+dos NVO voz sine ONDA 81 NOTA FREC 0 AMP 0.6 PAN 1 [ N 8 RES tema ] CADA
+tres NVO voz square ONDA 57 NOTA FREC 0 AMP -0.6 PAN lp FILTRO 700 CUT 1 [ N 4 RES tema ] CADA
+1 TPLAY
+"Paró. Una voz sola, probando el aire limpio." DECIR
+
+dos FOC 0.3 5 [ AMP ] HACIA
+"Llega la segunda diciendo lo mismo, más tarde. Así se hace compañía." DECIR
+
+tres FOC 0.2 5 [ AMP ] HACIA
+"Tres. Esta forma es muy vieja y todavía me asombra." DECIR
+
+uno FOC 0 6 [ AMP ] HACIA
+tres FOC 0 10 [ AMP ] HACIA
+dos FOC 0 16 [ AMP ] HACIA
+"Se van como llegaron. Gracias por contarme que llovía." DECIR

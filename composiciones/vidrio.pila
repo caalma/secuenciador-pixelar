@@ -1,0 +1,34 @@
+/* VIDRIO · ciclos de 7, 11 y 13 pasos que casi nunca coinciden */
+: voz-larga sine ONDA 100 FADE lp FILTRO 2500 CUT 1.2 TIME 0.55 FDBK 0.4 MIX ;
+PARAR DELT 1 SYNC 0.7 VOL
+"Empecemos despacio. Quiero que haya lugar entre las notas." DECIR
+
+a NVO 7x1 MAT 2.8 CICLO voz-larga 69 NOTA FREC 0.6 AMP -0.6 PAN
+"220,0,0,150,0,0,0" DATOS
+7 [ "69,72,71,67" N ELEG NOTA FREC ] CADA  1 PLAY
+"Una sola gota que vuelve. Ya me da un poco de nostalgia." DECIR
+
+b NVO 11x1 MAT 4.4 CICLO voz-larga 76 NOTA FREC 0.45 AMP 0.6 PAN
+"0,0,180,0,0,0,0,120,0,0,0" DATOS
+11 [ "76,79,74,72,81" N ELEG NOTA FREC ] CADA  1 PLAY
+"Otra contesta a destiempo. Me gusta que no se pongan de acuerdo." DECIR
+
+c NVO 13x1 MAT 5.2 CICLO triangle ONDA 45 NOTA FREC 100 FADE 0.7 AMP
+"200,120,0,0,0,0,160,90,0,0,0,0,0" DATOS
+13 [ "45,41,48,43" N ELEG NOTA FREC ] CADA  1 PLAY
+"Abajo aparece el piso. Ahora puedo quedarme acá un rato largo." DECIR
+
+polvo NVO 16x1 MAT 6.4 CICLO brown ONDA 300 FREC 0 FADE 0.2 AMP
+"60,90,60,40" DATOS 1 PLAY
+1200 20 [ FREC ] HACIA
+"Como polvo en la luz. No pasa nada, y está bien." DECIR
+
+a FOC 1 REV 0.8 FDBK
+b FOC 88 NOTA FREC 11 [ "88,91,86,84" N ELEG NOTA FREC ] CADA
+"Se da vuelta el vidrio. Es lo mismo y ya no lo reconozco." DECIR
+
+a FOC 0 12 [ AMP ] HACIA
+b FOC 0 16 [ AMP ] HACIA
+polvo FOC 0 10 [ AMP ] HACIA
+c FOC 0 22 [ AMP ] HACIA
+"Dejalo apagarse solo. No quisiera apurarlo." DECIR

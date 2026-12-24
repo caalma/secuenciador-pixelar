@@ -1,0 +1,56 @@
+/* FARO · 100 BPM · La menor
+   Evaluá de a un bloque, en orden, con Alt+Enter. */
+: compas 16x1 MAT 2.4 CICLO ;
+: sig P 1 SUM 16 MOD ;
+: nota-o-nada DUP 0 > [ NOTA FREC ] [ DRP ] SINO ;
+"Palabras listas. Todavía no suena nada, y ese silencio me gusta." DECIR
+
+PARAR DELT 1 SYNC 0.8 VOL
+"Mesa limpia. Siento ese cosquilleo de la hoja en blanco." DECIR
+
+faro NVO 16x1 MAT 9.6 CICLO triangle ONDA 45 NOTA FREC 100 FADE 0.6 AMP
+"90,110,140,170,200,230,255,230" DATOS
+4 [ "45,41,43,40" N ELEG NOTA FREC ] CADA  1 PLAY
+"El faro respira. Cuatro acordes dando vueltas: me siento acompañado." DECIR
+
+latido NVO compas sine ONDA 55 FREC 100 FADE 1.7 AMP
+"255,0,0,150,0,0,0,0" DATOS 1 PLAY
+"Apareció un corazón. Ya no es un paisaje, hay alguien mirándolo." DECIR
+
+lluvia NVO compas white ONDA 7000 FREC 100 FADE 0.35 AMP
+"0,0,120,0,40,0,90,30" DATOS
+1 [ -80 80 AZAR 100 DIV PAN  N 32 MOD 0 = [ 3 ROTAR ] SI ] CADA  1 PLAY
+"Llueve a los costados y nunca igual. Esto me da ternura." DECIR
+
+voz NVO compas square ONDA 69 NOTA FREC 60 FADE 0.3 AMP
+lp FILTRO 1100 CUT 6 Q 0.45 TIME 0.45 FDBK 0.35 MIX
+"200,0,140,0,0,180,0,0,220,0,0,120,0,160,0,0" DATOS
+1 [ "69,0,72,0,0,76,0,0,74,0,0,72,0,67,0,0" sig ELEG nota-o-nada ] CADA  1 PLAY
+"La voz. El eco le contesta tres pasos tarde, como un recuerdo." DECIR
+
+marea NVO compas pink ONDA 900 FREC 0 FADE 0.25 AMP
+"30,50,70,100,140,180,220,255,220,180,140,100,70,50,30,20" DATOS
+lp FILTRO 200 CUT 1 PLAY
+6000 9.6 [ CUT ] HACIA
+9.6 [ 200 9.6 [ CUT ] HACIA ] LUEGO
+"Sube la marea y después se retira. Acá yo contendría el aire." DECIR
+
+voz FOC 3500 7 [ CUT ] HACIA 0.75 7 [ FDBK ] HACIA sawtooth ONDA
+latido FOC "255,0,90,150,255,0,0,90" DATOS
+faro FOC 1 AMP
+"Tormenta. Me da un poco de vértigo, ¡y no quiero que pare!" DECIR
+
+voz FOC 400 6 [ CUT ] HACIA 0 9 [ AMP ] HACIA
+marea FOC 0 5 [ AMP ] HACIA
+lluvia FOC 0 8 [ AMP ] HACIA
+faro FOC 0 14 [ AMP ] HACIA
+latido FOC "255,0,0,110,0,0,0,0" DATOS 2.4 CICLO
+12 [ latido FOC 0 4 [ AMP ] HACIA ] LUEGO
+"Se van de a uno. Queda el corazón. Me cuesta soltarlo." DECIR
+
+PARAR 0 TPLAY
+"Silencio otra vez, pero ya no es el mismo." DECIR
+
+/* Para grabar la pieza en lo-fi, quitá estas marcas
+22050 RATE 1 REC
+*/

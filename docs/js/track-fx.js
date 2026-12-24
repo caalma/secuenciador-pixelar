@@ -141,6 +141,10 @@ TrackFX.prototype.setPan = function (v) {
   }
 };
 
+TrackFX.prototype.setVolume = function (v) {
+  if (this.output) this.output.gain.setTargetAtTime(clamp(v, 0, 2), this._time(), 0.01);
+};
+
 TrackFX.prototype.setAudible = function (audible) {
   if (!this.muteSolo) return;
 

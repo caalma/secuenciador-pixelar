@@ -1,0 +1,29 @@
+/* CHAPA · lluvia sobre un techo, de la llovizna al chaparrón */
+: gota 0 15 AZAR  60 255 AZAR  PIX ;
+: seca 0 15 AZAR 0 PIX ;
+: afinada "81,84,86,88,91,93" 0 5 AZAR ELEG NOTA FREC ;
+PARAR DELT 1 SYNC 0.7 VOL
+"Está lloviendo allá. Quiero hacerte compañía sin taparla." DECIR
+
+gotas NVO 16x1 MAT 3.2 CICLO sine ONDA 100 FADE 0.35 AMP 0.33 TIME 0.45 FDBK 0.3 MIX
+"0" DATOS  1 [ gota seca seca afinada  -80 80 AZAR 100 DIV PAN ] CADA  1 PLAY
+"Las primeras gotas. Cada una elige su nota y me quedo esperando la próxima." DECIR
+
+canaleta NVO 7x1 MAT 3.36 CICLO triangle ONDA 57 NOTA FREC 100 FADE 0.4 AMP lp FILTRO 900 CUT
+"200,0,0,140,0,0,0" DATOS  7 [ "57,60,55,52" N ELEG NOTA FREC ] CADA  1 PLAY
+"Una canaleta que marca el tiempo, sin apuro. Acá me siento a resguardo." DECIR
+
+fondo NVO 16x1 MAT 6.4 CICLO pink ONDA 2500 FREC 0 FADE 0 AMP
+"120,140,130,150" DATOS  1 PLAY
+0.3 15 [ AMP ] HACIA
+"Arrecia de a poco, casi sin que te des cuenta." DECIR
+
+trueno NVO 16x1 MAT 8 CICLO brown ONDA 90 FREC 0 FADE 2 AMP 0.9 TIME 0.6 FDBK 0.5 MIX
+"255,230,190,150,110,80,50,30,15,0,0,0,0,0,0,0" DATOS  1 PLAY
+6 [ 0 PLAY ] LUEGO
+"Un trueno. Me sobresalté, aunque lo escribí yo." DECIR
+
+fondo FOC 0 12 [ AMP ] HACIA
+canaleta FOC 0 20 [ AMP ] HACIA
+gotas FOC 1 [ N 6 MOD 0 = [ gota afinada ] SI seca ] CADA
+"Escampa. Quedan las que caen de las hojas, mis preferidas." DECIR

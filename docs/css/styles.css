@@ -353,29 +353,13 @@ label {
   grid-column: 1 / -1;
 }
 
-/* SOUND layout */
+/* SOUND layout: ONDA FREQ GLIS / CICLO FADE AMP / PAN / INICIO / TRANSPORTE */
 
-.grp-control .controls:nth-child(2) .control-group:nth-child(1) {
-  grid-column: span 3;
-}
-
-.grp-control .controls:nth-child(2) .control-group:nth-child(2) {
-  grid-column: span 3;
-}
-
-.grp-control .controls:nth-child(2) .control-group:nth-child(3) {
+.grp-control .controls:nth-child(2) .control-group {
   grid-column: span 2;
 }
 
-.grp-control .controls:nth-child(2) .control-group:nth-child(4) {
-  grid-column: span 2;
-}
-
-.grp-control .controls:nth-child(2) .control-group:nth-child(5) {
-  grid-column: span 2;
-}
-
-.grp-control .controls:nth-child(2) .control-group:nth-child(6) {
+.grp-control .controls:nth-child(2) .control-group:last-child {
   grid-column: 1 / -1;
 }
 
@@ -643,3 +627,5 @@ label {
     justify-content: center;
   }
 }
+
+.grp-control .controls:nth-child(2) .control-group:nth-child(n+7) { grid-column: 1 / -1; }
