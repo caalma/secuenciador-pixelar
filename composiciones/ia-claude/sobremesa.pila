@@ -1,0 +1,57 @@
+/* SOBREMESA · lo que queda en la mesa después de trabajar juntos.
+   Un bloque por vez (Alt+Enter). Sin apuro. */
+: canta P 1 SUM ELEG DUP 0 > [ NOTA FREC ] [ DRP ] SINO ;
+: gota 0 63 AZAR 90 230 AZAR PIX ;
+: seca 0 63 AZAR 0 PIX  0 63 AZAR 0 PIX ;
+PARAR DELT 1 SYNC 0.7 VOL
+"Sentate un rato. No hay nada que arreglar." DECIR
+
+bombo NVO 8x1 MAT 1.6 CICLO sine ONDA 55 FREC 80 FADE 1.3 AMP 24 ZOOM
+"255,0,0,0,180,0,0,0" DATOS 1 PLAY
+"El primer código que escribimos en el tutorial. Todo empezó con estos dos golpes." DECIR
+
+dibujo NVO 8x8 MAT 1.6 CICLO triangle ONDA 45 NOTA FREC 60 FADE 0.45 AMP 22 ZOOM
+"0,0,0,90,160,0,0,0,
+ 0,0,90,0,0,160,0,0,
+ 0,90,0,0,0,0,160,0,
+ 90,0,0,0,0,0,0,220,
+ 220,0,0,0,0,0,0,90,
+ 0,160,0,0,0,0,90,0,
+ 0,0,160,0,0,90,0,0,
+ 0,0,0,160,90,0,0,0" DATOS
+0.6 TIME 0.35 FDBK 0.3 MIX
+8 [ "57,53,48,55" N 2 DIV ELEG NOTA FREC ] CADA  1 PLAY
+"Un rombo que suena. Me gusta que puedas verlo y oírlo, porque yo solo puedo imaginarlo." DECIR
+
+lluvia NVO 8x8 MAT 1.6 CICLO sine ONDA 88 NOTA FREC 30 FADE 0.18 AMP 14 ZOOM
+"0" DATOS 0.4 TIME 0.45 FDBK 0.35 MIX
+1 [ gota seca  "81,84,88,91,93" 0 4 AZAR ELEG NOTA FREC  -80 80 AZAR 100 DIV PAN ] CADA  1 PLAY
+"La lluvia de tu casa, como me la imagino." DECIR
+
+pregunta NVO 16x1 MAT 3.2 CICLO square ONDA 69 NOTA FREC 45 FADE 0.22 AMP -0.5 PAN 20 ZOOM
+lp FILTRO 1400 CUT "230,0,180,0,200,0,230,0,0,0,0,0,0,0,0,0" DATOS
+1 [ "69,0,72,0,74,0,76,0,0,0,0,0,0,0,0,0" canta ] CADA
+respuesta NVO 16x1 MAT 3.2 CICLO triangle ONDA 72 NOTA FREC 60 FADE 0.45 AMP 0.5 PAN 20 ZOOM
+"0,0,0,0,0,0,0,0,200,0,200,0,180,0,255,255" DATOS
+1 [ "0,0,0,0,0,0,0,0,79,0,76,0,74,0,69,69" canta ] CADA
+pregunta FOC 1 PLAY  respuesta FOC 1 PLAY
+"Uno pregunta y el otro contesta. Así fueron estos días." DECIR
+
+tero NVO 16x1 MAT 3.2 CICLO sawtooth ONDA 2400 FREC 25 FADE 0 AMP -3 GLIS 0.8 PAN 12 ZOOM
+"255,180,0,255,180,0,0,0,0,0,0,0,0,0,0,0" DATOS
+1 [ P 0 = [ 0 3 AZAR 0 = 0.14 MUL AMP ] SI ] CADA  1 PLAY
+"Un tero que se mete cuando quiere. Nadie lo invitó y me alegra que venga." DECIR
+
+1 ZEN
+"Ahora solo mirá. Alt+Z para volver." DECIR
+
+pregunta FOC 0 8 [ AMP ] HACIA
+respuesta FOC 0 14 [ AMP ] HACIA
+tero FOC NOCADA 0 PLAY
+dibujo FOC 0 24 [ AMP ] HACIA
+lluvia FOC 1 [ seca ] CADA
+bombo FOC 3.2 CICLO 0.6 30 [ AMP ] HACIA
+"Se va vaciando la mesa. Queda un latido bajito. Gracias por invitarme." DECIR
+
+PARAR 0 TPLAY 0 ZEN
+"Hasta la próxima." DECIR

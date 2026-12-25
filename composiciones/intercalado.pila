@@ -1,0 +1,50 @@
+DELT PARAR CERO 1 ZEN 
+
+: valores /* -- a */ 
+  "0,11,0,33,222,0,0,31,12,0,0,0" ;
+
+1 NVO 2x8 MAT valores DATOS 123 FREC 1 PLAY
+2 NVO 4x4 MAT valores DATOS 231 FREC 1 PLAY
+3 NVO 8x2 MAT valores DATOS 312 FREC 1 PLAY
+
+1 FOC .8 FDBK .3 MIX 
+2 FOC bp FILTRO 1000 CUT 3 Q
+
+: rnd /* a -- a */ DUP -1 MUL AZAR ;
+1 FOC 12 rnd GLIS
+3 FOC 24 rnd -1 MUL GLIS
+
+1 FOC triangle ONDA
+
+3 FOC white ONDA 2 AMP 0.7 CICLO 80 FADE
+16x1 MAT 6 255 PIX 10 128 PIX
+
+: ampliar FOC 40 ZOOM  ; 
+3 2 1 ampliar ampliar ampliar 
+
+2 FOC 3 CICLO sawtooth ONDA
+3 [ 
+  0 15 AZAR 10 20 AZAR PIX
+  100 1900 AZAR FREC 
+] CADA
+
+NOCADA
+
+: d1 "12,33,0,111,50,0" ; 
+: d2 "33,12,11,0,150,0" ;
+: d3 "0,111,0,10,233,0,0" ; 
+1 FOC 3 [ "d1,d2,d3" P 3 MOD ELEG EJEC DATOS ] CADA
+
+NOCADA
+
+3 FOC -5 ROTAR
+3 CICLO
+
+4 NVO lluvia ONDA 1x3 MAT 1 CICLO 1 PLAY 0 SOLO
+60 ZOOM
+
+CERO
+
+3 FOC 5 AZARS DATOS 1 CICLO
+
+4 FOC PARAR

@@ -102,7 +102,7 @@ vm.usar({
     REV: m => { const v = bool(m), s = foco(); if (s.isReversed !== v) s.toggleReverse(); },
     MUTE: m => foco().setMute(bool(m)),
     SOLO: m => foco().setSolo(bool(m)),
-    CTRL: m => { const v = bool(m), w = foco().view; if (w.ctrlHidden() === v) w.toggleControls(); },
+    CTRL: m => { const v = bool(m), w = foco().view; if (w.abierta() !== v) w.toggleControls(); },
     TCTRL: () => foco().view.toggleControls(),
     GET: () => { vm.insertar.push(codigoDe(foco())); },
     GETT: () => { vm.insertar.push(App.sequencers.map(codigoDe).join('\n\n')); }
@@ -173,6 +173,12 @@ vm.usar({
     NOCADA: () => quitarCada(foco()),
     PARAR: () => { App.sequencers.forEach(quitarCada); relojes.forEach(clearTimeout); relojes.clear(); },
     N: m => m.push(vm.vuelta || 0),
+    // ejecuta un texto (o un bloque) como código
+    EJEC: m => {
+      const q = m.pop();
+      if ((m.hondo = (m.hondo || 0) + 1) > 50) { m.hondo = 0; throw new Error('demasiada recursión'); }
+      try { m.correr(q.b || m.tokenizar(q), 1); } finally { m.hondo = Math.max(0, m.hondo - 1); }
+    },
     LUEGO: m => {
       const b = m.bloque(), seg = m.num(), s = foco();
       const r = setTimeout(() => { relojes.delete(r); ejecutar(s, b, 0); }, seg * 1000);
@@ -212,13 +218,13 @@ vm.usar({
     SI: 'cond [ ... ] →', SINO: 'cond [ si ] [ no ] →',
     CADA: 'n [ ... ] →  repite cada n pasos de la pista (una por pista)',
     NOCADA: 'quita la repetición de la pista', PARAR: 'quita repeticiones, rampas y esperas',
-    N: '→ n  veces que se ejecutó el CADA actual', LUEGO: 'seg [ ... ] →  ejecuta una vez, después',
+    N: '→ n  veces que se ejecutó el CADA actual', EJEC: '"texto" →  lo ejecuta como código (sirve con ELEG)', LUEGO: 'seg [ ... ] →  ejecuta una vez, después',
     HACIA: 'valor seg [ CUT ] →  cambia gradualmente un control', ELEG: '"a,b,c" i →  elemento i (cíclico)',
     NOTA: 'midi → Hz   (69 = La 440)', DECIR: '"texto" →  lo muestra en el registro',
     RATE: 'Hz →  del WAV grabado: 0 (original) 8000 11025 22050 32000 44100 48000 96000',
     '//': 'comentario hasta fin de línea', '/* */': 'comentario de bloque (Ctrl+/ comenta líneas)',
     '[ ]': 'bloque de código para SI, CADA, LUEGO', '"..."': 'texto literal',
-    Teclas: 'Alt+Enter bloque · Alt+Shift+Enter todo · Alt+G traer · Alt+E ocultar panel · Alt+Z zen · Alt+C compactar pista (con Shift: todas) · Ctrl+/ comentar',
+    Teclas: 'Alt+Enter bloque · Alt+Shift+Enter todo · Alt+G traer · Alt+E ocultar panel · Alt+Z zen · números y letras sobre la pista: ver ? de la barra · arrastrar audios, .json o .pila · Alt+C compactar pista (con Shift: todas) · Ctrl+/ comentar · Ctrl+S guardar código',
     Panel: 'se acopla (arrastrar su borde), flota o sale a ventana propia'
   }
 });

@@ -188,7 +188,7 @@ SequencerView.prototype._buildDOM = function (state) {
   var dimsValue = grid.width + 'x' + grid.height;
 
   this.element = this._el('div', 'pista');
-  this.element.dataset.tab = 'sonido';
+  this.element.classList.add('v-sonido');
   this.element.tabIndex = -1;
 
   var header = this._el('header');
@@ -291,7 +291,13 @@ SequencerView.prototype._buildDOM = function (state) {
   [['sonido', 'Sonido', soundControls], ['fx', 'FX', fxControls], ['matriz', 'Matriz', matrixControls]].forEach(function (t) {
     var b = boton(nav, t[1], t[1]);
     b.dataset.t = t[0];
-    b.addEventListener('click', function () { self.element.dataset.tab = t[0]; });
+    b.title = 'Mostrar u ocultar ' + t[1];
+    b.addEventListener('click', function () {
+      var cl = self.element.classList;
+      cl.toggle('v-' + t[0]);
+      // siempre queda al menos un grupo visible
+      if (!['v-sonido', 'v-fx', 'v-matriz'].some(function (x) { return cl.contains(x); })) cl.add('v-' + t[0]);
+    });
     t[2].classList.add('p-' + t[0]);
     paneles.appendChild(t[2]);
   });
@@ -322,6 +328,9 @@ SequencerView.prototype._buildDOM = function (state) {
   this.element.addEventListener('pointerover', acomodar);
   this.element.addEventListener('focusin', acomodar);
   this.element.appendChild(canvasDiv);
+  this.tag.title = 'Doble clic: abrir o compactar';
+  this.tag.tabIndex = 0;
+  this.tag.addEventListener('dblclick', function () { self.toggleControls(); });
   this.element.appendChild(this.tag);
   this.element.appendChild(this.controlsDiv);
   this.element.appendChild(this.statusLine);
@@ -472,7 +481,16 @@ SequencerView.prototype._bindEvents = function () {
   });
 };
 
+// en zen se abre solo a la vista: el estado de la pista no cambia
+SequencerView.prototype.abierta = function () {
+  return document.body.classList.contains('zen') ? this.element.classList.contains('zen-abierta') : !this.ctrlHidden();
+};
+
 SequencerView.prototype.toggleControls = function () {
+  if (document.body.classList.contains('zen')) {
+    this.element.classList.toggle('zen-abierta');
+    return;
+  }
   this.controlsDiv.classList.toggle('hidden');
 
   var hidden = this.controlsDiv.classList.contains('hidden');

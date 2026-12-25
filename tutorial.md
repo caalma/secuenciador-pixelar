@@ -4,11 +4,11 @@
 
 ## Para empezar
 
-1. Descomprimí `app-generadora-de-sonido.zip`.
-2. Abrí `index.html` con doble clic (funciona en el navegador, sin instalar nada).
-3. Apretá **+** para crear una pista, pintá algunos puntos y apretá **Play**.
+1. Descargá el repositorio `https://github.com/caalma/secuenciador-pixelar` y descomprimilo.
+2. Abrí `docs/index.html` con doble clic (funciona en el navegador, sin instalar nada).
+3. Apretá **+** para crear una pista, pintá algunos puntos y apretá **Play**, o **|>**.
 
-Usá auriculares o parlantes, con el volumen bajo al principio.
+> Usá auriculares o parlantes, con el volumen bajo al principio.
 
 ## La idea
 
@@ -24,27 +24,28 @@ Podés tener muchas pistas sonando juntas, cada una con su sonido y su velocidad
 
 ### Barra de arriba
 
-| Control | Qué hace |
-| --- | --- |
-| + | Crea una pista |
-| All Play / All Pause | Arranca o pausa todas |
-| SYNC | Mantiene las pistas empezando juntas |
-| VOL (perilla) | Volumen general |
-| REC | Graba lo que suena y descarga un WAV al detener |
-| Selector de rate | Calidad del WAV (menos Hz suena más “gastado”) |
-| ♫ | Carga tus propias grabaciones para usarlas como sonido |
-| Flecha hacia abajo / hacia arriba | Importar / exportar tu proyecto |
-| pila-code | Muestra u oculta el panel de código |
-| zen-mode | Deja solo las grillas, para mirar la música |
-| ? | Ayuda general |
+| Control              | Qué hace                                                           |
+|----------------------|--------------------------------------------------------------------|
+| +                    | Crea una pista.                                                    |
+| All Play / All Pause | Arranca o pausa todas las secuencias.                              |
+| SYNC                 | Mantiene las secuencias empezando juntas.                          |
+| VOL (perilla)        | Volumen general.                                                   |
+| REC                  | Graba lo que suena y descarga un WAV al detener                    |
+| Selector de rate     | Calidad del WAV (menos Hz suena más “gastado”)                     |
+| ♫                    | Carga tus propias muestras. Acepta: wav, flac, mp3, m4a, ogg, opus |
+| Flecha hacia abajo   | Importar tu proyecto. En formato json.                             |
+| Flecha hacia arriba  | Exportar tu proyecto. En formato json.                             |
+| PilaCode             | Muestra u oculta el panel de código                                |
+| ZenMode              | Deja solo las grillas, para mirar las secuencias                   |
+| ?                    | Ayuda general                                                      |
 
-### En cada pista
+### En cada secuencia
 
 - Arriba: el **puntito** (ámbar en la pista elegida), el **nombre** (se puede cambiar), play/pausa, **M** (silenciar), **S** (escuchar sola) y el menú **⋯**.
 - En **⋯**: Detener, Invertir (al revés), Compactar / abrir, Ajustar grilla, Duplicar y Borrar.
-- En la grilla, el clic o el dedo pintan y el clic derecho borra. Los puntos son siempre cuadrados.
+- En la grilla, el clic o el dedo pintan y el clic derecho borra.
 - Pestaña **Sonido:** tipo de sonido (ONDA), altura (FREQ), deslizamiento (GLIS), segundos por fila (CICLO), suavidad (FADE), volumen (AMP), izquierda o derecha (PAN) y, con audios propios, INICIO.
-- Pestaña **FX:** filtro (FILTRO, CUT, Q) y eco (TIME, FDBK, MIX). Si la tarjeta es ancha, Sonido y FX se ven juntas.
+- Pestaña **FX:** filtro (FILTRO, CUT, Q) y eco (TIME, FDBK, MIX). Cada pestaña se muestra u oculta por separado, así podés ver las que quieras a la vez.
 - Pestaña **Matriz:** tamaño, zoom, gris y grosor del pincel, limpiar y rellenar.
 - Las **perillas** se arrastran hacia arriba o abajo (con Shift, más fino). Doble clic para escribir el número.
 - La vista **compacta** muestra solo la grilla y el nombre. Los botones aparecen arriba de la grilla, sin taparla, al pasar el mouse o tocar la etiqueta del nombre. Cada tarjeta compacta toma el tamaño de su matriz.
@@ -52,7 +53,7 @@ Podés tener muchas pistas sonando juntas, cada una con su sonido y su velocidad
 
 ## Tu primer código
 
-Abrí el panel con **pila-code**. Escribí esto:
+Abrí el panel con **PilaCode**. Escribí esto:
 
 ```
 bombo NVO
@@ -67,7 +68,7 @@ Poné el cursor en cualquiera de esas líneas y apretá **Alt+Enter** (en Mac, O
 La regla principal: **primero el valor, después la palabra**. `55 FREC` quiere decir “frecuencia 55”.
 
 - Las palabras van en MAYÚSCULAS y se separan con espacios.
-- `bombo NVO` crea la pista llamada bombo. Si ya existe, la elige.
+- `bombo NVO` crea la secuencia llamada bombo. Si ya existe, la elige.
 - Lo que escribís afecta a la pista elegida. Para cambiar de pista: `bombo FOC`.
 - `"255,0,0,0" DATOS` pinta la grilla con esos grises, de 0 a 255. Si faltan números, se repiten.
 
@@ -75,22 +76,37 @@ Ahora cambiá `55` por `90` y volvé a apretar Alt+Enter.
 
 ## Bloques y atajos
 
-Un **bloque** son líneas seguidas, sin líneas vacías en el medio. Así podés armar una canción por partes y lanzarlas cuando quieras.
+Un **bloque** son líneas seguidas, sin líneas vacías en el medio. Así podés armar una pieza por partes y lanzarlas cuando quieras.
 
-| Atajo | Qué hace |
-| --- | --- |
-| Alt+Enter | Ejecuta el bloque donde está el cursor |
-| Alt+Shift+Enter | Ejecuta todo |
-| Alt+G | Escribe el código de la pista elegida |
-| Alt+E | Muestra u oculta el panel |
-| Ctrl+/ | Activa o desactiva líneas |
+| Atajo           | Qué hace                               |
+|-----------------|----------------------------------------|
+| Alt+Enter       | Ejecuta el bloque donde está el cursor |
+| Alt+Shift+Enter | Ejecuta todo                           |
+| Alt+G           | Escribe el código de la pista elegida  |
+| Alt+E           | Muestra u oculta el panel              |
+| Ctrl+/          | Activa o desactiva líneas              |
 
 **Atajos de las pistas** (fuera del panel de código, salvo los de compactar):
 
-- **Alt+C** compacta o abre la pista elegida. **Alt+Shift+C** hace lo mismo con todas.
 - Flechas arriba y abajo cambian de pista.
-- **P** play/pausa, **R** invertir, **S** detener y **Delete** borrar.
-- **O, F, C, D, L, A, Z** saltan a ONDA, FREQ, CICLO, tamaño, gris, pincel y zoom.
+- **P** play/pausa, **R** invertir, **S** detener, **M** silenciar y **Delete** borrar.
+- Los números pintan más fácil: **1** a **9** eligen un gris del 10 % al 90 %, y **0** el blanco.
+- Una letra elige un control: **G** gris, **B** pincel, **Z** zoom, **D** tamaño, **O** onda, **F** frecuencia, **C** ciclo, **E** fade, **A** volumen, **L** paneo, **H** glis, **J** inicio, **I** filtro, **U** corte, **Q** resonancia, **T** eco (tiempo), **K** repeticiones, **X** mezcla.
+- Con un control elegido, los números fijan un porcentaje y las flechas lo ajustan (con Shift, de a más). **Esc** o **Enter** lo sueltan. Funciona también en compacta y en zen.
+- En tamaño (**D**), izquierda y derecha cambian las columnas; arriba y abajo, las filas.
+- **Alt+C** compacta o abre la pista elegida y **Alt+Shift+C** todas.
+
+### Arrastrar archivos desde el exterior
+
+Soltá sobre la ventana un audio (o varios) para cargarlo, un `.json` para abrir un proyecto, o un texto o `.pila` para reemplazar el código del panel (Ctrl+Z lo recupera).
+
+### Guardar tu trabajo
+
+- El botón de exportar (flecha hacia arriba) guarda las pistas en un `.json`.
+- **Guardar** en el panel de código (o **Ctrl+S**) descarga el código en un `.pila`, y **Abrir** lo vuelve a cargar.
+- En los dos casos se pide un nombre: **Enter** acepta el que aparece y **Esc** cancela.
+
+Para no perder nada, guardá las dos cosas: el proyecto y el código.
 
 Para anotar o apagar cosas sin borrarlas:
 
@@ -106,41 +122,41 @@ El botón **✓ Ajuste** del panel decide si las líneas largas bajan al rengló
 
 ### Modo zen
 
-Con **zen-mode**, **Alt+Z** o `1 ZEN` desaparecen el título y la barra, y quedan solo las grillas moviéndose. Para volver: **Alt+Z**, **Esc**, **✕ zen** o `0 ZEN`.
+Con **ZenMode**, **Alt+Z** o `1 ZEN` desaparecen el título y la barra, y quedan solo las grillas moviéndose. Para volver: **Alt+Z**, **Esc**, **✕ zen** o `0 ZEN`.
 
 **El mejor truco:** pintá una pista a mano, escribí `GET` y ejecutá. Aparece todo su código para que lo estudies o lo cambies. Si cambiás el nombre en la línea `NVO`, creás una copia.
 
 ## Palabras para cada pista
 
-| Ejemplo | Qué hace |
-| --- | --- |
-| `16x4 MAT` | 16 columnas y 4 filas. El dibujo se reacomoda en orden |
-| `square ONDA` | Tipo de sonido: sine, triangle, square, sawtooth, white, pink, brown o tu audio |
-| `220 FREC` | Altura: número más grande, más agudo |
-| `2 CICLO` | Segundos por fila |
-| `0.8 AMP` | Volumen de la pista (0 a 2) |
-| `60 FADE` | Suavidad (0 a 100) |
-| `-1 PAN` | De -1 (izquierda) a 1 (derecha) |
-| `lp FILTRO  800 CUT  5 Q` | Filtro: off, lp, hp o bp, con su corte y resonancia |
-| `0.3 TIME  0.5 FDBK  0.4 MIX` | Eco: demora, repeticiones y cantidad |
-| `1 PLAY` / `0 PLAY` | Arranca o pausa |
-| `STOP`, `1 REV`, `1 MUTE`, `1 SOLO` | Detener, al revés, silenciar, sola |
-| `LIMPIAR`, `200 GRIS RELLENAR` | Vaciar o llenar la grilla |
-| `3 255 PIX` | Pinta un punto (se cuenta desde 0) |
-| `1 ROTAR` | Corre el dibujo un lugar |
-| `16 AZARS DATOS` | Dibujo al azar |
-| `40 ZOOM`, `0 CTRL` | Agranda los puntos, esconde controles |
-| `DEL` | Borra la pista |
+| Ejemplo                             | Qué hace                                                                        |
+|-------------------------------------|---------------------------------------------------------------------------------|
+| `16x4 MAT`                          | 16 columnas y 4 filas. El dibujo se reacomoda en orden                          |
+| `square ONDA`                       | Tipo de sonido: sine, triangle, square, sawtooth, white, pink, brown o tu audio |
+| `220 FREC`                          | Altura: número más grande, más agudo                                            |
+| `2 CICLO`                           | Segundos por fila                                                               |
+| `0.8 AMP`                           | Volumen de la secuencia (0 a 2)                                                 |
+| `60 FADE`                           | Suavidad (0 a 100)                                                              |
+| `-1 PAN`                            | De -1 (izquierda) a 1 (derecha)                                                 |
+| `lp FILTRO  800 CUT  5 Q`           | Filtro: off, lp, hp o bp, con su corte y resonancia                             |
+| `0.3 TIME  0.5 FDBK  0.4 MIX`       | Eco: demora, repeticiones y cantidad                                            |
+| `1 PLAY` / `0 PLAY`                 | Arranca o pausa                                                                 |
+| `STOP`, `1 REV`, `1 MUTE`, `1 SOLO` | Detener, al revés, silenciar, sola                                              |
+| `LIMPIAR`, `200 GRIS RELLENAR`      | Vaciar o llenar la grilla                                                       |
+| `3 255 PIX`                         | Pinta un punto (se cuenta desde 0)                                              |
+| `1 ROTAR`                           | Corre el dibujo un lugar                                                        |
+| `16 AZARS DATOS`                    | Dibujo al azar                                                                  |
+| `40 ZOOM`, `0 CTRL`                 | Agranda los puntos, esconde controles                                           |
+| `DEL`                               | Borra la secuencia                                                              |
 
-Para todo el proyecto: `0.7 VOL`, `1 TPLAY` (todas), `CERO` (alinear), `1 REC` y `0 REC` (grabar y detener), `DELT` (borra todas las pistas, con cuidado).
+Para todo el proyecto: `0.7 VOL`, `1 TPLAY` (todas), `CERO` (alinear), `1 REC` y `0 REC` (grabar y detener), `DELT` (borra todas las pistas).
 
 ## Notas musicales
 
 En vez de frecuencias podés usar notas con número: `60 NOTA FREC` es un Do.
 
 | Do | Re | Mi | Fa | Sol | La | Si | Do |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 60 | 62 | 64 | 65 | 67 | 69 | 71 | 72 |
+|----|----|----|----|-----|----|----|----|
+| 60 | 62 | 64 | 65 | 67  | 69 | 71 | 72 |
 
 Sumá 12 para subir una octava y restá 12 para bajarla.
 
@@ -158,7 +174,7 @@ melodia NVO
 1 PLAY
 ```
 
-Cada pista tiene un solo `CADA`: si ponés otro, reemplaza al anterior. Para frenarlo: `NOCADA` (esa pista) o `PARAR` (todo).
+Cada secuencia tiene un solo `CADA`: si ponés otro, reemplaza al anterior. Para frenarlo: `NOCADA` (esa pista) o `PARAR` (todo).
 
 ### Azar
 
@@ -200,6 +216,15 @@ melodia FOC eco
 
 Entre `:` y `;` le ponés nombre a una receta. Después la usás como cualquier otra palabra.
 
+Con `EJEC` un texto se ejecuta como si lo escribieras. Junto con `ELEG` sirve para elegir qué receta usar:
+
+```
+: seco off FILTRO 0 MIX ;
+: lejos lp FILTRO 700 CUT 0.6 MIX ;
+melodia FOC
+8 [ "seco,lejos" N ELEG EJEC ] CADA
+```
+
 ### Deslizar la altura: GLIS
 
 Normalmente cada punto suena a una altura fija. Con `GLIS`, la altura sube o baja mientras el punto suena. El número está en semitonos: `12 GLIS` sube una octava, `-12 GLIS` la baja y `0 GLIS` la deja quieta. Va de -36 a 36.
@@ -225,7 +250,7 @@ El proyecto exportado guarda el nombre del audio, no el sonido: hay que cargarlo
 
 ## Si algo no suena
 
-1. ¿La pista está en Play? Probá `1 PLAY`.
+1. ¿La secuencia está en Play? Probá `1 PLAY`.
 2. ¿La grilla está negra? Probá `255 GRIS RELLENAR`.
 3. ¿Hay otra pista en S (solo), o esta está en M?
 4. ¿El filtro tapa todo? Probá `off FILTRO`.

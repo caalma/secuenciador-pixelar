@@ -2,6 +2,7 @@
 const Zen = {
   poner(v) {
     document.body.classList.toggle('zen', v);
+    if (!v) App.views.forEach(x => x.element.classList.remove('zen-abierta'));
     App.views.forEach(x => x.render());
   },
   alternar() { this.poner(!document.body.classList.contains('zen')); },
@@ -16,7 +17,7 @@ const Zen = {
     document.addEventListener('keydown', e => {
       const escribiendo = /INPUT|TEXTAREA|SELECT/.test(e.target.tagName);
       if (e.altKey && !e.ctrlKey && e.code === 'KeyZ') { e.preventDefault(); e.stopPropagation(); this.alternar(); }
-      else if (e.key === 'Escape' && !escribiendo) this.poner(false);
+      else if (e.key === 'Escape' && !escribiendo && !KeyboardManager.armado) this.poner(false);
     }, true);
   }
 };

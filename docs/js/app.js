@@ -260,9 +260,7 @@ var App = {
     });
 
     var json = JSON.stringify(state, null, 2);
-    var blob = new Blob([json], { type: 'application/json' });
-
-    downloadBlob(blob, 'secuenciador-pixelar.json');
+    Archivos.guardar('json', json, 'Exportar proyecto como');
   },
 
   importProject: function (file) {
@@ -278,6 +276,7 @@ var App = {
         }
 
         self.clearAll();
+        Archivos.nombre('json', file.name);
 
         for (var i = 0; i < data.length; i++) {
           self.addSequencer(data[i], true);

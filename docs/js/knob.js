@@ -67,7 +67,7 @@ Knob.prototype.destroy = function () {};
 function revelar(el) {
   const tarjeta = el.closest('.pista'), panel = el.closest('.card-controls');
   if (tarjeta.classList.contains('minimized')) App.views.find(v => v.element === tarjeta).toggleControls();
-  tarjeta.dataset.tab = panel.className.match(/p-(\w+)/)[1];
+  tarjeta.classList.add('v-' + panel.className.match(/p-(\w+)/)[1]);
   el.focus();
 }
 Knob.prototype.focus = function () { revelar(this.el); };

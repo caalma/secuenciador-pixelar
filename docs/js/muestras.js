@@ -33,20 +33,22 @@ const Muestras = {
   elegir() {
     const input = document.createElement('input');
     input.type = 'file'; input.accept = 'audio/*'; input.multiple = true;
-    input.onchange = async () => {
-      for (const f of input.files) {
-        let n = f.name.replace(/\.[^.]*$/, '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-          .replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '') || 'audio';
-        if (WAVE_OPTIONS.some(o => o.value === n && !o.muestra)) n += '-mio';
-        const datos = await f.arrayBuffer();
-        try { await this.decodificar(n, datos.slice(0)); }
-        catch { alert('No pude leer el audio ' + f.name); continue; }
-        vm.decir('audio listo: ' + n + '   (usalo con  ' + n + ' ONDA)');
-        try { (await this.almacen('readwrite')).put(datos, n); }
-        catch { vm.decir(n + ' cargado, pero el navegador no permitió guardarlo'); }
-      }
-    };
+    input.onchange = () => this.cargar([...input.files]);
     input.click();
+  },
+
+  async cargar(archivos) {
+    for (const f of archivos) {
+      let n = f.name.replace(/\.[^.]*$/, '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '') || 'audio';
+      if (WAVE_OPTIONS.some(o => o.value === n && !o.muestra)) n += '-mio';
+      const datos = await f.arrayBuffer();
+      try { await this.decodificar(n, datos.slice(0)); }
+      catch { alert('No pude leer el audio ' + f.name); continue; }
+      vm.decir('audio listo: ' + n + '   (usalo con  ' + n + ' ONDA)');
+      try { (await this.almacen('readwrite')).put(datos, n); }
+      catch { vm.decir(n + ' cargado, pero el navegador no permitió guardarlo'); }
+    }
   },
 
   async olvidar(nombre) {

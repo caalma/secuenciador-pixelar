@@ -16,15 +16,11 @@
 .manual .lienzo canvas { margin: 0; flex: none; }
 .pista nav { display: flex; gap: 14px; border-bottom: 1px solid var(--border-soft); }
 .pista nav button { background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; height: 24px; min-width: 0; padding: 0 2px; color: var(--muted); }
-.pista[data-tab=sonido] [data-t=sonido], .pista[data-tab=fx] [data-t=fx], .pista[data-tab=matriz] [data-t=matriz] { color: var(--text); border-bottom-color: var(--accent); }
-.paneles { display: flex; gap: 14px; }
-.card-controls { flex: 1; display: none; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 8px 2px; align-content: start; }
-.pista[data-tab=sonido] .p-sonido, .pista[data-tab=fx] .p-fx, .pista[data-tab=matriz] .p-matriz { display: grid; }
+.pista.v-sonido [data-t=sonido], .pista.v-fx [data-t=fx], .pista.v-matriz [data-t=matriz] { color: var(--text); border-bottom-color: var(--accent); }
+.paneles { display: flex; flex-wrap: wrap; gap: 14px; }
+.card-controls { flex: 1 1 250px; display: none; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 8px 2px; align-content: start; }
+.pista.v-sonido .p-sonido, .pista.v-fx .p-fx, .pista.v-matriz .p-matriz { display: grid; }
 @container (max-width: 300px) { .card-controls { grid-template-columns: repeat(3, 1fr); } }
-@container (min-width: 600px) {
-  .pista[data-tab=sonido] .p-fx, .pista[data-tab=fx] .p-sonido { display: grid; }
-  .pista[data-tab=sonido] [data-t=fx], .pista[data-tab=fx] [data-t=sonido] { color: var(--text); border-bottom-color: var(--accent); }
-}
 .card-controls .control-group { align-items: center; min-width: 0; }
 .card-controls .control-group.ancho { grid-column: 1 / -1; flex-direction: row; justify-content: flex-start; gap: 8px; }
 .ancho select, .ancho input { height: 26px; font-size: 11px; max-width: 160px; padding: 0 6px; }
@@ -38,18 +34,18 @@
 .knob em input { width: 46px; font-size: 10px; text-align: center; background: var(--field); color: var(--text); border: 1px solid var(--accent); }
 .tag { display: none; }
 /* compacta: el ancho lo define solo la matriz (según ZOOM); etiqueta y menú flotan sobre el borde */
-:is(.pista.minimized, body.zen .pista) { container-type: normal; flex: 0 0 auto; width: max-content; min-width: 40px; max-width: 100%; padding: 7px 4px 4px; gap: 0; border-radius: 8px; }
-:is(.pista.minimized, body.zen .pista) :is(.card-body, .status-line) { display: none; }
-:is(.pista.minimized, body.zen .pista) .lienzo { overflow: hidden; align-items: flex-start; justify-content: center; }
-:is(.pista.minimized, body.zen .pista) .lienzo canvas { width: var(--w) !important; max-width: 100% !important; min-width: 0; flex: 0 1 auto; margin: 0; }
-:is(.pista.minimized, body.zen .pista) .tag { display: flex; position: absolute; z-index: 5; top: -12px; left: 6px; max-width: calc(100% - 8px); height: 27px; align-items: center; gap: 6px; padding: 0 7px; font-size: 11px; white-space: nowrap; background: var(--panel-2); border: 1px solid var(--border-soft); border-radius: 7px; cursor: pointer; }
+:is(.pista.minimized:not(body.zen *), body.zen .pista:not(.zen-abierta)) { container-type: normal; flex: 0 0 auto; width: max-content; min-width: 40px; max-width: 100%; padding: 7px 4px 4px; gap: 0; border-radius: 8px; }
+:is(.pista.minimized:not(body.zen *), body.zen .pista:not(.zen-abierta)) :is(.card-body, .status-line) { display: none; }
+:is(.pista.minimized:not(body.zen *), body.zen .pista:not(.zen-abierta)) .lienzo { overflow: hidden; align-items: flex-start; justify-content: center; }
+:is(.pista.minimized:not(body.zen *), body.zen .pista:not(.zen-abierta)) .lienzo canvas { width: var(--w) !important; max-width: 100% !important; min-width: 0; flex: 0 1 auto; margin: 0; }
+:is(.pista.minimized:not(body.zen *), body.zen .pista:not(.zen-abierta)) .tag { display: flex; position: absolute; z-index: 5; top: -12px; left: 6px; max-width: calc(100% - 8px); height: 27px; align-items: center; gap: 6px; padding: 0 7px; font-size: 11px; white-space: nowrap; background: var(--panel-2); border: 1px solid var(--border-soft); border-radius: 7px; cursor: pointer; }
 .tag span { overflow: hidden; text-overflow: ellipsis; }
 .tag .dot { width: 7px; height: 7px; }
-:is(.pista.minimized, body.zen .pista) header { display: none; position: absolute; z-index: 20; left: 0; bottom: calc(100% - 7px); width: max-content; padding: 3px; gap: 2px; border-radius: 8px; background: #0d1017f5; border: 1px solid var(--border-soft); }
-:is(.pista.minimized, body.zen .pista):is(:has(.tag:hover), :has(.tag:focus)) header,
-:is(.pista.minimized, body.zen .pista) header:is(:hover, :focus-within) { display: flex; }
-:is(.pista.minimized, body.zen .pista) header .id-input { flex: none; width: 9ch; }
-:is(.pista.minimized, body.zen .pista) header :is(button, summary) { min-width: 24px; padding: 0 5px; }
+:is(.pista.minimized:not(body.zen *), body.zen .pista:not(.zen-abierta)) header { display: none; position: absolute; z-index: 20; left: 0; bottom: calc(100% - 7px); width: max-content; padding: 3px; gap: 2px; border-radius: 8px; background: #0d1017f5; border: 1px solid var(--border-soft); }
+:is(.pista.minimized:not(body.zen *), body.zen .pista:not(.zen-abierta)):is(:has(.tag:hover), :has(.tag:focus)) header,
+:is(.pista.minimized:not(body.zen *), body.zen .pista:not(.zen-abierta)) header:is(:hover, :focus-within) { display: flex; }
+:is(.pista.minimized:not(body.zen *), body.zen .pista:not(.zen-abierta)) header .id-input { flex: none; width: 9ch; }
+:is(.pista.minimized:not(body.zen *), body.zen .pista:not(.zen-abierta)) header :is(button, summary) { min-width: 24px; padding: 0 5px; }
 #sequencers-container:has(.minimized), body.zen #sequencers-container { gap: 12px 4px; }
 
 /* modo zen */
@@ -72,3 +68,18 @@ body.zen #zen-salir:is(:hover, :focus) { opacity: 1; }
 
 /* barras de scroll delgadas */
 * { scrollbar-width: thin; scrollbar-color: #343d52 transparent; }
+
+body.zen .pista.zen-abierta { flex: 0 1 360px; }
+body.zen .pista.zen-abierta .card-body { display: block !important; }
+.aviso { position: absolute; z-index: 25; left: 50%; bottom: 4px; transform: translateX(-50%); padding: 2px 8px; font-size: 11px; white-space: nowrap; color: #0d1017; background: #f6c177; border-radius: 6px; pointer-events: none; }
+body.soltando::after { content: 'Soltá el archivo'; position: fixed; inset: 8px; z-index: 100; display: grid; place-items: center; border: 2px dashed var(--accent); border-radius: 12px; background: #0d1017cc; color: #e6e9f0; pointer-events: none; }
+
+dialog.nombre { background: var(--panel); color: var(--text); border: 1px solid var(--border-soft); border-radius: 12px; padding: 16px; width: min(340px, 90vw); }
+dialog.nombre::backdrop { background: #0008; }
+dialog.nombre label, dialog.nombre span, dialog.nombre menu { display: flex; gap: 6px; align-items: center; }
+dialog.nombre label { flex-direction: column; align-items: stretch; font-size: 13px; }
+dialog.nombre input { flex: 1; min-width: 0; padding: 6px 8px; background: var(--field); color: var(--text); border: 1px solid var(--accent); border-radius: 6px; }
+dialog.nombre b { font-weight: 400; color: var(--muted); }
+dialog.nombre menu { justify-content: flex-end; margin: 14px 0 0; padding: 0; }
+dialog.nombre button { padding: 5px 12px; background: var(--panel-2); color: var(--text); border: 1px solid var(--border-soft); border-radius: 7px; cursor: pointer; }
+dialog.nombre button[value=si] { background: var(--accent); color: #0d1017; }

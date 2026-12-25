@@ -6,6 +6,8 @@ const PanelCodigo = {
     caja.innerHTML = `<header><button data-a="blk" title="Evaluar bloque (Alt+Enter)">▶ Bloque</button>
       <button data-a="all" title="Evaluar todo (Alt+Shift+Enter)">▶▶ Todo</button>
       <button data-a="get" title="Traer datos (Alt+G)">Traer</button>
+      <button data-a="abrir" title="Abrir un archivo de código">Abrir</button>
+      <button data-a="save" title="Guardar el código en un archivo (Ctrl+S)">Guardar</button>
       <button data-a="stop" title="Quitar todas las repeticiones CADA">■ CADA</button>
       <button data-a="wrap" title="Ajuste de línea">✓ Ajuste</button>
       <button data-a="ayu" title="Ayuda">?</button><span></span>
@@ -25,6 +27,7 @@ const PanelCodigo = {
     caja.addEventListener('keydown', e => {
       e.stopPropagation();
       if (e.ctrlKey && (e.key === '/' || e.code === 'Slash')) { e.preventDefault(); this.comentar(); }
+      else if ((e.ctrlKey || e.metaKey) && e.code === 'KeyS') { e.preventDefault(); this.accion('save'); }
       else if (e.altKey && e.key === 'Enter') { e.preventDefault(); this.accion(e.shiftKey ? 'all' : 'blk'); }
       else if (e.altKey && e.code === 'KeyG') { e.preventDefault(); this.accion('get'); }
       else if (e.altKey && e.code === 'KeyE') { e.preventDefault(); this.accion('x'); }
@@ -33,7 +36,7 @@ const PanelCodigo = {
       if (e.altKey && e.code === 'KeyE') { e.preventDefault(); this.alternar(); }
     });
     const btn = document.createElement('button');
-    btn.textContent = 'pila-code'; btn.title = 'Alt+E';
+    btn.textContent = 'PilaCode'; btn.title = 'Alt+E';
     btn.onclick = () => this.alternar();
     document.getElementById('sitio-codigo').replaceWith(btn);
     this.arrastrable(caja.querySelector('header'));
@@ -89,6 +92,16 @@ const PanelCodigo = {
     return l.slice(a, b + 1).join('\n').replace(/\u0001/g, ' ');
   },
 
+  // reemplaza todo el código; con Ctrl+Z se recupera lo anterior
+  reemplazar(texto, nombre) {
+    if (this.caja.classList.contains('hidden')) this.alternar();
+    const t = this.area;
+    t.focus(); t.select();
+    if (!t.ownerDocument.execCommand?.('insertText', false, texto)) t.value = texto;
+    this.guardar();
+    vm.decir('cargado ' + nombre + '   (Ctrl+Z recupera lo anterior)');
+  },
+
   comentar() {
     const t = this.area, v = t.value;
     const a = v.lastIndexOf('\n', t.selectionStart - 1) + 1;
@@ -105,6 +118,8 @@ const PanelCodigo = {
     if (a === 'win') return this.separar();
     if (a === 'x') return this.alternar();
     if (a === 'ayu') return this.verAyuda();
+    if (a === 'save') return Archivos.guardar('pila', this.area.value, 'Guardar código como', this.caja.ownerDocument);
+    if (a === 'abrir') return Archivos.abrirCodigo(this.caja.ownerDocument);
     if (a === 'wrap') return this.ajustar(this.area.parentElement.classList.contains('sin-wrap'));
     if (a === 'stop') return vm.eval('PARAR');
     const codigo = { all: this.area.value, blk: this.bloque(), get: 'GET' }[a];
@@ -151,10 +166,11 @@ const PanelCodigo = {
     if (!v) return vm.decir('El navegador bloqueó la ventana: permití las emergentes.');
     this.modo('ventana');
     this.ventana = v;
-    v.document.title = 'pila-code';
+    v.document.title = 'PilaCode';
     v.document.head.innerHTML = '';
     v.document.body.innerHTML = '';
     v.document.body.className = 'popup';
+    Arrastrar.init(v.document);
     document.querySelectorAll('link[rel=stylesheet]').forEach(l => {
       const c = v.document.createElement('link');
       c.rel = 'stylesheet'; c.href = l.href;

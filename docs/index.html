@@ -4,9 +4,9 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
         <title>Secuenciador - Pixelar</title>
-        <link rel="stylesheet" href="css/styles.css?v=3" />
-        <link rel="stylesheet" href="css/panel.css?v=5" />
-        <link rel="stylesheet" href="css/cards.css?v=7" />
+        <link rel="stylesheet" href="css/styles.css?v=9" />
+        <link rel="stylesheet" href="css/panel.css?v=9" />
+        <link rel="stylesheet" href="css/cards.css?v=9" />
     </head>
     <body>
 
@@ -27,7 +27,7 @@
             <button id="import-btn" title="Importar proyecto" aria-label="Importar proyecto"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 1v9M4.5 6.5 8 10l3.5-3.5M2 11v3h12v-3"/></svg></button>
             <button id="export-btn" title="Exportar proyecto" aria-label="Exportar proyecto"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 10V1M4.5 4.5 8 1l3.5 3.5M2 11v3h12v-3"/></svg></button>
             <span id="sitio-codigo"></span>
-            <button id="zen-btn" title="Modo zen (Alt+Z)">zen-mode</button>
+            <button id="zen-btn" title="Modo zen (Alt+Z)">ZenMode</button>
             <button id="help-btn" title="Ayuda">?</button>
             <input type="file" id="import-file" accept=".json" style="display:none" />
         </div>
@@ -55,9 +55,9 @@
                 <li>Importar: carga un proyecto completo desde JSON.</li>
                 <li>REC: graba la mezcla en tiempo real y descarga un archivo WAV al detener.</li>
                 <li>Rate: frecuencia de muestreo del WAV grabado. Se aplica al detener REC.</li>
-                <li>zen-mode (Alt+Z): oculta título y barra y muestra solo las grillas. Se sale con Alt+Z, Esc o «✕ zen».</li>
+                <li>ZenMode (Alt+Z): oculta título y barra y muestra solo las grillas. Se sale con Alt+Z, Esc o «✕ zen». Doble clic en la etiqueta (o Alt+C) abre los controles sin salir.</li>
                 <li>?: abre o cierra esta ayuda.</li>
-                <li>pila-code (Alt+E): panel de código pila-web. Sus palabras, atajos y comentarios están en el botón ? del panel.</li>
+                <li>PilaCode (Alt+E): panel de código pila-web. Sus palabras, atajos y comentarios están en el botón ? del panel.</li>
             </ul>
 
             <h2>Perillas</h2>
@@ -78,7 +78,7 @@
                 <li>El puntito ámbar marca la pista en foco. El nombre se puede editar.</li>
                 <li>Cabecera: play/pausa, M (silenciar), S (solo) y ⋯.</li>
                 <li>⋯: Detener, Invertir, Compactar / abrir, Ajustar grilla, Duplicar y Borrar.</li>
-                <li>Pestañas Sonido, FX y Matriz. En tarjetas anchas, Sonido y FX se ven juntas.</li>
+                <li>Pestañas Sonido, FX y Matriz: cada una se muestra u oculta por separado.</li>
                 <li>Compacta (Alt+C; Alt+Shift+C todas): quedan grilla y nombre. Los botones aparecen sobre la grilla, sin taparla, al pasar el mouse o tocar la etiqueta con el nombre.</li>
                 <li>Grilla: clic o dedo pinta, clic derecho borra. Los píxeles son siempre cuadrados.</li>
                 <li>ZOOM fija un tamaño manual; "Ajustar grilla" vuelve a acomodarla al ancho.</li>
@@ -141,16 +141,15 @@
                 <li>R: invertir direccion.</li>
                 <li>S: detener.</li>
                 <li>Delete o Backspace: eliminar pista.</li>
+                <li>1 a 9 = 10 % a 90 %, 0 = 100 %. Sin elegir control, cambian el GRIS.</li>
+                <li>Una letra elige un control (también en compacta y zen): G gris, B pincel, Z zoom, D tamaño, O onda, F freq, C ciclo, E fade, A amp, L pan, H glis, J inicio, I filtro, U cut, Q q, T time, K fdbk, X mix.</li>
+                <li>Con un control elegido: números o flechas lo cambian (Shift: paso grande); Esc o Enter lo sueltan. En tamaño, ← → columnas y ↑ ↓ filas.</li>
+                <li>M: silenciar.</li>
+                <li>Exportar y «Guardar» del panel piden un nombre: Enter acepta el actual, Escape cancela. En el panel: Ctrl+S guarda el código y «Abrir» lo carga.</li>
+                <li>Arrastrar archivos a la ventana: audios (se cargan), .json (importa), texto o .pila (reemplaza el código).</li>
                 <li>Alt+C: compactar o abrir la pista enfocada. Alt+Shift+C: todas.</li>
                 <li>Alt+E: mostrar u ocultar el panel de código.</li>
                 <li>En el panel: Alt+Enter bloque, Alt+Shift+Enter todo, Alt+G traer datos, Ctrl+/ comentar.</li>
-                <li>O: forma de onda.</li>
-                <li>F: frecuencia.</li>
-                <li>C: ciclo.</li>
-                <li>D: dimensiones.</li>
-                <li>L: gris.</li>
-                <li>A: pincel.</li>
-                <li>Z: zoom.</li>
             </ul>
         </div>
 
@@ -173,6 +172,8 @@
         <script src="js/resaltado.js"></script>
         <script src="js/muestras.js"></script>
         <script src="js/zen.js"></script>
+        <script src="js/arrastrar.js"></script>
+        <script src="js/archivos.js"></script>
         <script src="js/panel-codigo.js"></script>
         <script src="js/main.js"></script>
 
