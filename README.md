@@ -18,7 +18,7 @@ Disponible online en: <https://caalma.github.io/secuenciador-pixelar/>
 
 Abrí el [enlace online](https://caalma.github.io/secuenciador-pixelar/), o descargá el proyecto y abrí `index.html` en el navegador. No necesita instalación ni servidor.
 
-Para probar el código, abrí el panel **pila-code**, pegá esto y apretá **Alt+Enter**:
+Para probar el código, abrí el panel **PilaCode**, pegá esto y apretá **Alt+Enter**:
 
 ```
 bombo NVO
