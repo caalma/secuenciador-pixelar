@@ -1,13 +1,13 @@
 var BG = 0;
 
 var WAVE_OPTIONS = [
-  { value: 'sine', label: 'Sinusoidal' },
-  { value: 'triangle', label: 'Triangular' },
-  { value: 'square', label: 'Cuadrada' },
-  { value: 'sawtooth', label: 'Diente de sierra' },
-  { value: 'white', label: 'Ruido blanco' },
-  { value: 'pink', label: 'Ruido rosa' },
-  { value: 'brown', label: 'Ruido marron' }
+  { value: 'sine', label: 'sine' },
+  { value: 'triangle', label: 'triangle' },
+  { value: 'sawtooth', label: 'sawtooth' },
+  { value: 'square', label: 'square' },
+  { value: 'white', label: 'white (Ruido)' },
+  { value: 'pink', label: 'pink (Ruido)' },
+  { value: 'brown', label: 'brown (Ruido)' }
 ];
 
 var FILTER_OPTIONS = [
