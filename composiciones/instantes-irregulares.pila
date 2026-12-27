@@ -1,0 +1,14 @@
+// instantes irregulares 
+
+1 RELOJ  1 ZEN DELT  PARAR
+
+"http://localhost:8000/lluvia.ogg" SLURP
+"http://localhost:8000/regla.flac" SLURP
+
+1 NVO lluvia ONDA 1x5 MAT 255,2,0 DATOS 30 ZOOM  1 PLAY
+5 [ 0 1.fil VAL 1.col VAL MUL 1 RES AZAR 0 255 AZAR PIX ] cpix CADA 
+ 
+2 NVO  regla ONDA  1x5 MAT  123,80,56 DATOS  1.4 CICLO  3 SALA  5 COLA  200 FREC  30 ZOOM  1 PLAY
+5 [ 2.frec VAL  -20 20 AZAR  SUM  FREC ] cfrec CADA 
+3 [ 3 AZARS DATOS ] cdatos CADA 
+1 [ 0 20 AZAR  10 DIV  CICLO ] cciclo CADA 

@@ -1,0 +1,28 @@
+/* REFLEJO · después de escuchar a Pärt. Alt+Shift+Enter una vez, unos 4 minutos. */
+: escala "55,57,59,60,62,64,66,67,69,71,72,74,76,78,79,81,83" ;
+: grado "0,1,-1,0,2,1,0,-2,-1,0,3,1,2,0,-3,-1,0,4,2,1,0" SWP ELEG ;
+: nota 11 SUM escala SWP ELEG NOTA ;
+: cuerda 1x1 MAT "255" DATOS 5.4 CICLO 0.3 ATQ 0.4 CAI 6 COLA 0.45 SALA ;
+: luz N 8 MOD 9 MUL 4 SUM OVR SUM 255 "espejo,datos," ROT , SWP PUT  N 8 MOD 9 MUL 4 SUM SWP RES "espejo,datos," SWP , 110 PUT ;
+: entra FOC 12 [ AMP ] HACIA ;
+: sale FOC 0 18 [ AMP ] HACIA ;
+: uno 0.22 gotas entra  "Tres notas que suben. Se quedan ahí, sosteniendo." DECIR ;
+: dos 0.4 voz entra  "Una voz sale de una nota y vuelve a ella." DECIR ;
+: tres 0.25 reflejo entra  "El reflejo hace lo contrario, un instante después." DECIR ;
+: cuatro 0.14 hondo entra  0.3 raiz entra  "El reflejo del reflejo. Se parece al primero, pero llega de lejos." DECIR ;
+: cinco reflejo sale  hondo sale  "Se van los espejos." DECIR ;
+: seis voz sale  raiz sale  gotas FOC 0 30 [ AMP ] HACIA  "Quedan las tres notas. No quiero agregar nada." DECIR ;
+PARAR DELT 1 RELOJ 1 SYNC 0.7 VOL 1 ZEN
+espejo NVO 9x8 MAT "0" DATOS 1 MUTE 34 ZOOM
+gotas NVO 4x1 MAT "230,150,180,120" DATOS 3.6 CICLO sine ONDA 67 NOTA FREC 0.02 ATQ 0.7 CAI 4 COLA 0.35 SALA 0 AMP 34 ZOOM
+1 [ "67,71,74,71" P 1 SUM ELEG NOTA FREC ] suben CADA
+voz NVO cuerda triangle ONDA 0 nota FREC -0.25 PAN 0 AMP 40 ZOOM
+1 [ N grado DUP nota FREC luz ] canta CADA
+reflejo NVO cuerda sine ONDA 0 nota FREC 0.45 PAN 0 AMP 40 ZOOM
+1 [ 0 N 1 RES grado RES nota FREC ] invierte CADA
+hondo NVO cuerda sine ONDA 0 nota 0.5 MUL FREC 0.8 SALA -0.6 PAN 0 AMP 40 ZOOM
+1 [ N 2 RES grado nota 0.5 MUL FREC ] devuelve CADA
+raiz NVO 1x1 MAT "255" DATOS 10.8 CICLO sine ONDA 43 NOTA FREC 0.05 ATQ 0.6 CAI 0.3 SALA 0 AMP 40 ZOOM
+1 [ "43,43,48,43,50,43" N ELEG NOTA FREC ] apoya CADA
+1 TPLAY CERO
+uno  11 [ dos ] LUEGO  43 [ tres ] LUEGO  97 [ cuatro ] LUEGO  170 [ cinco ] LUEGO  196 [ seis ] LUEGO  232 [ 0 TPLAY 0 ZEN ] LUEGO

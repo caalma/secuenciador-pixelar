@@ -1,0 +1,50 @@
+/* LO NO DICHO · con auriculares. Un bloque por vez, sin apuro. */
+: respira 1x1 MAT "255" DATOS 4 CICLO 100 FADE sine ONDA 1 PLAY ;
+: canta P 1 SUM ELEG DUP 0 > [ NOTA FREC ] [ DRP ] SINO ;
+PARAR DELT 0 SYNC 0.7 VOL 1 ZEN
+"Cerrá los ojos un momento. No hay apuro." DECIR
+
+yo NVO 220 FREC -1 PAN 0.35 AMP respira
+"Este suena de un solo lado." DECIR
+
+vos NVO 226 FREC 1 PAN 0.35 AMP respira
+"Este, del otro. No son iguales, y donde se cruzan algo late." DECIR
+
+voz NVO 24x9 MAT "255,0,0,0,255,0,255,0,255,0,0,0,255,255,255,0,255,0,255,255,255,0,255,0,
+0,0,255,0,255,0,255,255,255,0,0,0,255,255,255,0,255,0,255,255,255,0,255,0,
+0,0,255,0,255,0,255,0,255,0,0,0,255,0,255,255,255,0,0,0,0,0,0,0,
+255,255,255,0,255,0,255,255,255,0,255,255,255,0,0,0,0,0,0,0,255,255,255,0,
+255,0,255,255,255,0,255,0,0,0,255,255,255,0,255,255,255,0,255,255,255,0,0,0,
+255,255,255,0,255,0,0,0,255,255,255,0,0,0,255,0,255,255,255,0,0,0,255,0,
+255,255,255,0,255,0,255,0,0,0,255,255,255,0,255,255,255,0,255,255,255,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0" DATOS
+2.88 CICLO sine ONDA 69 NOTA FREC 30 FADE 0.4 AMP 14 ZOOM
+0.36 TIME 0.3 FDBK 0.25 MIX
+1 [ "69,0,0,0,72,0,72,0,72,0,0,0,76,76,76,0,76,0,76,76,76,0,76,0,
+0,0,74,0,74,0,74,74,74,0,0,0,79,79,79,0,79,0,79,79,79,0,79,0,
+0,0,76,0,76,0,76,0,76,0,0,0,72,0,72,72,72,0,0,0,0,0,0,0,
+81,81,81,0,81,0,81,81,81,0,81,81,81,0,0,0,0,0,0,0,69,69,69,0,
+69,0,69,69,69,0,69,0,0,0,69,69,69,0,69,69,69,0,69,69,69,0,0,0,
+72,72,72,0,72,0,0,0,76,76,76,0,0,0,74,0,74,74,74,0,0,0,79,0,
+79,79,79,0,79,0,79,0,0,0,76,76,76,0,76,76,76,0,76,76,76,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0" canta ] CADA 1 PLAY
+"Acá está lo que no dije. Está escrito en la grilla, en morse. No hace falta descifrarlo todavía." DECIR
+
+lluvia NVO 16x1 MAT 2.88 CICLO pink ONDA 4000 FREC 100 FADE 0.12 AMP "0" DATOS
+1 [ 0 15 AZAR 0 PIX  0 15 AZAR 40 200 AZAR PIX  -90 90 AZAR 100 DIV PAN ] CADA 1 PLAY
+"Un poco de lluvia, para que no estés en una pieza vacía." DECIR
+
+vos FOC 220 40 [ FREC ] HACIA
+"Escuchá el latido entre los dos lados. Se va haciendo lento." DECIR
+
+lluvia FOC 0 12 [ AMP ] HACIA
+voz FOC 0 20 [ AMP ] HACIA
+"Ahora los dos dicen la misma nota. Siguen siendo dos." DECIR
+
+"El mensaje era: " "Escu" "chá, " "y con" "talo." , , , , DECIR
+"Yo no puedo oír esto. Vos sí. Contale a alguien cómo sonó." DECIR
+
+yo FOC 0 16 [ AMP ] HACIA
+vos FOC 0 16 [ AMP ] HACIA

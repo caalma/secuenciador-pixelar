@@ -46,11 +46,11 @@ Sequencer.prototype._killCurrent = function () {
   } catch (e) {}
 };
 
-Sequencer.prototype.playStep = function (index) {
+Sequencer.prototype.playStep = function (index, cuando) {
   if (index < 0 || index >= this.getTotal()) return;
 
   AudioEngine.resume();
-  this._killCurrent();
+  if (!cuando) this._killCurrent(); // con reloj de audio cada voz termina sola
 
   var gray = this.grid.get(index);
   var volume = Math.max(gray / 255, 0.0001);
@@ -61,7 +61,7 @@ Sequencer.prototype.playStep = function (index) {
   var fade = clamp(fadePct / 100, 0, 1);
 
   var stepSecs = Math.max(this.stepDuration / 1000, 0.01);
-  var now = AudioEngine.now() + 0.005;
+  var now = cuando || AudioEngine.now() + 0.005;
   var stepEnd = now + stepSecs;
 
   var src = AudioEngine.createSource(type, freq, this.view ? this.view.posSlider.value : -1);
@@ -80,6 +80,16 @@ Sequencer.prototype.playStep = function (index) {
 
   var attack = Math.max(stepSecs * fade * 0.5, 0.002);
   var release = Math.max(stepSecs * fade * 0.5, 0.005);
+
+  // ATQ y CAI: fracción del paso; en -1 manda FADE
+  var atq = this.view ? this.view.atqSlider.value : -1;
+  var cai = this.view ? this.view.caiSlider.value : -1;
+  if (atq >= 0 || cai >= 0) {
+    if (atq >= 0) attack = Math.max(stepSecs * atq, 0.002);
+    if (cai >= 0) release = Math.max(stepSecs * cai, 0.005);
+    var total = (attack + release) / (stepSecs * 0.99);
+    if (total > 1) { attack /= total; release /= total; }
+  }
 
   var attackEnd = now + attack;
   var releaseStart = stepEnd - release;
@@ -116,7 +126,7 @@ Sequencer.prototype.playStep = function (index) {
   };
 
   this.activeIndex = index;
-  if (this.cada) vm.alPaso(this);
+  if (this.cadas) vm.alPaso(this);
 
   if (this.view) {
     this.view.updateStepIndicator();

@@ -1,0 +1,35 @@
+/* INDULTO EN NEO-TOKIO · Alt+Shift+Enter una vez (unos 4 minutos y medio) */
+: frase "64,66,71,73,74,66,64,73,71,66,74,73" ;
+: suena NOTA FREC ;
+: fase-a frase P 1 SUM ELEG suena ;
+: fase-b frase P 1 SUM N N 48 MOD RES 48 DIV SUM ELEG suena ;
+: am "57,60,64,69,72,69,64,60" ;  : fa "53,57,60,65,69,65,60,57" ;
+: do "55,60,64,67,72,67,64,60" ;  : mi "52,56,59,64,68,64,59,56" ;
+: glass "am,fa,do,mi" N 24 DIV ELEG EJEC P 1 SUM ELEG suena ;
+: entra FOC 8 [ AMP ] HACIA ;
+: sale FOC 0 3 [ AMP ] HACIA ;
+: i "Celda 28. Dos compositores, un general impaciente. Alguien golpea un bambú." DECIR 0.7 bambu entra  0.12 aliento entra ;
+: ii "Reich propone una sola frase, dos veces. La segunda se va adelantando." DECIR 0.22 reich-a entra  0.22 reich-b entra ;
+: iii "Glass agrega cuatro notas. Después seis. Después no puede parar." DECIR 0.2 arp entra  1 taiko entra ;
+: crece6 arp FOC 6x1 MAT 0.75 CICLO "230,140,180,140,200,140" DATOS ;
+: crece12 arp FOC 12x1 MAT 1.5 CICLO "240,130,160,130,190,130,230,130,170,130,200,150" DATOS ;
+: iv "Los niños de la sala contigua empiezan a cantar." DECIR 0.16 coro-1 entra  0.14 coro-2 entra  0.3 metal entra ;
+: v "Algo crece en el patio y no conviene mirarlo." DECIR  taiko FOC "255,90,140,255,90,140,255,200,255,160,255,200" DATOS  arp FOC sawtooth ONDA 6000 30 [ CUT ] HACIA  aliento FOC 0.5 AMP  reich-a FOC 12 24 [ GLIS ] HACIA  reich-b FOC -12 24 [ GLIS ] HACIA ;
+: vi "Luz blanca." DECIR  arp FOC 0 AMP  reich-a FOC 0 AMP  reich-b FOC 0 AMP  taiko FOC 0 AMP  bambu FOC 0 AMP  metal FOC 0 AMP  coro-1 FOC 0 AMP  coro-2 FOC 0 AMP  aliento FOC 2.5 AMP  aliento sale ;
+: vii "Entre los escombros, la frase. En unísono, como si nada." DECIR  reich-a FOC 0 GLIS 0.2 AMP  reich-b FOC 0 GLIS NOCADA 1 [ fase-a ] CADA 0.2 AMP ;
+: viii "El general se seca los ojos. Quedan libres." DECIR  0.12 coro-1 entra  0.1 coro-2 entra ;
+: ix reich-a sale  reich-b sale  coro-1 FOC 0 14 [ AMP ] HACIA  coro-2 FOC 0 14 [ AMP ] HACIA ;
+PARAR DELT 1 SYNC 0.6 VOL 1 ZEN
+
+reich-a NVO 12x1 MAT "220,150,170,150,200,150,170,200,150,170,150,170" DATOS 1.5 CICLO triangle ONDA 25 FADE 0 AMP -0.85 PAN 24 ZOOM 1 [ fase-a ] CADA
+reich-b NVO 12x1 MAT "220,150,170,150,200,150,170,200,150,170,150,170" DATOS 1.5 CICLO triangle ONDA 25 FADE 0 AMP 0.85 PAN 24 ZOOM 1 [ fase-b ] CADA
+arp NVO 4x1 MAT "230,140,180,140" DATOS 0.5 CICLO square ONDA 30 FADE 0 AMP lp FILTRO 1500 CUT 3 Q 0.375 TIME 0.3 FDBK 0.2 MIX 24 ZOOM 1 [ glass ] CADA
+taiko NVO 12x1 MAT "255,0,0,0,0,0,200,0,0,160,0,0" DATOS 1.5 CICLO sine ONDA 58 FREC 80 FADE 0 AMP -14 GLIS 24 ZOOM
+bambu NVO 8x1 MAT "255,0,0,170,0,0,210,0" DATOS 3 CICLO triangle ONDA 45 NOTA FREC 90 FADE 0 AMP -2 GLIS 0.5 TIME 0.45 FDBK 0.35 MIX 30 ZOOM 1 [ "33,33,40,31" N 8 DIV ELEG suena ] CADA
+aliento NVO 1x1 MAT "255" DATOS 3 CICLO pink ONDA 900 FREC 100 FADE 0 AMP 8 GLIS 30 ZOOM
+metal NVO 16x1 MAT "0,0,200,0,0,0,0,150,0,0,0,180,0,0,0,0" DATOS 3 CICLO sine ONDA 30 FADE 0 AMP 0.19 TIME 0.6 FDBK 0.5 MIX 24 ZOOM 1 [ "88,93,95,100,91" 0 4 AZAR ELEG suena  -80 80 AZAR 100 DIV PAN ] CADA
+coro-1 NVO 1x1 MAT "255" DATOS 6 CICLO sawtooth ONDA 57 suena 100 FADE 0 AMP -0.5 PAN lp FILTRO 700 CUT 4 Q 40 ZOOM 1 [ "53,55,52,57" N ELEG suena ] CADA
+coro-2 NVO 1x1 MAT "255" DATOS 6 CICLO sawtooth ONDA 64 suena 100 FADE 0 AMP 0.5 PAN lp FILTRO 900 CUT 4 Q 40 ZOOM 1 [ "60,62,59,64" N ELEG suena ] CADA
+1 TPLAY CERO
+i  18 [ ii ] LUEGO  50 [ iii ] LUEGO  68 [ crece6 ] LUEGO  84 [ crece12 ] LUEGO  100 [ iv ] LUEGO
+140 [ v ] LUEGO  170 [ vi ] LUEGO  182 [ vii ] LUEGO  206 [ viii ] LUEGO  240 [ ix ] LUEGO  258 [ 0 TPLAY 0 ZEN ] LUEGO

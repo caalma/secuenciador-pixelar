@@ -51,9 +51,44 @@ const Muestras = {
     }
   },
 
-  async olvidar(nombre) {
-    this.buffers.delete(nombre);
-    try { (await this.almacen('readwrite')).delete(nombre); } catch {}
+  nombreDe(archivo) {
+    let n = archivo.replace(/\.[^.]*$/, '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '') || 'audio';
+    return WAVE_OPTIONS.some(o => o.value === n && !o.muestra) ? n + '-mio' : n;
+  },
+
+  // carga un audio desde una URL. El nombre queda disponible al instante; suena cuando termina de llegar
+  async desdeUrl(url) {
+    const n = this.nombreDe(decodeURIComponent(url.split(/[?#]/)[0].split('/').pop()));
+    this.registrar(n);
+    try {
+      const r = await fetch(url);
+      if (!r.ok) throw new Error(r.status);
+      const datos = await r.arrayBuffer();
+      await this.decodificar(n, datos.slice(0));
+      vm.decir('audio listo: ' + n);
+      try { (await this.almacen('readwrite')).put(datos, n); } catch {}
+      return n;
+    } catch (e) {
+      vm.decir('✗ SLURP ' + url + ': ' + e.message + '  (¿el servidor está activo y permite CORS?)');
+    }
+  },
+
+  // quita audios de la lista y del navegador; las pistas que los usaban vuelven a sine
+  async borrar(nombres) {
+    for (const n of nombres) {
+      const i = WAVE_OPTIONS.findIndex(o => o.value === n && o.muestra);
+      if (i < 0) continue;
+      App.sequencers.forEach(s => {
+        const sel = s.view.waveSelect;
+        if (sel.value === n) sel.value = 'sine';
+        [...sel.options].filter(o => o.value === n).forEach(o => o.remove());
+        s.view.verPos();
+      });
+      WAVE_OPTIONS.splice(i, 1);
+      this.buffers.delete(n);
+      try { (await this.almacen('readwrite')).delete(n); } catch {}
+    }
   },
 
   async restaurar() {

@@ -1,0 +1,42 @@
+/* CASA TORCIDA · a la manera de Leila Arab, imaginada. Un bloque por vez. */
+: cojea P 2 MOD 0 = [ 2.56 CICLO ] [ 1.92 CICLO ] SINO ;
+: cinta 988 1012 AZAR MUL 1000 DIV FREC ;
+: toca P 1 SUM ELEG DUP 0 > [ NOTA cinta ] [ DRP ] SINO cojea ;
+PARAR DELT 1 SYNC 0.7 VOL
+"Una casa con los pisos inclinados. Entrá despacio." DECIR
+
+caja-musica NVO 16x1 MAT 2.24 CICLO triangle ONDA 76 NOTA FREC 30 FADE 0.45 AMP -0.4 PAN 0.42 TIME 0.45 FDBK 0.35 MIX
+"220,0,150,0,0,190,0,0,230,0,0,160,0,0,120,0" DATOS
+1 [ "76,0,79,0,0,75,0,0,71,0,0,74,0,0,72,0" toca ] CADA 1 PLAY
+"Una cajita de música un poco vencida. Nunca afina del todo igual." DECIR
+
+pulso NVO 16x1 MAT 2.24 CICLO sine ONDA 58 FREC 60 FADE 1.6 AMP -7 GLIS
+"255,0,0,0,0,0,0,180,0,0,230,0,0,0,0,0" DATOS 1 [ cojea ] CADA 1 PLAY
+polvo NVO 16x1 MAT 2.24 CICLO pink ONDA 2200 FREC 100 FADE 0.5 AMP
+"0,0,0,40,255,0,0,70,0,0,0,30,240,0,90,0" DATOS
+1 [ cojea  900 3500 AZAR FREC  -60 60 AZAR 100 DIV PAN ] CADA 1 PLAY
+"El ritmo cojea, y así camina." DECIR
+
+abrigo NVO 16x1 MAT 2.24 CICLO sawtooth ONDA 40 NOTA FREC 80 FADE 0.22 AMP lp FILTRO 500 CUT 7 Q
+"200,0,0,200,0,0,150,0,0,0,220,0,0,180,0,0" DATOS
+1 [ "40,0,0,40,0,0,47,0,0,0,36,0,0,38,0,0" toca ] CADA 1 PLAY
+"Algo tibio y rasposo abajo." DECIR
+
+voz NVO 8x1 MAT 8.96 CICLO square ONDA 64 NOTA FREC 100 FADE 0.12 AMP 0.4 PAN lp FILTRO 900 CUT 3 Q
+0.56 TIME 0.55 FDBK 0.5 MIX "180,220,200,0,160,230,0,0" DATOS
+1 [ "64,67,66,0,71,69,0,0" P 1 SUM ELEG DUP 0 > [ NOTA cinta  -1 1 AZAR GLIS ] [ DRP ] SINO ] CADA 1 PLAY
+"Alguien tararea en el cuarto de al lado." DECIR
+
+/* la cinta se traba: repetí este bloque cuando quieras */
+caja-musica FOC 1 REV  polvo FOC -3 7 AZAR ROTAR  pulso FOC 0 PLAY  abrigo FOC 2500 CUT
+2 [ caja-musica FOC 0 REV  pulso FOC 1 PLAY  abrigo FOC 500 CUT ] LUEGO
+"¡Se trabó! Ya vuelve." DECIR
+
+pulso FOC NOCADA 0 6 [ AMP ] HACIA
+polvo FOC NOCADA 0 9 [ AMP ] HACIA
+abrigo FOC 0 12 [ AMP ] HACIA
+voz FOC 0 24 [ AMP ] HACIA
+caja-musica FOC 0.7 FDBK 0 30 [ AMP ] HACIA
+"Queda la cajita, cada vez más lejos. Que descanses." DECIR
+
+PARAR 0 TPLAY

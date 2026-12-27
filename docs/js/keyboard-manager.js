@@ -115,6 +115,11 @@ var KeyboardManager = {
       e.preventDefault();
       return;
     }
+    if (!this.armado && e.shiftKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+      Proyecto.mover(App.focusedIndex, App.focusedIndex + (e.key === 'ArrowLeft' ? -1 : 1));
+      e.preventDefault();
+      return;
+    }
     if (/^Arrow/.test(e.key)) {
       if (this.armado && view) this.flecha(view, e.key, e.shiftKey);
       else if (e.key === 'ArrowUp') App.moveFocus(-1);

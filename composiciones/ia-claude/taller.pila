@@ -1,0 +1,34 @@
+/* TALLER · tocado con tus sonidos.
+   1) Alt+Enter en este bloque y esperá «lista cargada». */
+"https://caalma.github.io/curso_ptav_estuary/audio/samples.json" SLURPLIST
+
+/* 2) Alt+Enter en este otro. Se toca solo, unos 3 minutos. */
+: toca P 1 SUM ELEG DUP 0 > [ NOTA FREC ] [ DRP ] SINO ;
+: pinta DUP 16 < [ DUP N AND 0 = 235 MUL OVR "golpe,datos," SWP , SWP PUT 1 SUM pinta ] SI ;
+: entra FOC 6 [ AMP ] HACIA ;
+: sale FOC 0 9 [ AMP ] HACIA ;
+: uno "Se abre el taller. Algo se frota, lejos." DECIR 0.5 aire entra  0.55 arco entra ;
+: dos "El golpe no está escrito: lo dibuja un AND." DECIR 1.3 golpe entra  0.5 bajo entra ;
+: tres "La regla cuenta de a doce contra dieciséis." DECIR 0.8 regla entra  0.6 chispa entra ;
+: cuatro "Los metales abren la sala." DECIR 0.6 metal entra  golpe FOC 8 [ 0 6 AZAR MOV ] baila CADA ;
+: cinco "Todo se da vuelta." DECIR golpe FOC 16 [ N 2 MOD REV ] espejo CADA  regla FOC 1 [ "220,440,660,880,330" 0 4 AZAR ELEG FREC ] afina CADA  arco FOC 1800 12 [ CUT ] HACIA lp FILTRO  aire FOC 880 20 [ FREC ] HACIA ;
+: seis "Se van guardando las herramientas." DECIR golpe FOC NOCADAT golpe sale  regla FOC NOCADAT regla sale  chispa sale  bajo sale ;
+: siete "Queda el metal, enorme." DECIR metal FOC 10 COLA 1 SALA  arco sale  aire sale ;
+: fin metal sale  10 [ 0 TPLAY 0 ZEN "Gracias por prestarme tus sonidos." DECIR ] LUEGO ;
+PARAR DELT 1 RELOJ 1 SYNC 0.65 VOL 1 ZEN
+golpe NVO 16x1 MAT golpe 0 BANCO ONDA 0 INI 2.4 CICLO 0 FADE 0.01 ATQ 0.3 CAI 0.15 SALA 0 AMP 24 ZOOM
+16 [ 0 pinta DRP ] dibuja CADA  32 [ golpe N BANCO ONDA ] cambia CADA  0 pinta DRP
+regla NVO 12x1 MAT "230,0,120,0,0,190,0,90,0,160,0,0" DATOS regla 0 BANCO ONDA 0 INI 1.8 CICLO 0.01 ATQ 0.4 CAI -0.5 PAN 0 AMP 24 ZOOM
+1 [ -0.7 0 2 AZAR 0.7 MUL SUM PAN ] pasea CADA
+chispa NVO 16x1 MAT "0" DATOS varios 0 BANCO ONDA 0 INI 2.4 CICLO 0.5 SALA 0 AMP 24 ZOOM
+16 [ "0" DATOS  0 15 AZAR 220 PIX  varios 0 3 AZAR BANCO ONDA  -80 80 AZAR 100 DIV PAN ] suerte CADA
+metal NVO 5x1 MAT "200,0,0,130,0" DATOS metal 0 BANCO ONDA 0 INI 3 CICLO 3 COLA 0.7 SALA 0 AMP 30 ZOOM
+5 [ metal 0 7 AZAR BANCO ONDA  "220,330,440,660" N ELEG FREC  -3 3 AZAR GLIS ] suena CADA
+aire NVO 1x1 MAT "255" DATOS turbulencia 0 BANCO ONDA 220 FREC -1 INI 9.6 CICLO 0.4 ATQ 0.4 CAI 0.3 SALA 0 AMP 30 ZOOM
+1 [ turbulencia N BANCO ONDA 220 FREC ] muda CADA
+arco NVO 16x1 MAT "230,0,0,180,0,0,200,0,0,0,210,0,0,0,160,0" DATOS frotado 0 BANCO ONDA -1 INI 4.8 CICLO 0.1 ATQ 0.3 CAI 0.45 SALA 0.3 TIME 0.35 FDBK 0.25 MIX 0 AMP 24 ZOOM
+1 [ "69,0,0,72,0,0,67,0,0,0,76,0,0,0,62,0" toca ] canta CADA
+bajo NVO 4x1 MAT "255,0,170,0" DATOS sine ONDA 2.4 CICLO 0.05 ATQ 0.5 CAI 0 AMP 24 ZOOM
+1 [ bajo,frec arco,frec VAL 4 DIV PUT ] sigue CADA
+1 TPLAY CERO
+uno  14 [ dos ] LUEGO  38 [ tres ] LUEGO  62 [ cuatro ] LUEGO  96 [ cinco ] LUEGO  134 [ seis ] LUEGO  152 [ siete ] LUEGO  168 [ fin ] LUEGO

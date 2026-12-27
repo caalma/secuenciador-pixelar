@@ -1,5 +1,16 @@
 // Guardar con nombre. El nombre actual es el último guardado o abierto: Enter lo acepta.
 const Archivos = {
+  // Ctrl+Shift+E exporta, Ctrl+Shift+I importa (Alt+Shift si el navegador los reserva)
+  atajos(doc) {
+    doc.addEventListener('keydown', e => {
+      const boton = { KeyE: 'export-btn', KeyI: 'import-btn' }[e.code];
+      if (!boton || !e.shiftKey || !(e.ctrlKey || e.metaKey || e.altKey) || e.getModifierState('AltGraph')) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (!e.repeat && !document.querySelector('dialog.nombre')) document.getElementById(boton).click();
+    }, true);
+  },
+
   nombre(tipo, nuevo) {
     const clave = 'pixelar.nombre.' + tipo;
     try {

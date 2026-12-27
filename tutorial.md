@@ -239,6 +239,53 @@ pajaro NVO
 1 PLAY
 ```
 
+### Leer y escribir valores: VAL y PUT
+
+Cada valor de una pista tiene una ruta: `pista,parametro`. `VAL` lo lee y `PUT` lo cambia.
+
+```
+bombo,amp VAL DECIR
+bombo,amp 0.9 PUT
+melodia,frec  bombo,frec VAL 3 SUM  PUT
+bombo,datos,3 VAL DECIR
+melodia,onda VAL DECIR
+```
+
+Con la coma suelta se unen dos valores para armar textos:
+
+```
+"volumen " bombo,amp VAL , DECIR
+```
+
+### Ordenar las pistas
+
+Arrastrá el puntito o la etiqueta de una pista sobre otra, usá el menú **⋯** o **Shift + flechas** izquierda y derecha. En código, `0 MOV` la lleva al primer lugar y `POS` dice dónde está.
+
+### El editor
+
+- El texto que evaluás hace un destello verde, o rojo si hubo un error.
+- **Insert** (o el botón **INS/SOB**) alterna entre insertar y sobrescribir.
+- Atajos de Emacs: **Ctrl+A/E** inicio y fin de línea, **Ctrl+B/F** izquierda y derecha, **Ctrl+M** salto de línea, **Ctrl+K** corta.
+
+### Guardar el proyecto entero
+
+El `.json` exportado incluye las pistas, los ajustes generales y el código. Los audios no van dentro: al importar se avisa cuáles hay que cargar.
+
+### Más palabras para la pila
+
+`1,col VAL` y `1,fil VAL` dan las columnas y filas de una pista (y con `PUT` se cambian). `SPLIT` divide un texto: `2x6 x SPLIT` deja `2` y `6`. `ROT` convierte `a b c` en `b c a`, y `OVR` convierte `a b` en `a b a`.
+
+### Forma del sonido, sala y reloj
+
+- `ATQ` y `CAI` fijan cuánto tarda en aparecer y en apagarse cada punto, como parte del paso (`0.5 ATQ`). Con `-1` manda `FADE`.
+- `SALA` (0 a 1) suma reverberación y `4 COLA` hace que la de esa pista dure 4 segundos.
+- La casilla **AUDIO**, o `1 RELOJ`, usa el reloj de audio: las pistas no se corren entre sí. `0 RELOJ` vuelve al modo clásico.
+- Cada `CADA` puede llevar nombre: `4 [ 1 ROTAR ] gira CADA`. `gira NOCADA` quita ese y `NOCADAT` todos los de la pista.
+- `"url" SLURP` carga un audio desde la red; `"url.json" SLURPLIST` carga una lista entera y `metal 3 BANCO ONDA` elige uno por banco; `nombre CLEAR` lo borra y `CLEART` los borra todos.
+- Operadores de bits: `AND OR XOR NAND NOT SHL SHR`.
+
+**Ctrl+Shift+E** exporta el proyecto y **Ctrl+Shift+I** importa uno. Si el navegador los reserva, usá **Alt+Shift+E** y **Alt+Shift+I**.
+
 ## Usar tus propios sonidos
 
 Apretá **♫** y elegí una grabación. Aparece en la lista de sonidos con ♪. Si se llama `Mi lluvia.wav`, en el código es `mi-lluvia ONDA`.

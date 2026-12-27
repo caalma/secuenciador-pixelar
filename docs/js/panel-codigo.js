@@ -9,6 +9,7 @@ const PanelCodigo = {
       <button data-a="abrir" title="Abrir un archivo de código">Abrir</button>
       <button data-a="save" title="Guardar el código en un archivo (Ctrl+S)">Guardar</button>
       <button data-a="stop" title="Quitar todas las repeticiones CADA">■ CADA</button>
+      <button data-a="ins" title="Insertar / sobrescribir (tecla Insert)">INS</button>
       <button data-a="wrap" title="Ajuste de línea">✓ Ajuste</button>
       <button data-a="ayu" title="Ayuda">?</button><span></span>
       <button data-a="flot" title="Flotar">❐</button><button data-a="dock" title="Acoplar">◨</button>
@@ -20,6 +21,7 @@ const PanelCodigo = {
     try { area.value = localStorage.getItem('pixelar.codigo') || ''; } catch {}
     this.pintar = Resaltado.crear(area);
     this.pintar();
+    Editor.init(area);
     area.addEventListener('input', () => this.guardar());
     vm.decir = t => { salida.textContent = t; };
     vm.insertar = [];
@@ -39,21 +41,42 @@ const PanelCodigo = {
     btn.textContent = 'PilaCode'; btn.title = 'Alt+E';
     btn.onclick = () => this.alternar();
     document.getElementById('sitio-codigo').replaceWith(btn);
+    // los botones de la barra quedan resaltados mientras su panel está a la vista
+    const resaltar = (boton, panel) => {
+      const ver = () => boton.classList.toggle('active', getComputedStyle(panel).display !== 'none');
+      new MutationObserver(ver).observe(panel, { attributes: true, attributeFilter: ['class', 'style', 'hidden'] });
+      ver();
+    };
+    resaltar(btn, caja);
+    resaltar(document.getElementById('help-btn'), document.getElementById('help-panel'));
     this.arrastrable(caja.querySelector('header'));
     window.addEventListener('pagehide', () => this.ventana && this.ventana.close());
     this.ayuda = caja.querySelector('aside');
     const filtro = this.ayuda.querySelector('input'), dl = this.ayuda.querySelector('dl');
+    const orden = document.createElement('select');
+    orden.innerHTML = '<option value="">Por grupo</option><option value="az">A–Z</option>';
+    orden.title = 'Orden de la ayuda';
+    filtro.after(orden);
     const listar = () => {
       const q = filtro.value.toLowerCase();
       dl.textContent = '';
-      for (const [n, t] of vm.ayuda) {
-        if (!(n + ' ' + t).toLowerCase().includes(q)) continue;
-        const dt = document.createElement('dt'), dd = document.createElement('dd');
-        dt.textContent = n; dd.textContent = t; dt.title = 'Insertar';
-        dt.onclick = () => { this.area.setRangeText(n + ' ', this.area.selectionStart, this.area.selectionEnd, 'end'); this.guardar(); };
-        dl.append(dt, dd);
+      for (const [titulo, entradas] of agruparAyuda(vm.ayuda, orden.value === 'az')) {
+        const vistas = entradas.filter(([n, t]) => (n + ' ' + t + ' ' + titulo).toLowerCase().includes(q));
+        if (!vistas.length) continue;
+        if (titulo) {
+          const h = document.createElement('h4');
+          h.textContent = titulo;
+          dl.append(h);
+        }
+        for (const [n, t] of vistas) {
+          const dt = document.createElement('dt'), dd = document.createElement('dd');
+          dt.textContent = n; dd.textContent = t; dt.title = 'Insertar';
+          dt.onclick = () => { this.area.setRangeText(n + ' ', this.area.selectionStart, this.area.selectionEnd, 'end'); this.guardar(); };
+          dl.append(dt, dd);
+        }
       }
     };
+    orden.addEventListener('change', listar);
     filtro.addEventListener('input', listar);
     listar();
     this.redimensionable();
@@ -75,9 +98,11 @@ const PanelCodigo = {
   verAyuda(ver = this.ayuda.classList.contains('hidden')) {
     this.ayuda.classList.toggle('hidden', !ver);
     this.caja.classList.toggle('con-ayuda', ver);
+    const boton = this.caja.querySelector('[data-a=ayu]');
+    boton.classList.toggle('active', ver);
   },
 
-  guardar() { this.pintar(); try { localStorage.setItem('pixelar.codigo', this.area.value); } catch {} },
+  guardar() { this.pintar(); if (Editor.area) Editor.pintar(); try { localStorage.setItem('pixelar.codigo', this.area.value); } catch {} },
 
   // líneas contiguas no vacías alrededor del cursor
   bloque() {
@@ -89,6 +114,9 @@ const PanelCodigo = {
     if (!l[i].trim()) return '';
     while (a > 0 && l[a - 1].trim()) a--;
     while (b < l.length - 1 && l[b + 1].trim()) b++;
+    const real = this.area.value.split('\n');
+    const desde = real.slice(0, a).reduce((n, x) => n + x.length + 1, 0);
+    this.rango = [desde, desde + real.slice(a, b + 1).join('\n').length];
     return l.slice(a, b + 1).join('\n').replace(/\u0001/g, ' ');
   },
 
@@ -122,7 +150,10 @@ const PanelCodigo = {
     if (a === 'abrir') return Archivos.abrirCodigo(this.caja.ownerDocument);
     if (a === 'wrap') return this.ajustar(this.area.parentElement.classList.contains('sin-wrap'));
     if (a === 'stop') return vm.eval('PARAR');
+    if (a === 'ins') return Editor.alternarModo();
+    this.rango = null;
     const codigo = { all: this.area.value, blk: this.bloque(), get: 'GET' }[a];
+    const rango = a === 'all' ? [0, this.area.value.length] : a === 'blk' ? this.rango : null;
     vm.insertar = [];
     vm.mensajes = [];
     vm.decir('');
@@ -132,6 +163,7 @@ const PanelCodigo = {
     else vm.decir(vm.mensajes.join('\n') || 'ok  [' + vm.pila.join(' ') + ']');
     vm.mensajes = null;
     this.area.focus();
+    if (rango) Editor.pulso(rango[0], rango[1], !error);
   },
 
   // inserta en el cursor; si justo antes está la palabra GET/GETT, la reemplaza
@@ -170,7 +202,10 @@ const PanelCodigo = {
     v.document.head.innerHTML = '';
     v.document.body.innerHTML = '';
     v.document.body.className = 'popup';
+    const icono = document.querySelector('link[rel=icon]');
+    if (icono) { const i = v.document.createElement('link'); i.rel = 'icon'; i.href = icono.href; v.document.head.append(i); }
     Arrastrar.init(v.document);
+    Archivos.atajos(v.document);
     document.querySelectorAll('link[rel=stylesheet]').forEach(l => {
       const c = v.document.createElement('link');
       c.rel = 'stylesheet'; c.href = l.href;

@@ -1,0 +1,31 @@
+/* NÚCLEO · pensando en que te gusta Melodicore.
+   Se toca solo (unos 4 minutos): Alt+Shift+Enter una vez, y a escuchar. */
+: toca P 1 SUM ELEG DUP 0 > [ NOTA FREC ] [ DRP ] SINO ;
+: entra FOC 10 [ AMP ] HACIA ;
+: uno "Primero el núcleo, solo." DECIR 0.35 nucleo entra ;
+: dos 0.5 bajo entra  0.3 halo entra ;
+: tres 1.2 pulso entra  0.3 granos entra  "Ahora tiene cuerpo." DECIR ;
+: cuatro nucleo FOC sawtooth ONDA 5000 25 [ CUT ] HACIA 0.3 AMP  0.35 contra entra  "Se abre." DECIR ;
+: cinco pulso FOC 0 3 [ AMP ] HACIA  granos FOC 0 3 [ AMP ] HACIA  bajo FOC 0 6 [ AMP ] HACIA  "Todo se suspende." DECIR ;
+: seis 1.3 pulso FOC AMP  0.35 granos FOC AMP  0.55 bajo FOC AMP  nucleo FOC square ONDA 0.25 AMP ;
+: siete "Se desarma, capa por capa." DECIR  contra FOC 0 12 [ AMP ] HACIA  granos FOC 0 18 [ AMP ] HACIA  pulso FOC 0 24 [ AMP ] HACIA  bajo FOC 0 30 [ AMP ] HACIA ;
+: ocho nucleo FOC triangle ONDA 900 15 [ CUT ] HACIA  halo FOC 0 20 [ AMP ] HACIA  "Queda el núcleo. Dormí bien." DECIR ;
+: nueve nucleo FOC 0 14 [ AMP ] HACIA ;
+: fin 0 TPLAY ;
+PARAR DELT 1 SYNC 0.7 VOL
+
+nucleo NVO 16x1 MAT 2.56 CICLO square ONDA 69 NOTA FREC 40 FADE 0 AMP lp FILTRO 900 CUT 4 Q 0.48 TIME 0.45 FDBK 0.3 MIX
+"230,120,170,0,210,110,0,160,230,0,170,120,0,200,130,0" DATOS
+1 [ "69,72,76,0,74,72,0,67,69,0,76,79,0,74,72,0" toca ] CADA
+bajo NVO 16x1 MAT 2.56 CICLO sine ONDA 45 NOTA FREC 70 FADE 0 AMP "255,0,0,0,0,0,180,0,220,0,0,0,0,0,0,0" DATOS
+1 [ "45,0,0,0,0,0,45,0,41,0,0,0,0,0,43,0" toca ] CADA
+halo NVO 1x1 MAT "255" DATOS 10.24 CICLO triangle ONDA 57 NOTA FREC 100 FADE 0 AMP 1 [ "57,53,55,52" N ELEG NOTA FREC ] CADA
+pulso NVO 16x1 MAT 2.56 CICLO sine ONDA 52 FREC 70 FADE 0 AMP -10 GLIS "255,0,0,0,0,0,0,140,0,0,230,0,0,0,0,0" DATOS
+granos NVO 16x1 MAT 2.56 CICLO white ONDA 6000 FREC 100 FADE 0 AMP "0,0,90,0,200,0,60,0,0,40,90,0,210,0,70,110" DATOS
+1 [ 3000 9000 AZAR FREC  -70 70 AZAR 100 DIV PAN ] CADA
+contra NVO 16x1 MAT 2.56 CICLO triangle ONDA 81 NOTA FREC 50 FADE 0 AMP -0.6 PAN 0.32 TIME 0.5 FDBK 0.4 MIX
+"0,0,0,180,0,0,150,0,0,0,0,160,0,0,0,190" DATOS
+1 [ "0,0,0,81,0,0,79,0,0,0,0,84,0,0,0,76" toca ] CADA
+1 TPLAY CERO
+uno  20 [ dos ] LUEGO  45 [ tres ] LUEGO  80 [ cuatro ] LUEGO  125 [ cinco ] LUEGO  145 [ seis ] LUEGO
+175 [ siete ] LUEGO  205 [ ocho ] LUEGO  230 [ nueve ] LUEGO  246 [ fin ] LUEGO

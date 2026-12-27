@@ -1,0 +1,49 @@
+/* GOTA · una gota de agua bajo el microscopio. Un bloque por vez. */
+: azarpan -80 80 AZAR 100 DIV PAN ;
+: nace 0 48 AZAR 90 255 AZAR PIX ;
+: muere 0 48 AZAR 0 PIX ;
+: late nace nace muere muere -5 5 AZAR GLIS azarpan ;
+PARAR DELT 0 SYNC 0.7 VOL 1 ZEN
+"Pongo la gota en el vidrio. A simple vista no hay nada." DECIR
+
+agua NVO 16x1 MAT 8 CICLO pink ONDA 500 FREC 100 FADE 0.12 AMP "90,140,110,170" DATOS lp FILTRO 250 CUT 1 PLAY
+2500 20 [ CUT ] HACIA
+"Muevo el tornillo del foco. De a poco, el agua deja de ser borrosa." DECIR
+
+ameba NVO 7x7 MAT "0" DATOS 9.1 CICLO sine ONDA 130 FREC 100 FADE 0.7 AMP 4 ZOOM
+0.4 TIME 0.35 FDBK 0.3 MIX ameba,datos,24 255 PUT
+1 [ late  "110,130,147,165" 0 3 AZAR ELEG FREC ] CADA 1 PLAY
+26 12 [ ZOOM ] HACIA
+"Una ameba. No tiene forma: la va decidiendo." DECIR
+
+cilios NVO 12x1 MAT 0.72 CICLO white ONDA 5000 FREC 100 FADE 0.2 AMP 14 ZOOM
+"200,90,0,160,60,0" DATOS
+1 [ 1 ROTAR  1500 7000 AZAR FREC  P 0 = [ azarpan 0 2 AZAR 0 > 0.22 MUL AMP ] SI ] CADA 1 PLAY
+"Un paramecio cruza el campo, apurado, sin saber que lo miro." DECIR
+
+rotifero NVO 4x4 MAT "255,0,0,0,0,170,0,0,0,0,110,0,0,0,0,70" DATOS 0.48 CICLO triangle ONDA 72 NOTA FREC 60 FADE 0.25 AMP 0.6 PAN 24 ZOOM
+1 [ P 4 MOD 0 = [ 1 ROTAR  "72,79,76,83,74" N 16 DIV ELEG NOTA FREC ] SI ] CADA 1 PLAY
+"Un rotífero: una corona que gira. Parece una máquina y está vivo." DECIR
+
+diatomea NVO 5x5 MAT "0,0,180,0,0,0,120,0,120,0,180,0,255,0,180,0,120,0,120,0,0,0,180,0,0" DATOS
+6 CICLO sine ONDA 96 NOTA FREC 25 FADE 0.18 AMP -0.6 PAN 26 ZOOM 0.7 TIME 0.55 FDBK 0.5 MIX 1 PLAY
+"Diatomeas, algas con casa de vidrio. Geometría que nadie dibujó." DECIR
+
+oso NVO 4x1 MAT "255,0,170,0" DATOS 3.2 CICLO brown ONDA 90 FREC 90 FADE 1.6 AMP 30 ZOOM 1 PLAY
+"Un tardígrado. Camina pesado, como si el mundo fuera suyo." DECIR
+
+/* división: la hija nace copiando a la madre. Podés cambiar hija por otro nombre y repetir. */
+hija NVO ameba,mat VAL MAT ameba,datos VAL DATOS 9.1 CICLO sine ONDA 100 FADE 0.45 AMP 22 ZOOM
+ameba,frec VAL 1.5 MUL FREC 0.4 PAN 1 [ late ] CADA 1 PLAY
+"Se parte en dos. ¿Cuál es la de antes?" DECIR
+
+agua FOC 120 25 [ CUT ] HACIA
+ameba FOC NOCADA 0 20 [ AMP ] HACIA
+hija FOC NOCADA 0 22 [ AMP ] HACIA
+cilios FOC NOCADA 0 8 [ AMP ] HACIA
+rotifero FOC 0 14 [ AMP ] HACIA
+diatomea FOC 0 25 [ AMP ] HACIA
+oso FOC 0 28 [ AMP ] HACIA
+"La gota se seca. El tardígrado es el último: él puede esperar el agua." DECIR
+
+PARAR 0 TPLAY 0 ZEN

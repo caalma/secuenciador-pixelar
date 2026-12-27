@@ -1,0 +1,53 @@
+/* VERBÍVOROS · su canción es su programa. Cada gris es un verbo,
+   y cada ser hace lo que está sonando en él.
+   0 dormir · 48 comer · 80 morder · 112 contagiar · 144 aprender
+   176 parir · 208 corear · 240 mutar
+   1) Alt+Enter en este bloque: las leyes. */
+: m "mundo,datos," SWP , ;  : m@ m VAL ;  : m! m SWP PUT ;
+: yo 16 m@ ;  : otro 17 m@ ;  : hijo 18 m@ ;  : pop 23 m@ ;
+: vivo m@ 0 > ;
+: org "v" SWP , ;
+: de SWP org "," , SWP , ;
+: celda SWP "datos" de "," , SWP , ;
+: busca 0 15 AZAR DUP vivo NO [ DRP busca ] SI ;
+: libre 0 15 AZAR DUP vivo [ DRP libre ] SI ;
+: px DUP "col" de VAL 1 RES 0 SWP AZAR ;
+: azarcelda px celda ;
+: suma DUP m@ ROT SUM DUP 1 < [ DRP 1 ] SI SWP m! ;
+: muere DUP vivo [ 0 OVR m!  pop 1 RES 23 m!  DUP org FOC DEL ] SI DRP ;
+: revisa DUP vivo [ DUP m@ 8 < [ DUP muere ] SI ] SI DRP ;
+: gen "0,48,48,48,80,112,144,176,176,208,240" 0 10 AZAR ELEG ;
+: ahora yo yo "p" de VAL celda VAL 32 DIV ;
+: dormir 3 yo suma ;
+: comer 10 170 pop 8 MUL RES AZAR yo suma ;
+: morder otro m@ 30 > [ -35 otro suma  28 yo suma ] SI ;
+: contagiar yo m@ otro m@ > [ otro azarcelda  yo yo "p" de VAL celda VAL PUT ] SI  -2 yo suma ;
+: aprender yo azarcelda  otro azarcelda VAL PUT ;
+: cerca yo "frec" de VAL otro "frec" de VAL DIV DUP 0.75 > SWP 1.34 < Y ;
+: corear cerca [ 16 yo suma  16 otro suma ] [ yo "frec" de  yo "frec" de VAL otro "frec" de VAL SUM 2 DIV PUT ] SINO ;
+: mutar yo azarcelda gen PUT  0 5 AZAR 0 = [ yo "onda" de "sine,triangle,square,sawtooth,pink" 0 4 AZAR ELEG PUT ] SI ;
+: viste hijo "atq" de 0.05 PUT  hijo "cai" de 0.5 PUT  hijo "sala" de 0.3 PUT  hijo "pan" de -90 90 AZAR 100 DIV PUT  hijo "amp" de 0.22 PUT ;
+: ritmo hijo "ciclo" de  hijo "col" de VAL 0.16 MUL PUT ;
+: largo yo "col" de VAL -1 1 AZAR SUM DUP 4 < [ DRP 4 ] SI DUP 16 > [ DRP 16 ] SI ;
+: nace libre 18 m!  hijo org NVO  hijo org FOC  largo "x1" , MAT
+  hijo "datos" de yo "datos" de VAL PUT
+  hijo azarcelda gen PUT
+  hijo "onda" de yo "onda" de VAL PUT
+  hijo "frec" de yo "frec" de VAL "0.667,0.75,1,1,1.333,1.5" 0 5 AZAR ELEG MUL PUT
+  hijo "frec" de VAL 80 < [ hijo "frec" de 320 PUT ] SI  hijo "frec" de VAL 1600 > [ hijo "frec" de 400 PUT ] SI
+  ritmo viste  22 ZOOM 1 PLAY  70 hijo m!  pop 1 SUM 23 m! ;
+: parir yo m@ 130 > [ pop 15 < [ -80 yo suma  nace ] SI ] SI ;
+: actua "dormir,comer,morder,contagiar,aprender,parir,corear,mutar" ahora ELEG EJEC ;
+: turno pop 0 > [ busca 16 m!  busca 17 m!  -5 yo suma  actua  yo revisa  otro revisa ] SI ;
+: funda 18 m!  hijo org NVO  hijo org FOC  8x1 MAT  "48,176,48,208,0,48,240,80" DATOS
+  hijo azarcelda gen PUT  hijo azarcelda gen PUT
+  hijo "frec" de 110 660 AZAR PUT  hijo "onda" de "sine,triangle" 0 1 AZAR ELEG PUT
+  ritmo viste  22 ZOOM 1 PLAY  120 hijo m!  pop 1 SUM 23 m! ;
+"Las leyes están. Falta quien las lea." DECIR
+
+/* 2) Génesis: Alt+Enter una vez. */
+PARAR DELT 0 SYNC 1 RELOJ 0.55 VOL 1 ZEN
+mundo NVO 24x1 MAT "0" DATOS 3.6 CICLO 1 MUTE 16 ZOOM
+0 funda  1 funda  2 funda  3 funda  4 funda  5 funda
+mundo FOC 1 [ turno ] vida CADA 1 PLAY
+"Seis parientes. Escuchalos: cada nota es algo que están haciendo." DECIR

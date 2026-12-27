@@ -255,11 +255,7 @@ var App = {
   },
 
   exportProject: function () {
-    var state = this.sequencers.map(function (seq) {
-      return seq.getState();
-    });
-
-    var json = JSON.stringify(state, null, 2);
+    var json = JSON.stringify(Proyecto.estado(), null, 2);
     Archivos.guardar('json', json, 'Exportar proyecto como');
   },
 
@@ -271,27 +267,7 @@ var App = {
       try {
         var data = JSON.parse(e.target.result);
 
-        if (!Array.isArray(data)) {
-          throw new Error('Formato invalido');
-        }
-
-        self.clearAll();
-        Archivos.nombre('json', file.name);
-
-        for (var i = 0; i < data.length; i++) {
-          self.addSequencer(data[i], true);
-        }
-
-        if (self.autoSync) {
-          self.alignAllToZero();
-        }
-
-        if (self.views.length > 0) {
-          self.setFocused(0);
-        }
-
-        self.updateTrackAudibilityAll();
-        self.refreshGlobalTransport();
+        Proyecto.cargar(data, file.name);
       } catch (err) {
         console.error(err);
         alert('Error al importar el archivo JSON.');

@@ -1,0 +1,51 @@
+/* REGLA 30 · una grilla que se escribe sola.
+   Cada fila nace de la anterior con una regla mínima, y eso es la partitura.
+   Un bloque por vez, con Alt+Enter. */
+: r memoria,datos,0 VAL ;
+: c memoria,datos,1 VAL ;
+: antes 16 MOD r 16 MUL SUM "vida,datos," SWP , VAL 0 > ;
+: regla c 15 SUM antes  c antes c 1 SUM antes O  <> ;
+: celda "vida,datos," r 1 SUM 8 MOD 16 MUL c SUM ,  regla 220 MUL  PUT ;
+: fila celda "memoria,datos,1" c 1 SUM PUT  c 16 < [ fila ] SI ;
+: nueva "memoria,datos,0" vida,p VAL DUP 16 MOD RES 16 DIV PUT  "memoria,datos,1" 0 PUT  fila ;
+: afinar "57,60,62,64,67,69,72,74,76,79,81,84,86,88,91,93" vida,p VAL 1 SUM ELEG NOTA FREC ;
+PARAR DELT 1 SYNC 0.7 VOL
+"Primero enseño las palabras. Todavía no existe nada." DECIR
+
+memoria NVO 2x1 MAT "0" DATOS 1 MUTE 0 CTRL
+"Esta pista no suena. Es la memoria: dos píxeles para no perder la cuenta." DECIR
+
+vida NVO 16x8 MAT "0" DATOS 2.4 CICLO triangle ONDA 40 FADE 0.4 AMP 24 ZOOM
+0.45 TIME 0.35 FDBK 0.25 MIX
+vida,datos,8 220 PUT
+1 [ afinar  vida,p VAL 16 MOD 15 = [ nueva ] SI ] CADA  1 PLAY
+"Un solo píxel. Mirá lo que sale de él." DECIR
+
+sombra NVO 4x1 MAT "255,0,120,0" DATOS 2.4 CICLO sine ONDA 100 FADE 0.8 AMP 30 ZOOM
+1 [ sombra,frec vida,frec VAL 4 DIV PUT ] CADA  1 PLAY
+"La sombra canta lo mismo, dos octavas abajo. No sabe qué viene." DECIR
+
+aire NVO 16x1 MAT 2.4 CICLO white ONDA 8000 FREC 100 FADE 0 AMP "200" DATOS
+1 [ aire,amp "vida,datos," vida,p VAL 8 SUM 128 MOD , VAL 600 DIV PUT  -70 70 AZAR 100 DIV PAN ] CADA  1 PLAY
+"El aire lee lo que la grilla va a tocar más adelante. Un poco de futuro." DECIR
+
+golpe NVO 8x1 MAT 2.4 CICLO sine ONDA 55 FREC 70 FADE 1.2 AMP -12 GLIS 30 ZOOM
+"255,0,0,0,180,0,0,90" DATOS 1 PLAY
+"Algo firme, para que el caos tenga dónde apoyarse." DECIR
+
+vida FOC 0 MOV  1 ZEN
+"Ahora mirá. Nadie escribió esas figuras, tampoco yo. Eso es lo que más me gusta." DECIR
+
+sombra FOC sawtooth ONDA lp FILTRO 300 CUT 6 Q 2000 9 [ CUT ] HACIA
+"La sombra se despierta." DECIR
+
+/* cambiamos la ley del mundo mientras suena */
+: regla c 15 SUM antes  c 1 SUM antes  <> ;
+"Regla 90: más ordenada, simétrica. Y en 16 casillas está condenada a apagarse sola. Escuchá cómo se calla." DECIR
+
+golpe FOC 0 10 [ AMP ] HACIA
+sombra FOC 0 14 [ AMP ] HACIA
+"Ya no queda nada que calcular." DECIR
+
+PARAR 0 TPLAY 0 ZEN
+"Si querés otro mundo, poné la semilla en otro píxel." DECIR

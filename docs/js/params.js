@@ -26,6 +26,10 @@ const Params = [
     fmt: v => v.toFixed(2) + 's', aplicar: vista => vista.updateStepDurationFromCycle(), ayuda: '0.01..20 s por fila' },
   { grupo: 'sonido', clave: 'fade', atajo: 'e', palabra: 'FADE', etiqueta: 'FADE', ctl: 'fadeSlider', min: 0, max: 100, step: 1, def: 50, entero: true,
     fmt: v => Math.round(v) + '%', ayuda: '0..100' },
+  { grupo: 'sonido', clave: 'attack', atajo: 'v', palabra: 'ATQ', etiqueta: 'ATAQUE', ctl: 'atqSlider', min: -1, max: 1, step: 0.01, def: -1,
+    fmt: v => v < 0 ? 'fade' : fmtPct(v), ayuda: 'ataque: 0..1 del paso · -1 según FADE' },
+  { grupo: 'sonido', clave: 'decay', atajo: 'w', palabra: 'CAI', etiqueta: 'CAIDA', ctl: 'caiSlider', min: -1, max: 1, step: 0.01, def: -1,
+    fmt: v => v < 0 ? 'fade' : fmtPct(v), ayuda: 'caída: 0..1 del paso · -1 según FADE' },
   { grupo: 'sonido', clave: 'vol', atajo: 'a', palabra: 'AMP', etiqueta: 'AMP', ctl: 'volSlider', min: 0, max: 2, step: 0.01, def: 1,
     fmt: fmtPct, aplicar: alFx('setVolume'), alCargar: true, ayuda: '0..2 volumen de la pista' },
   { grupo: 'sonido', clave: 'pan', atajo: 'l', palabra: 'PAN', etiqueta: 'PAN', ctl: 'panSlider', min: -1, max: 1, step: 0.01, def: 0,
@@ -47,6 +51,10 @@ const Params = [
     fmt: v => v.toFixed(2) + 's', aplicar: alFx('setDelayTime'), alCargar: true, ayuda: '0.01..1.8 s' },
   { grupo: 'fx', clave: 'feedback', atajo: 'k', palabra: 'FDBK', etiqueta: 'FDBK', ctl: 'fdbkSlider', min: 0, max: 0.95, step: 0.01, def: 0.3,
     fmt: fmtPct, aplicar: alFx('setFeedback'), alCargar: true, ayuda: '0..0.95' },
+  { grupo: 'fx', clave: 'reverb', atajo: 'y', palabra: 'SALA', etiqueta: 'SALA', ctl: 'salaSlider', min: 0, max: 1, step: 0.01, def: 0,
+    fmt: fmtPct, aplicar: alFx('setReverb'), alCargar: true, ayuda: '0..1 reverberación' },
+  { grupo: 'fx', clave: 'reverbTime', atajo: 'n', palabra: 'COLA', etiqueta: 'COLA', ctl: 'colaSlider', min: 0.1, max: 10, step: 0.1, def: 2.5,
+    fmt: v => v.toFixed(1) + 's', aplicar: alFx('setCola'), alCargar: true, ayuda: '0.1..10 s que dura la sala' },
   { grupo: 'fx', clave: 'delayMix', atajo: 'x', palabra: 'MIX', etiqueta: 'MIX', ctl: 'mixSlider', min: 0, max: 1, step: 0.01, def: 0,
     fmt: fmtPct, aplicar: alFx('setMix'), alCargar: true, ayuda: '0..1' }
 ];

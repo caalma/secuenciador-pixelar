@@ -1,0 +1,47 @@
+/* COLONIA · vida sonora. 1) Alt+Enter en este bloque: define las leyes. */
+: m "mundo,datos," SWP , ;
+: m@ m VAL ;
+: m! m SWP PUT ;
+: yo 12 m@ ;  : otro 13 m@ ;  : cria 14 m@ ;
+: org "o" SWP , ;
+: de SWP org "," , SWP , ;
+: dado 0 11 AZAR ;
+: vivo m@ 0 > ;
+: suma DUP m@ ROT SUM SWP m! ;
+: revisa DUP vivo NO [ DUP "datos" de "0" PUT  DUP "amp" de 0 PUT ] SI DRP ;
+: cerca yo "frec" de VAL otro "frec" de VAL DIV DUP 0.8 > SWP 1.25 < Y ;
+: gana 25 yo suma -40 otro suma ;
+: pierde -40 yo suma 25 otro suma ;
+: lucha yo m@ otro m@ > [ gana ] [ pierde ] SINO otro revisa ;
+: compite dado 13 m!  otro yo <>  otro vivo  Y [ cerca [ lucha ] SI ] SI ;
+: pareja dado DUP vivo NO [ DRP yo ] SI ;
+: progenitor 16 0 15 m@ 1 RES AZAR SUM m@ ;
+: hereda DUP progenitor SWP de VAL SWP cria SWP de SWP PUT ;
+: genes DUP 8 < [ DUP "datos," SWP , hereda 1 SUM genes ] SI ;
+: muta-ritmo cria "datos," 0 7 AZAR , de "0,0,90,160,255" 0 4 AZAR ELEG PUT ;
+: muta-tono cria "frec" de DUP VAL "0.5,0.75,1,1,1,1,1.125,1.333,1.5,2" 0 9 AZAR ELEG MUL PUT ;
+: grave cria "frec" de VAL 90 < [ cria "frec" de DUP VAL 2 MUL PUT ] SI ;
+: agudo cria "frec" de VAL 1400 > [ cria "frec" de DUP VAL 2 DIV PUT ] SI ;
+: nace 1 3 AZAR 15 m!  yo 16 m!  pareja 17 m!  pareja 18 m!
+  0 genes DRP muta-ritmo
+  "frec" hereda muta-tono grave agudo
+  "onda" hereda "atq" hereda "cai" hereda "ciclo" hereda
+  cria "pan" de -90 90 AZAR 100 DIV PUT  cria "amp" de 0.22 PUT
+  100 cria m!  -90 yo suma ;
+: cria-si yo m@ 160 > [ dado 14 m!  cria vivo NO [ nace ] SI ] SI ;
+: turno dado 12 m!  yo vivo [ -16 16 AZAR yo suma  compite  yo revisa  yo vivo [ cria-si ] SI ] SI ;
+: cuna DUP 12 < [ DUP org NVO  DUP org FOC  8x1 MAT "0" DATOS 0 AMP 1.6 CICLO 0.05 ATQ 0.5 CAI 3 COLA 0.3 SALA 24 ZOOM 1 PLAY  1 SUM cuna ] SI ;
+"Las leyes están escritas. Todavía no hay nadie." DECIR
+
+/* 2) Génesis: Alt+Enter una sola vez y dejalo vivir. */
+PARAR DELT 0 SYNC 1 RELOJ 0.6 VOL 1 ZEN
+mundo NVO 24x1 MAT "0" DATOS 1 MUTE 6 CICLO 30 ZOOM
+0 cuna DRP
+o0,frec 220 PUT  o0,onda sine PUT  o0,datos "255,0,0,160,0,0,90,0" PUT  o0,amp 0.25 PUT  150 0 m!
+o1,frec 330 PUT  o1,onda triangle PUT  o1,datos "0,0,200,0,0,0,255,0" PUT  o1,amp 0.25 PUT  150 1 m!
+o2,frec 495 PUT  o2,onda sine PUT  o2,datos "90,90,0,0,160,0,0,0" PUT  o2,amp 0.2 PUT  150 2 m!
+o3,frec 110 PUT  o3,onda triangle PUT  o3,datos "255,0,0,0,0,0,0,0" PUT  o3,amp 0.3 PUT  150 3 m!
+mundo FOC 1 [ turno ] vida CADA 1 PLAY
+"Cuatro fundadores. Desde ahora no decido nada: ni yo sé quién va a quedar." DECIR
+
+/* Opcional, si se extinguen y querés otra era: evaluá el génesis de nuevo. */

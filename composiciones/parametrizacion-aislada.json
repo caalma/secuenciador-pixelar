@@ -1,0 +1,112 @@
+{
+  "formato": "secuenciador-pixelar",
+  "version": 2,
+  "global": {
+    "volumen": 0.9,
+    "sync": false,
+    "rate": 0,
+    "foco": 1,
+    "zen": false,
+    "panel": {
+      "modo": "dock",
+      "visible": true,
+      "ancho": "837px",
+      "caja": null,
+      "ajuste": false,
+      "ayuda": false,
+      "sobrescribir": false
+    }
+  },
+  "pistas": [
+    {
+      "id": "1",
+      "width": 5,
+      "height": 1,
+      "pixelData": [
+        162,
+        32,
+        15,
+        89,
+        0
+      ],
+      "isReversed": false,
+      "currentIndex": 3,
+      "mute": true,
+      "solo": false,
+      "ctrlHidden": false,
+      "zoom": 15,
+      "gray": 230,
+      "brush": 1,
+      "wave": "sine",
+      "freq": 220,
+      "glis": 0,
+      "cycle": 2,
+      "fade": 50,
+      "vol": 1,
+      "pan": 0,
+      "pos": -1,
+      "filterMode": "off",
+      "cutoff": 1000,
+      "q": 1,
+      "delayTime": 0.25,
+      "feedback": 0.3,
+      "delayMix": 0,
+      "vistas": [
+        "sonido"
+      ],
+      "zoomManual": false
+    },
+    {
+      "id": "2",
+      "width": 9,
+      "height": 2,
+      "pixelData": [
+        0,
+        255,
+        0,
+        0,
+        255,
+        0,
+        0,
+        255,
+        0,
+        0,
+        0,
+        255,
+        0,
+        255,
+        255,
+        0,
+        0,
+        255
+      ],
+      "isReversed": false,
+      "currentIndex": 5,
+      "mute": false,
+      "solo": false,
+      "ctrlHidden": false,
+      "zoom": 15,
+      "gray": 255,
+      "brush": 1,
+      "wave": "sine",
+      "freq": 160,
+      "glis": 0,
+      "cycle": 2,
+      "fade": 50,
+      "vol": 0.39,
+      "pan": 0,
+      "pos": -1,
+      "filterMode": "off",
+      "cutoff": 1000,
+      "q": 1,
+      "delayTime": 0.25,
+      "feedback": 0.3,
+      "delayMix": 0,
+      "vistas": [
+        "sonido"
+      ],
+      "zoomManual": false
+    }
+  ],
+  "codigo": "DELT PARAR\n\n1 NVO\n5x1 MAT\n\"0,0,0,0,0\" DATOS\n15 ZOOM  230 GRIS  1 PINCEL\nsine ONDA  220 FREC  0 GLIS  2 CICLO  50 FADE  1 AMP  0 PAN  -1 INI\noff FILTRO  1000 CUT  1 Q  0.25 TIME  0.3 FDBK  0 MIX\n0 REV  1 MUTE  0 SOLO  1 CTRL  1 PLAY\n5 [ 5 AZARS DATOS ] CADA\n\n1 FOC 5 [ 5 AZARS DATOS ] CADA\n\n2 NVO\n9x2 MAT\n\"0,255,0,0,255,0,0,255,0,0,0,255,0,255,255,0,0,255\" DATOS\n15 ZOOM  255 GRIS  1 PINCEL\nsine ONDA  20 FREC  0 GLIS  2 CICLO  50 FADE  0.39 AMP  0 PAN  -1 INI\noff FILTRO  1000 CUT  1 Q  0.25 TIME  0.3 FDBK  0 MIX\n0 REV  0 MUTE  0 SOLO  1 CTRL  1 PLAY\n2 [ 1,datos, N 5 MOD , VAL 5 * FREC ] CADA\n\n2 FOC 2 [ 1,datos, N 5 MOD , VAL 300 SUM FREC ] CADA"
+}

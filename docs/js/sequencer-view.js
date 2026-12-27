@@ -231,6 +231,12 @@ SequencerView.prototype._buildDOM = function (state) {
     delete copia.id;
     App.addSequencer(copia);
   });
+  [['← Mover', -1], ['Mover →', 1]].forEach(function (m) {
+    boton(menu, m[0], 'Reubicar la pista (Shift + flecha)').addEventListener('click', function () {
+      var i = App.views.indexOf(self);
+      Proyecto.mover(i, i + m[1]);
+    });
+  });
   this.deleteBtn = boton(menu, 'Borrar', 'Eliminar pista');
   menu.addEventListener('click', function () { mas.open = false; });
   this.element.addEventListener('focusout', function (e) { if (!mas.contains(e.relatedTarget)) mas.open = false; });

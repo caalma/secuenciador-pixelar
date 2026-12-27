@@ -1,0 +1,72 @@
+/* TRIBUS · cada gris dice qué hacer y con qué ánimo:  gris = verbo*32 + ánimo*8 + 4
+   verbos: 0 dormir 1 comer 2 disputar 3 contagiar 4 aprender 5 parir 6 seducir 7 cambiar
+   ánimos: 0 calma  1 ira (busca ajenos, golpea doble)  2 amor (busca a los suyos)  3 miedo (huye)
+   1) Alt+Enter en este bloque: las leyes. */
+: m "mundo,datos," SWP , ;  : m@ m VAL ;  : m! m SWP PUT ;
+: yo 16 m@ ;  : otro 17 m@ ;  : hijo 18 m@ ;  : emo 19 m@ ;  : par 20 m@ ;  : pop 23 m@ ;
+: tribu 24 SUM m@ ;  : tribu! 24 SUM m! ;
+: vivo m@ 0 > ;
+: org "t" SWP , ;
+: de SWP org "," , SWP , ;
+: celda SWP "datos" de "," , SWP , ;
+: busca 0 15 AZAR DUP vivo NO [ DRP busca ] SI ;
+: libre 0 15 AZAR DUP vivo [ DRP libre ] SI ;
+: px DUP "col" de VAL 1 RES 0 SWP AZAR ;
+: azarcelda px celda ;
+: suma DUP m@ ROT SUM DUP 1 < [ DRP 1 ] SI SWP m! ;
+: muere DUP vivo [ 0 OVR m!  pop 1 RES 23 m!  DUP org FOC DEL ] SI DRP ;
+: revisa DUP vivo [ DUP m@ 8 < [ DUP muere ] SI ] SI DRP ;
+: gene 8 MUL SWP 32 MUL SUM 4 SUM ;
+: gen "0,1,1,1,2,2,3,4,5,6,6,7" 0 11 AZAR ELEG 0 3 AZAR gene ;
+: mismo yo tribu otro tribu = ;
+: voz0 hijo "onda" de "sine" PUT  hijo "frec" de 40 90 AZAR PUT  hijo "glis" de -24 PUT  hijo "cai" de 0.6 PUT  hijo "amp" de 0.8 PUT ;
+: voz1 hijo "onda" de "white" PUT  hijo "frec" de 4000 9000 AZAR PUT  hijo "cai" de 0.9 PUT  hijo "amp" de 0.12 PUT ;
+: voz2 hijo "onda" de "sawtooth" PUT  hijo "frec" de "55,65,73,82,98,110" 0 5 AZAR ELEG PUT  hijo "filtro" de "lp" PUT  hijo "cut" de 250 900 AZAR PUT  hijo "q" de 9 PUT  hijo "amp" de 0.25 PUT ;
+: voz3 hijo "onda" de "triangle" PUT  hijo "frec" de "659,784,880,1047,1175,1319" 0 5 AZAR ELEG PUT  hijo "cai" de 0.8 PUT  hijo "time" de 0.45 PUT  hijo "fdbk" de 0.4 PUT  hijo "mix" de 0.35 PUT  hijo "amp" de 0.22 PUT ;
+: voz4 hijo "onda" de "sine" PUT  hijo "frec" de "220,262,294,330,392,440" 0 5 AZAR ELEG PUT  hijo "atq" de 0.5 PUT  hijo "cai" de 0.45 PUT  hijo "cola" de 5 PUT  hijo "amp" de 0.3 PUT ;
+: voz5 hijo "onda" de "sine" PUT  hijo "frec" de 1500 3500 AZAR PUT  hijo "glis" de 3 14 AZAR PUT  hijo "cai" de 0.5 PUT  hijo "amp" de 0.14 PUT ;
+: ritmo hijo "ciclo" de "0.2,0.1,0.15,0.3,0.6,0.07" hijo tribu ELEG hijo "col" de VAL MUL PUT ;
+: llena DUP hijo "col" de VAL < [ hijo OVR celda gen PUT  1 SUM llena ] SI ;
+: encarna  hijo tribu! hijo org NVO  hijo org FOC  8x1 MAT  "voz0,voz1,voz2,voz3,voz4,voz5" hijo tribu ELEG EJEC
+  hijo "pan" de -90 90 AZAR 100 DIV PUT  22 ZOOM 1 PLAY  pop 1 SUM 23 m! ;
+: funda 18 m!  encarna  0 llena DRP  ritmo  130 hijo m! ;
+: hereda DUP 0 1 AZAR [ yo ] [ par ] SINO SWP de VAL SWP hijo SWP de SWP PUT ;
+: cruza hijo azarcelda par azarcelda VAL PUT ;
+: nace libre 18 m!  0 1 AZAR [ yo tribu ] [ par tribu ] SINO  0 14 AZAR 0 = [ DRP 0 5 AZAR ] SI  encarna
+  hijo "datos" de yo "datos" de VAL PUT  cruza cruza cruza  hijo azarcelda gen PUT
+  "frec" hereda  "cut" hereda  "time" hereda
+  hijo "frec" de hijo "frec" de VAL "0.75,1,1,1,1.5" 0 4 AZAR ELEG MUL PUT  ritmo  70 hijo m! ;
+: dormir 4 yo suma ;
+: comer 0 170 pop 9 MUL RES AZAR  mismo [ 2 DIV ] SI  yo suma ;
+: fuerza 25 emo 1 = [ 2 MUL ] SI ;
+: aliar yo m@ otro m@ SUM 2 DIV DUP yo m! otro m! ;
+: pelear yo m@ otro m@ > [ 0 fuerza RES otro suma  fuerza yo suma ] [ -15 yo suma ] SINO ;
+: disputar mismo [ aliar ] [ pelear ] SINO ;
+: contagiar mismo [ otro azarcelda  yo yo "p" de VAL celda VAL PUT ] SI  -3 yo suma ;
+: aprender "frec,cut,time,fdbk,cai,glis" 0 5 AZAR ELEG DUP otro SWP de VAL SWP yo SWP de SWP PUT ;
+: parir yo m@ 150 > [ pop 14 < [ yo 20 m!  -80 yo suma  nace ] SI ] SI ;
+: seducir yo m@ 90 > otro m@ 90 > Y [ pop 14 < [ otro 20 m!  -50 yo suma -50 otro suma  nace ] SI ] SI ;
+: mutar yo azarcelda gen PUT ;
+: crecer yo "col" de VAL 16 < [ yo "col" de yo "col" de VAL 1 SUM PUT  mutar ] SI ;
+: encoger yo "col" de VAL 4 > [ yo "col" de yo "col" de VAL 1 RES PUT ] SI ;
+: timbrar yo "filtro" de "off,lp,hp,bp" 0 3 AZAR ELEG PUT  yo "cut" de 300 5000 AZAR PUT  yo "q" de 1 12 AZAR PUT ;
+: convertirse yo 0 5 AZAR OVR tribu!  18 m!  hijo org FOC  "voz0,voz1,voz2,voz3,voz4,voz5" hijo tribu ELEG EJEC  ritmo ;
+: cambiar "mutar,crecer,encoger,timbrar,convertirse,mutar" 0 5 AZAR ELEG EJEC ;
+: apunta busca 17 m!  emo 1 = [ mismo [ busca 17 m! ] SI ] SI  emo 2 = [ mismo NO [ busca 17 m! ] SI ] SI  emo 3 = [ yo 17 m! ] SI ;
+: animo yo "atq" de "0.05,0,0.4,0" emo ELEG PUT  yo "sala" de "0.2,0,0.7,0.05" emo ELEG PUT  emo 3 = [ yo "pan" de -90 90 AZAR 100 DIV PUT ] SI ;
+: sentir yo yo "p" de VAL celda VAL DUP 32 MOD 8 DIV 19 m!  32 DIV ;
+: actua "dormir,comer,disputar,contagiar,aprender,parir,seducir,cambiar" SWP ELEG EJEC ;
+: turno pop 0 > [ busca 16 m!  sentir  apunta  animo  -5 yo suma  actua  yo revisa  otro revisa ] SI ;
+/* para jugar:  2 bendecir   2 maldecir   2 "212,212,52,52" sembrar   5 2 gene  (parir con amor)   censo */
+: bendecir 255 SWP m! ;
+: maldecir 8 SWP m! ;
+: sembrar SWP "datos" de SWP PUT ;
+: censo "habitantes: " pop , DECIR ;
+"Las leyes están escritas. Seis tribus esperan." DECIR
+
+/* 2) Génesis: Alt+Enter una vez. */
+PARAR DELT 0 SYNC 1 RELOJ 0.5 VOL 1 ZEN
+mundo NVO 48x1 MAT "0" DATOS 6.7 CICLO 1 MUTE 14 ZOOM
+0 0 funda  1 1 funda  2 2 funda  3 3 funda  4 4 funda  5 5 funda
+mundo FOC 1 [ turno ] vida CADA 1 PLAY
+"Un tambor, un platillo, un bajo, una campana, un coro y un pájaro. Que se arreglen entre ellos." DECIR

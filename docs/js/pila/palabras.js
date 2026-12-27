@@ -38,7 +38,7 @@ function codigoDe(s) {
     linea('sonido'),
     linea('fx'),
     `${+e.isReversed} REV  ${+e.mute} MUTE  ${+e.solo} SOLO  ${+!e.ctrlHidden} CTRL  ${+s.isPlaying} PLAY`
-  ].concat(s.cada ? [`${s.cada.n} [ ${s.cada.b.join(' ')} ] CADA`] : []).join('\n');
+  ].concat([...(s.cadas || [])].map(([k, c]) => `${c.n} [ ${c.b.join(' ')} ] ${k} CADA`)).join('  ');
 }
 
 // palabras de los selectores: validan la opción y aplican su efecto solo si cambia
@@ -88,9 +88,15 @@ vm.usar({
     ONDA: m => elegir(m, 'wave'),
     FILTRO: m => elegir(m, 'filterMode'),
     CARGAR: () => Muestras.elegir(),
+    SLURP: m => { Muestras.desdeUrl(String(m.pop())); },
+    CLEAR: m => {
+      const n = String(m.pop()).toLowerCase();
+      if (!Muestras.es(n)) throw new Error('no hay un audio llamado ' + n);
+      Muestras.borrar([n]);
+    },
+    CLEART: () => { Muestras.borrar(WAVE_OPTIONS.filter(o => o.muestra).map(o => o.value)); },
     ZEN: m => Zen.poner(bool(m)),
     AUDIOS: () => { const t = [...Muestras.buffers.keys()].join('  ') || 'no hay audios cargados'; vm.mensajes ? vm.mensajes.push(t) : vm.decir(t); },
-    OLVIDAR: m => { Muestras.olvidar(String(m.pop())); },
     FILTRO: m => {
       const s = foco(), v = opcion(m, FILTER_OPTIONS);
       s.view.filterSelect.value = v;
@@ -105,7 +111,7 @@ vm.usar({
     CTRL: m => { const v = bool(m), w = foco().view; if (w.abierta() !== v) w.toggleControls(); },
     TCTRL: () => foco().view.toggleControls(),
     GET: () => { vm.insertar.push(codigoDe(foco())); },
-    GETT: () => { vm.insertar.push(App.sequencers.map(codigoDe).join('\n\n')); }
+    GETT: () => { vm.insertar.push(App.sequencers.map(codigoDe).join('\n')); }
   },
   ayuda: {
     FOC: 'id →  enfoca la pista', NVO: 'id →  crea la pista (o la enfoca si ya existe)',
@@ -114,8 +120,8 @@ vm.usar({
     LIMPIAR: 'matriz a negro', RELLENAR: 'matriz con GRIS', ROTAR: 'n →  desplaza el patrón',
     ONDA: WAVE_OPTIONS.map(o => o.value).join('|') + ' o nombre de audio →',
     ZEN: '1|0 →  modo zen (también Alt+Z)',
-    CARGAR: 'elige audios del disco (también botón Audio)', AUDIOS: 'lista los audios cargados',
-    OLVIDAR: 'nombre →  borra un audio guardado', FILTRO: 'off|lp|hp|bp →',
+    SLURP: '"url" →  carga un audio desde la red', CLEAR: 'nombre →  borra un audio', CLEART: 'borra todos los audios',
+    CARGAR: 'elige audios del disco (también botón Audio)', AUDIOS: 'lista los audios cargados', FILTRO: 'off|lp|hp|bp →',
     PLAY: '1|0 →', STOP: 'detiene', REV: '1|0 →', MUTE: '1|0 →', SOLO: '1|0 →',
     CTRL: '1|0 →  muestra/oculta controles', TCTRL: 'conmuta controles',
     GET: 'inserta el código de la pista enfocada', GETT: 'inserta el de todas'
@@ -164,13 +170,25 @@ vm.usar({
     NO: m => m.push(+!m.num()),
     SI: m => { const b = m.bloque(); if (bool(m)) m.correr(b, 1); },
     SINO: m => { const no = m.bloque(), si = m.bloque(); m.correr(bool(m) ? si : no, 1); },
+    // n [ ... ] nombre CADA   (sin nombre usa "cada")
     CADA: m => {
+      let q = m.pop();
+      const nombre = q && q.b ? 'cada' : String(q);
+      if (q && q.b) m.push(q);
       const b = m.bloque(), n = Math.round(m.num()), s = foco();
       if (n < 1) throw new Error('n debe ser 1 o más');
-      s.cada = { n, b, k: 0, v: 0 };
+      (s.cadas = s.cadas || new Map()).set(nombre, { n, b, k: 0, v: 0 });
       s.view.idInput.classList.add('vivo');
     },
-    NOCADA: () => quitarCada(foco()),
+    // nombre NOCADA quita ese; sin nada en la pila, todos los de la pista
+    NOCADA: m => {
+      if (!m.pila.length) return quitarCada(foco());
+      const nombre = String(m.pop()), s = foco();
+      const donde = s.cadas && s.cadas.has(nombre) ? [s] : App.sequencers.filter(x => x.cadas && x.cadas.has(nombre));
+      if (!donde.length) throw new Error('no hay un CADA llamado ' + nombre);
+      donde.forEach(x => { x.cadas.delete(nombre); if (!x.cadas.size) quitarCada(x); });
+    },
+    NOCADAT: () => quitarCada(foco()),
     PARAR: () => { App.sequencers.forEach(quitarCada); relojes.forEach(clearTimeout); relojes.clear(); },
     N: m => m.push(vm.vuelta || 0),
     // ejecuta un texto (o un bloque) como código
@@ -216,20 +234,20 @@ vm.usar({
     P: '→ n  paso actual de la pista (desde 0)',
     '=': 'a b → 1|0   también <> < > <= >=', MOD: 'a b → resto', Y: 'a b → 1|0', O: 'a b → 1|0', NO: 'a → 1|0',
     SI: 'cond [ ... ] →', SINO: 'cond [ si ] [ no ] →',
-    CADA: 'n [ ... ] →  repite cada n pasos de la pista (una por pista)',
-    NOCADA: 'quita la repetición de la pista', PARAR: 'quita repeticiones, rampas y esperas',
+    CADA: 'n [ ... ] nombre →  repite cada n pasos (varios por pista, uno por nombre)',
+    NOCADA: 'nombre →  quita ese CADA', NOCADAT: 'quita todos los CADA de la pista', PARAR: 'quita repeticiones, rampas y esperas',
     N: '→ n  veces que se ejecutó el CADA actual', EJEC: '"texto" →  lo ejecuta como código (sirve con ELEG)', LUEGO: 'seg [ ... ] →  ejecuta una vez, después',
     HACIA: 'valor seg [ CUT ] →  cambia gradualmente un control', ELEG: '"a,b,c" i →  elemento i (cíclico)',
     NOTA: 'midi → Hz   (69 = La 440)', DECIR: '"texto" →  lo muestra en el registro',
     RATE: 'Hz →  del WAV grabado: 0 (original) 8000 11025 22050 32000 44100 48000 96000',
     '//': 'comentario hasta fin de línea', '/* */': 'comentario de bloque (Ctrl+/ comenta líneas)',
     '[ ]': 'bloque de código para SI, CADA, LUEGO', '"..."': 'texto literal',
-    Teclas: 'Alt+Enter bloque · Alt+Shift+Enter todo · Alt+G traer · Alt+E ocultar panel · Alt+Z zen · números y letras sobre la pista: ver ? de la barra · arrastrar audios, .json o .pila · Alt+C compactar pista (con Shift: todas) · Ctrl+/ comentar · Ctrl+S guardar código',
+    Teclas: 'Alt+Enter bloque · Alt+Shift+Enter todo · Alt+G traer · Alt+E ocultar panel · Alt+Z zen · números y letras sobre la pista: ver ? de la barra · arrastrar audios, .json o .pila · Alt+C compactar pista (con Shift: todas) · Ctrl+/ comentar · Ctrl+S guardar código · Ctrl+Shift+E exportar · Ctrl+Shift+I importar · Insert sobrescribir · Emacs: Ctrl+A E B F M K',
     Panel: 'se acopla (arrastrar su borde), flota o sale a ventana propia'
   }
 });
 
-function quitarCada(s) { s.cada = null; s.view.idInput.classList.remove('vivo'); }
+function quitarCada(s) { s.cadas = null; s.view.idInput.classList.remove('vivo'); }
 
 const relojes = new Set();
 
@@ -245,9 +263,8 @@ function ejecutar(s, b, vuelta) {
 
 // lo llama el secuenciador en cada paso; se difiere para no cortar su planificación
 vm.alPaso = s => {
-  const c = s.cada;
-  if (!c || ++c.k % c.n) return;
-  setTimeout(() => {
-    if (s.cada === c) ejecutar(s, c.b, ++c.v);
-  }, 0);
+  for (const [nombre, c] of s.cadas || []) {
+    if (++c.k % c.n) continue;
+    setTimeout(() => { if (s.cadas && s.cadas.get(nombre) === c) ejecutar(s, c.b, ++c.v); }, 0);
+  }
 };
