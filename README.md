@@ -35,14 +35,16 @@ sine ONDA  55 FREC  80 FADE
 | Alt+Enter       | Evaluar el bloque bajo el cursor              |
 | Alt+Shift+Enter | Evaluar todo el código                        |
 | Alt+E           | Mostrar u ocultar el panel de código          |
+| Alt+Shift+E     | Expotar el proyecto completo                  |
+| Alt+Shift+I     | Importar un proyecto                          |
 | Alt+C           | Compactar la pista en foco (con Shift, todas) |
 | Alt+Z           | Modo zen                                      |
 
 La lista completa de palabras está en el botón `?` del panel de código.
 
-## Composiciones de ejemplo
+## Ejemplos
 
-En la carpeta `exploraciones/` hay piezas de ejemplo para pegar en el panel y evaluar de a un bloque.
+En la carpeta `exploraciones/` hay piezas para importar arrastrandolas sobre la aplicación o copiando y pegando el código en el panel de PilaCode. Generalmente son para evaluar por bloques.
 
 ## Ampliarlo
 
