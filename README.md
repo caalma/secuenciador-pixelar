@@ -42,7 +42,7 @@ La lista completa de palabras está en el botón `?` del panel de código.
 
 ## Composiciones de ejemplo
 
-En la carpeta `composiciones/` hay piezas de ejemplo para pegar en el panel y evaluar de a un bloque.
+En la carpeta `exploraciones/` hay piezas de ejemplo para pegar en el panel y evaluar de a un bloque.
 
 ## Ampliarlo
 
