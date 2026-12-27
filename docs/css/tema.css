@@ -1,0 +1,39 @@
+/* tema: cada zona toma su propia variante */
+html.con-tema .pista { --panel: var(--e-panel); --panel-2: var(--e-panel2); --field: var(--e-field); border-radius: var(--radio); }
+html.con-tema #panel-codigo { --panel: var(--c-panel); --panel-2: var(--c-panel2); --field: var(--c-field); }
+html.con-tema #help-panel, html.con-tema #panel-codigo aside, html.con-tema #tema-panel { --panel: var(--h-panel); --panel-2: var(--h-panel2); --field: var(--h-field); }
+html.con-tema body { background: var(--bg); color: var(--text); }
+html.con-tema .lienzo canvas { filter: var(--filtro); }
+html.con-tema #sequencers-container { gap: var(--aire); }
+html.con-tema #panel-codigo button, html.con-tema .toolbar button { border-radius: calc(var(--radio) / 2); }
+html.con-tema #panel-codigo .editor textarea, html.con-tema #panel-codigo .capa { font-size: var(--fs-codigo); }
+html.con-tema :is(.toolbar, .pista header, .pista nav, .card-controls, #panel-codigo header, #panel-codigo aside, #panel-codigo pre, #help-panel) { zoom: var(--ui); }
+html.claro .s-com { color: #6a7282; } html.claro .s-str { color: #2f7d32; } html.claro .s-num { color: #9a5b00; }
+html.claro .s-pal { color: #1d4ed8; } html.claro .s-def { color: #7c3aed; } html.claro .s-sig { color: #c0262d; }
+
+#tema-panel { position: fixed; z-index: 2900; top: 12px; left: 12px; width: min(330px, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 18px 50px #0008; font-size: 12px; }
+#tema-panel.hidden, #tema-panel .hidden { display: none; }
+#tema-panel header, #tema-panel nav, #tema-panel .presets { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+#tema-panel header b { margin-right: auto; font-size: 14px; }
+#tema-panel button { padding: 3px 9px; cursor: pointer; background: var(--panel-2); color: var(--text); border: 1px solid var(--border-soft); border-radius: 7px; }
+#tema-panel button.active { border-color: var(--accent); color: var(--accent); }
+#tema-panel .hoja { display: flex; flex-direction: column; gap: 6px; }
+#tema-panel label { display: grid; grid-template-columns: 1fr 120px 32px; gap: 6px; align-items: center; }
+#tema-panel input { width: 100%; accent-color: var(--accent); }
+#tema-panel output, #tema-panel .legible { color: var(--muted); text-align: right; margin: 0; }
+
+/* ayuda general */
+#help-panel { width: min(880px, calc(100vw - 24px)); left: 50%; right: auto; transform: translateX(-50%); padding: 0 18px 18px; background: var(--panel); color: var(--text); }
+#help-panel .cabeza { position: sticky; top: 0; z-index: 1; background: var(--panel); padding: 14px 0 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border-bottom: 1px solid var(--border); }
+#help-panel .cabeza h1 { margin: 0 auto 0 0; font-size: 1.1rem; }
+#help-panel .cabeza input { padding: 6px 10px; min-width: 200px; background: var(--field); color: var(--text); border: 1px solid var(--border-soft); border-radius: 8px; }
+#help-panel .cabeza nav { display: flex; flex-wrap: wrap; gap: 5px; width: 100%; }
+#help-panel .cabeza button { padding: 3px 10px; cursor: pointer; background: var(--panel-2); color: var(--text); border: 1px solid var(--border-soft); border-radius: 999px; font-size: 0.75rem; }
+#help-panel .fichas { columns: 2 340px; column-gap: 12px; margin-top: 12px; }
+#help-panel section { break-inside: avoid; margin-bottom: 12px; padding: 10px 14px; background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; scroll-margin-top: 110px; }
+#help-panel section h2 { margin: 0 0 6px; color: var(--accent); }
+#help-panel ul { margin: 0; padding-left: 16px; }
+#help-panel li { color: var(--text); margin: 3px 0; }
+#help-panel .hidden { display: none; }
+#help-panel kbd { padding: 0 5px; font: 0.72rem ui-monospace, monospace; background: var(--field); border: 1px solid var(--border-soft); border-bottom-width: 2px; border-radius: 4px; white-space: nowrap; }
+#help-panel code { color: var(--accent); }

@@ -265,7 +265,8 @@ Arrastrá el puntito o la etiqueta de una pista sobre otra, usá el menú **⋯*
 
 - El texto que evaluás hace un destello verde, o rojo si hubo un error.
 - **Insert** (o el botón **INS/SOB**) alterna entre insertar y sobrescribir.
-- Atajos de Emacs: **Ctrl+A/E** inicio y fin de línea, **Ctrl+B/F** izquierda y derecha, **Ctrl+M** salto de línea, **Ctrl+K** corta.
+- **Ctrl+A/E** inicio y fin de línea, **Ctrl+M** salto, **Ctrl+K** corta hasta el final y lo copia.
+- **Ctrl+F** busca en el código: las flechas recorren las coincidencias y **Enter** elige la marcada.
 
 ### Guardar el proyecto entero
 
@@ -285,6 +286,15 @@ El `.json` exportado incluye las pistas, los ajustes generales y el código. Los
 - Operadores de bits: `AND OR XOR NAND NOT SHL SHR`.
 
 **Ctrl+Shift+E** exporta el proyecto y **Ctrl+Shift+I** importa uno. Si el navegador los reserva, usá **Alt+Shift+E** y **Alt+Shift+I**.
+
+### Apariencia
+
+El botón **◐** abre temas, colores por zona, tamaños de letra y tinte de los píxeles. Cada control tiene su palabra: `"marea" TEMA`, `200 TONO`, `16 LETRAC`. El tema viaja en el `.json`.
+
+```
+foco NVO 1x1 MAT "255" DATOS 0.5 CICLO 0 AMP 1 PLAY
+1 [ N 3 MUL 360 MOD TONO ] girar CADA
+```
 
 ## Usar tus propios sonidos
 

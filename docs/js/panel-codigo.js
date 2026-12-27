@@ -205,6 +205,7 @@ const PanelCodigo = {
     const icono = document.querySelector('link[rel=icon]');
     if (icono) { const i = v.document.createElement('link'); i.rel = 'icon'; i.href = icono.href; v.document.head.append(i); }
     Arrastrar.init(v.document);
+    Tema.aplicar();
     Archivos.atajos(v.document);
     document.querySelectorAll('link[rel=stylesheet]').forEach(l => {
       const c = v.document.createElement('link');

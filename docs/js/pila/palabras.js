@@ -122,7 +122,7 @@ vm.usar({
     ZEN: '1|0 →  modo zen (también Alt+Z)',
     SLURP: '"url" →  carga un audio desde la red', CLEAR: 'nombre →  borra un audio', CLEART: 'borra todos los audios',
     CARGAR: 'elige audios del disco (también botón Audio)', AUDIOS: 'lista los audios cargados', FILTRO: 'off|lp|hp|bp →',
-    PLAY: '1|0 →', STOP: 'detiene', REV: '1|0 →', MUTE: '1|0 →', SOLO: '1|0 →',
+    PLAY: '1|0 →', STOP: 'detiene', REV: '1|0 →  1 recorre la grilla al revés (del último píxel al primero)', MUTE: '1|0 →', SOLO: '1|0 →',
     CTRL: '1|0 →  muestra/oculta controles', TCTRL: 'conmuta controles',
     GET: 'inserta el código de la pista enfocada', GETT: 'inserta el de todas'
   }
@@ -148,7 +148,7 @@ vm.usar({
     REC: m => { if (bool(m) !== Recorder.recording) document.getElementById('rec-btn').click(); }
   },
   ayuda: {
-    VOL: 'n →  volumen general 0..1', SYNC: '1|0 →', TPLAY: '1|0 →  todas las pistas',
+    VOL: 'n →  volumen general 0..1', SYNC: '1|0 →  con 1 reinicia todas juntas, ahora y al agregar o quitar pistas, para que queden alineadas', TPLAY: '1|0 →  todas las pistas',
     CERO: 'alinea todas al inicio', REC: '1 graba, 0 detiene y descarga', AYU: 'abre esta ayuda',
     SUM: 'a b → a+b', RES: 'a b → a−b', MUL: 'a b → a×b', DIV: 'a b → a÷b',
     DUP: 'a → a a', DRP: 'a →', SWP: 'a b → b a', AZAR: 'min max → n', AZARS: 'n →  patrón al azar',
@@ -242,7 +242,7 @@ vm.usar({
     RATE: 'Hz →  del WAV grabado: 0 (original) 8000 11025 22050 32000 44100 48000 96000',
     '//': 'comentario hasta fin de línea', '/* */': 'comentario de bloque (Ctrl+/ comenta líneas)',
     '[ ]': 'bloque de código para SI, CADA, LUEGO', '"..."': 'texto literal',
-    Teclas: 'Alt+Enter bloque · Alt+Shift+Enter todo · Alt+G traer · Alt+E ocultar panel · Alt+Z zen · números y letras sobre la pista: ver ? de la barra · arrastrar audios, .json o .pila · Alt+C compactar pista (con Shift: todas) · Ctrl+/ comentar · Ctrl+S guardar código · Ctrl+Shift+E exportar · Ctrl+Shift+I importar · Insert sobrescribir · Emacs: Ctrl+A E B F M K',
+    Teclas: 'Alt+Enter bloque · Alt+Shift+Enter todo · Alt+G traer · Alt+E ocultar panel · Alt+Z zen · números y letras sobre la pista: ver ? de la barra · arrastrar audios, .json o .pila · Alt+C compactar pista (con Shift: todas) · Ctrl+/ comentar · Ctrl+S guardar código · Ctrl+Shift+E exportar · Ctrl+Shift+I importar · Insert sobrescribir · Emacs: Ctrl+A E M K · Ctrl+F buscar',
     Panel: 'se acopla (arrastrar su borde), flota o sale a ventana propia'
   }
 });

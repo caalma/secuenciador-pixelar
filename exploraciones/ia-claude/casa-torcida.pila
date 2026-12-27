@@ -1,4 +1,5 @@
-/* CASA TORCIDA · a la manera de Leila Arab, imaginada. Un bloque por vez. */
+/* CASA TORCIDA · a la manera de Leila Arab, imaginada. */
+/* Nota humana: se queda en las intenciones.  */
 : cojea P 2 MOD 0 = [ 2.56 CICLO ] [ 1.92 CICLO ] SINO ;
 : cinta 988 1012 AZAR MUL 1000 DIV FREC ;
 : toca P 1 SUM ELEG DUP 0 > [ NOTA cinta ] [ DRP ] SINO cojea ;

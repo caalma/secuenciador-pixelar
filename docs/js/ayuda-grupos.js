@@ -10,6 +10,7 @@ const GRUPOS_AYUDA = {
   'Condiciones y lógica': 'SI SINO = Y O NO',
   'Números y bits': 'SUM RES MUL DIV MOD AZAR AND OR XOR NAND NOT SHL SHR',
   'Pila, textos y datos': 'DUP DRP SWP ROT OVR , SPLIT ELEG EJEC VAL PUT DECIR :',
+  'Apariencia': 'TEMA APARIENCIA TONO SATURA FONDO TEXTO ACENTO ACENTOS ACENTOL TINTE ETONO ELUZ CTONO CLUZ HTONO HLUZ LETRAC LETRAUI REDONDO AIRE',
   'Interfaz': 'CTRL TCTRL ZEN GET GETT AYU',
   'Sintaxis y teclas': '// /**/ [] "..." Teclas Panel'
 };

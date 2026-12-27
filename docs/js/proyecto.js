@@ -10,6 +10,7 @@ const Proyecto = {
       global: {
         volumen: App.globalVolSlider.value,
         sync: App.autoSync,
+        tema: { ...Tema.valores },
         reloj: Reloj.audio,
         rate: +document.getElementById('rec-rate').value,
         foco: App.focusedIndex,
@@ -59,6 +60,7 @@ const Proyecto = {
     if (g.volumen !== undefined) App.globalVolSlider.setValue(g.volumen, true);
     if (g.sync !== undefined) document.getElementById('sync-switch').checked = App.autoSync = !!g.sync;
     if (g.reloj !== undefined) Reloj.usar(!!g.reloj);
+    if (g.tema) Tema.poner(g.tema, true);
     if (g.rate !== undefined) document.getElementById('rec-rate').value = g.rate;
     if (typeof codigo === 'string') P.reemplazar(codigo, archivo);
     if (p) {

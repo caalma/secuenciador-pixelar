@@ -1,7 +1,6 @@
-// Editor del panel: cursor verde (bloque o guion bajo), sobrescritura, pulso al evaluar y atajos de Emacs
+// Editor del panel: cursor verde (bloque o guion bajo), sobrescritura, pulso al evaluar y algunos atajos de Emacs
 const Editor = {
   sobre: false,
-  cortado: '',
 
   init(area) {
     this.area = area;
@@ -80,7 +79,7 @@ const Editor = {
     const ctrl = e.ctrlKey && !e.altKey && !e.metaKey && !e.shiftKey;
     if (!ctrl) return;
     const k = e.code.replace('Key', '').toLowerCase();
-    if (!'aebfmk'.includes(k) || k.length !== 1) return;
+    if (!'aefmk'.includes(k) || k.length !== 1) return;
     e.preventDefault();
     e.stopPropagation();
 
@@ -89,22 +88,20 @@ const Editor = {
     let fin = v.indexOf('\n', p);
     if (fin < 0) fin = v.length;
     const ir = q => { a.setSelectionRange(q, q); this.meta = null; };
-    const seguidoDeCorte = this.corte;
-    this.corte = false;
 
     if (k === 'a') ir(ini);
     else if (k === 'e') ir(fin);
-    else if (k === 'b') ir(Math.max(0, p - 1));
-    else if (k === 'f') ir(Math.min(v.length, p + 1));
+    else if (k === 'f') return Buscar.abrir();
     else if (k === 'm') this.escribir('\n');
     else if (k === 'k') {
+      // corta hasta el fin de línea y deja eso (solo eso) en el portapapeles
       const hasta = p === fin ? Math.min(v.length, fin + 1) : fin;
       if (hasta > p) {
-        this.cortado = (seguidoDeCorte ? this.cortado : '') + v.slice(p, hasta);
-        navigator.clipboard?.writeText(this.cortado).catch(() => {});
+        const cortado = v.slice(p, hasta);
+        // si solo se quita el salto de línea, no se pisa lo cortado antes
+        if (cortado !== '\n') navigator.clipboard?.writeText(cortado).catch(() => {});
         a.setSelectionRange(p, hasta);
         this.escribir('');
-        this.corte = true;
       }
     }
     this.pintar();

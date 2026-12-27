@@ -98,3 +98,16 @@ dialog.nombre button[value=si] { background: var(--accent); color: #0d1017; }
 .toolbar button.active { color: var(--accent); border-color: var(--accent); }
 #panel-codigo dl h4 { grid-column: 1 / -1; margin: 10px 0 2px; padding-bottom: 2px; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1px solid var(--border-soft); }
 #panel-codigo aside select { background: var(--field); color: var(--text); border: 1px solid var(--border); border-radius: 4px; padding: 3px 6px; }
+
+#panel-codigo .buscador { display: flex; flex-direction: column; gap: 4px; }
+#panel-codigo .buscador > div { display: flex; gap: 6px; align-items: center; }
+#panel-codigo .buscador input { flex: 1; min-width: 0; padding: 4px 8px; background: var(--field); color: var(--text); border: 1px solid var(--accent); border-radius: 6px; }
+#panel-codigo .buscador span { font-size: 11px; color: var(--muted); white-space: nowrap; }
+#panel-codigo .buscador ol { max-height: 130px; overflow: auto; margin: 0; padding: 0; list-style: none; font: 12px/1.6 ui-monospace, monospace; }
+#panel-codigo .buscador li { padding: 0 6px; white-space: pre; overflow: hidden; text-overflow: ellipsis; cursor: pointer; border-radius: 4px; }
+#panel-codigo .buscador li.actual { background: var(--accent-soft); }
+#panel-codigo .buscador li b { display: inline-block; min-width: 4ch; color: var(--muted); font-weight: 400; }
+#panel-codigo .buscador mark { background: none; color: var(--accent); }
+#panel-codigo .capa.buscar-capa { color: transparent; }
+.hallado { font-weight: inherit; background: #e0af6840; border-radius: 2px; }
+.hallado.actual { background: #e0af68aa; }
