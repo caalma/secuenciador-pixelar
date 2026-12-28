@@ -11,10 +11,10 @@ var WAVE_OPTIONS = [
 ];
 
 var FILTER_OPTIONS = [
-  { value: 'off', label: 'OFF' },
-  { value: 'lp', label: 'LP' },
-  { value: 'hp', label: 'HP' },
-  { value: 'bp', label: 'BP' }
+  { value: 'off', label: 'off' },
+  { value: 'lp', label: 'lp' },
+  { value: 'hp', label: 'hp' },
+  { value: 'bp', label: 'bp' }
 ];
 
 function clamp(v, min, max) {

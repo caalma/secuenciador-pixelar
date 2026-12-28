@@ -4,6 +4,27 @@
   "global": {
     "volumen": 0.9,
     "sync": false,
+    "tema": {
+      "TONO": 220,
+      "SATURA": 15,
+      "FONDO": 5,
+      "TEXTO": 90,
+      "ACENTO": 222,
+      "ACENTOS": 100,
+      "ACENTOL": 74,
+      "TINTE": 0,
+      "ETONO": 0,
+      "ELUZ": 0,
+      "CTONO": 0,
+      "CLUZ": 0,
+      "HTONO": 0,
+      "HLUZ": 0,
+      "LETRAC": 13,
+      "LETRAUI": 100,
+      "REDONDO": 14,
+      "AIRE": 12
+    },
+    "reloj": true,
     "rate": 0,
     "foco": 1,
     "zen": false,
@@ -42,6 +63,8 @@
       "glis": 0,
       "cycle": 2,
       "fade": 50,
+      "attack": -1,
+      "decay": -1,
       "vol": 1,
       "pan": 0,
       "pos": -1,
@@ -50,6 +73,8 @@
       "q": 1,
       "delayTime": 0.25,
       "feedback": 0.3,
+      "reverb": 0,
+      "reverbTime": 2.5,
       "delayMix": 0,
       "vistas": [
         "sonido"
@@ -93,6 +118,8 @@
       "glis": 0,
       "cycle": 2,
       "fade": 50,
+      "attack": -1,
+      "decay": -1,
       "vol": 0.39,
       "pan": 0,
       "pos": -1,
@@ -101,6 +128,8 @@
       "q": 1,
       "delayTime": 0.25,
       "feedback": 0.3,
+      "reverb": 0,
+      "reverbTime": 2.5,
       "delayMix": 0,
       "vistas": [
         "sonido"
@@ -108,5 +137,5 @@
       "zoomManual": false
     }
   ],
-  "codigo": "DELT PARAR\n\n1 NVO\n5x1 MAT\n\"0,0,0,0,0\" DATOS\n15 ZOOM  230 GRIS  1 PINCEL\nsine ONDA  220 FREC  0 GLIS  2 CICLO  50 FADE  1 AMP  0 PAN  -1 INI\noff FILTRO  1000 CUT  1 Q  0.25 TIME  0.3 FDBK  0 MIX\n0 REV  1 MUTE  0 SOLO  1 CTRL  1 PLAY\n5 [ 5 AZARS DATOS ] CADA\n\n1 FOC 5 [ 5 AZARS DATOS ] CADA\n\n2 NVO\n9x2 MAT\n\"0,255,0,0,255,0,0,255,0,0,0,255,0,255,255,0,0,255\" DATOS\n15 ZOOM  255 GRIS  1 PINCEL\nsine ONDA  20 FREC  0 GLIS  2 CICLO  50 FADE  0.39 AMP  0 PAN  -1 INI\noff FILTRO  1000 CUT  1 Q  0.25 TIME  0.3 FDBK  0 MIX\n0 REV  0 MUTE  0 SOLO  1 CTRL  1 PLAY\n2 [ 1,datos, N 5 MOD , VAL 5 * FREC ] CADA\n\n2 FOC 2 [ 1,datos, N 5 MOD , VAL 300 SUM FREC ] CADA"
+  "codigo": "1 NVO\n5x1 MAT\n\"0,0,0,0,0\" DATOS\n15 ZOOM  230 GRIS  1 PINCEL\nsine ONDA  220 FREC  0 GLIS  2 CICLO  50 FADE  1 AMP  0 PAN  -1 INI\noff FILTRO  1000 CUT  1 Q  0.25 TIME  0.3 FDBK  0 MIX\n0 REV  1 MUTE  0 SOLO  1 CTRL  1 PLAY\n5 [ 5 AZARS DATOS ] CADA\n\n1 FOC 5 [ 5 AZARS DATOS ] CADA\n\n2 NVO\n9x2 MAT\n\"0,255,0,0,255,0,0,255,0,0,0,255,0,255,255,0,0,255\" DATOS\n15 ZOOM  255 GRIS  1 PINCEL\nsine ONDA  20 FREC  0 GLIS  2 CICLO  50 FADE  0.39 AMP  0 PAN  -1 INI\noff FILTRO  1000 CUT  1 Q  0.25 TIME  0.3 FDBK  0 MIX\n0 REV  0 MUTE  0 SOLO  1 CTRL  1 PLAY\n2 [ 1,datos, N 5 MOD , VAL 5 * FREC ] CADA\n\n2 FOC 2 [ 1,datos, N 5 MOD , VAL 300 SUM FREC ] CADA"
 }

@@ -296,6 +296,14 @@ foco NVO 1x1 MAT "255" DATOS 0.5 CICLO 0 AMP 1 PLAY
 1 [ N 3 MUL 360 MOD TONO ] girar CADA
 ```
 
+### Abrir desde internet y usar el celular
+
+**Importar** y **Abrir** aceptan un archivo o una URL. Para compartir una pieza, agregá a la dirección `?codigo=URL` o `?proyecto=URL`: se carga, y se ejecuta recién al apretar **▶▶ Todo**.
+
+En el celular el panel de código va abajo y empieza cerrado; se abre con **PilaCode**.
+
+El ícono de la barra recarga la página. El panel **◐** se mueve arrastrando su título.
+
 ## Usar tus propios sonidos
 
 Apretá **♫** y elegí una grabación. Aparece en la lista de sonidos con ♪. Si se llama `Mi lluvia.wav`, en el código es `mi-lluvia ONDA`.

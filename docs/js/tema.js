@@ -112,6 +112,18 @@ const Tema = {
       if (d.p) this.poner(this.PRESETS[d.p], true);
       if (d.x !== undefined) this.ver(false);
     });
+    // se mueve arrastrando su encabezado
+    const cabeza = p.querySelector('header');
+    cabeza.addEventListener('pointerdown', e => {
+      if (e.target.closest('button')) return;
+      const r = p.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
+      cabeza.setPointerCapture(e.pointerId);
+      cabeza.onpointermove = ev => {
+        p.style.left = clamp(ev.clientX - dx, 0, innerWidth - 80) + 'px';
+        p.style.top = clamp(ev.clientY - dy, 0, innerHeight - 40) + 'px';
+      };
+      cabeza.onpointerup = cabeza.onpointercancel = () => { cabeza.onpointermove = null; };
+    });
     this.boton = document.getElementById('tema-btn');
     this.boton.onclick = () => this.ver();
     try { this.poner(JSON.parse(localStorage.getItem('pixelar.tema')) || {}); } catch { this.aplicar(); }

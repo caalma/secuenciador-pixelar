@@ -3,14 +3,14 @@ const PanelCodigo = {
   init() {
     const caja = this.caja = document.createElement('section');
     caja.id = 'panel-codigo';
-    caja.innerHTML = `<header><button data-a="blk" title="Evaluar bloque (Alt+Enter)">▶ Bloque</button>
-      <button data-a="all" title="Evaluar todo (Alt+Shift+Enter)">▶▶ Todo</button>
-      <button data-a="get" title="Traer datos (Alt+G)">Traer</button>
-      <button data-a="abrir" title="Abrir un archivo de código">Abrir</button>
-      <button data-a="save" title="Guardar el código en un archivo (Ctrl+S)">Guardar</button>
-      <button data-a="stop" title="Quitar todas las repeticiones CADA">■ CADA</button>
+    caja.innerHTML = `<header><button data-a="blk" title="Evaluar bloque (Alt+Enter)">▶</button>
+      <button data-a="all" title="Evaluar todo (Alt+Shift+Enter)">▶▶</button>
+      <button data-a="get" title="Traer datos (Alt+G)"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 14h10"/></svg></button>
+      <button data-a="abrir" title="Abrir un archivo de código"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4h4l1.5 2H14v7H2z"/></svg></button>
+      <button data-a="save" title="Guardar el código en un archivo (Ctrl+S)"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 2h8l2 2v10H3zM5 2v4h5V2M5 14V9h6v5"/></svg></button>
+      <button data-a="stop" title="Quitar todas las repeticiones CADA">■</button>
       <button data-a="ins" title="Insertar / sobrescribir (tecla Insert)">INS</button>
-      <button data-a="wrap" title="Ajuste de línea">✓ Ajuste</button>
+      <button data-a="wrap" title="Ajuste de línea">↵</button>
       <button data-a="ayu" title="Ayuda">?</button><span></span>
       <button data-a="flot" title="Flotar">❐</button><button data-a="dock" title="Acoplar">◨</button>
       <button data-a="win" title="Ventana propia">↗</button><button data-a="x" title="Ocultar (Alt+E)">✕</button></header>
@@ -25,7 +25,7 @@ const PanelCodigo = {
     area.addEventListener('input', () => this.guardar());
     vm.decir = t => { salida.textContent = t; };
     vm.insertar = [];
-    caja.addEventListener('click', e => this.accion(e.target.dataset.a));
+    caja.addEventListener('click', e => this.accion(e.target.closest('button')?.dataset.a));
     caja.addEventListener('keydown', e => {
       e.stopPropagation();
       if (e.ctrlKey && (e.key === '/' || e.code === 'Slash')) { e.preventDefault(); this.comentar(); }
@@ -147,7 +147,7 @@ const PanelCodigo = {
     if (a === 'x') return this.alternar();
     if (a === 'ayu') return this.verAyuda();
     if (a === 'save') return Archivos.guardar('pila', this.area.value, 'Guardar código como', this.caja.ownerDocument);
-    if (a === 'abrir') return Archivos.abrirCodigo(this.caja.ownerDocument);
+    if (a === 'abrir') return Remoto.pedir('pila', this.caja.ownerDocument);
     if (a === 'wrap') return this.ajustar(this.area.parentElement.classList.contains('sin-wrap'));
     if (a === 'stop') return vm.eval('PARAR');
     if (a === 'ins') return Editor.alternarModo();
@@ -193,7 +193,7 @@ const PanelCodigo = {
   },
 
   separar() {
-    if (this.ventana) return;
+    if (this.ventana || Movil.activo()) return;
     const v = window.open('', 'pila-web', 'width=560,height=720');
     if (!v) return vm.decir('El navegador bloqueó la ventana: permití las emergentes.');
     this.modo('ventana');

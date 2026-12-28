@@ -70,6 +70,10 @@ h1 {
   white-space: nowrap;
 }
 
+.toolbar button#tema-btn { font-size: 1.1rem; }
+.toolbar button#help-btn, .toolbar button#add-sequencer { font-weight: 900; }
+.toolbar select { font-size: 0.7rem!important; }
+
 #add-sequencer {
   border-color: rgba(122, 162, 255, 0.35);
   color: #dbe6ff;

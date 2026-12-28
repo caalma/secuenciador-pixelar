@@ -4,6 +4,8 @@ document.addEventListener('DOMContentLoaded', function () {
   Zen.init();
   Tema.init();
   AyudaGeneral.init();
+  Movil.init();
+  Remoto.init();
   Archivos.atajos(document);
   Proyecto.init();
   Reloj.init();

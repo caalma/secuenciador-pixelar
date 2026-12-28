@@ -60,7 +60,7 @@ var App = {
     });
 
     document.getElementById('import-btn').addEventListener('click', function () {
-      document.getElementById('import-file').click();
+      Remoto.pedir('json');
     });
 
     document.getElementById('import-file').addEventListener('change', function (e) {

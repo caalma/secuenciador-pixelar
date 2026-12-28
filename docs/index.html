@@ -6,32 +6,37 @@
         <title>Secuenciador - Pixelar</title>
         <link rel="icon" href="icon.svg" type="image/svg+xml" />
         <link rel="alternate icon" href="icon.png" type="image/png" />
-        <link rel="stylesheet" href="css/styles.css?v=17" />
-        <link rel="stylesheet" href="css/panel.css?v=17" />
-        <link rel="stylesheet" href="css/cards.css?v=17" />
-        <link rel="stylesheet" href="css/tema.css?v=17" />
+        <link rel="stylesheet" href="css/styles.css?v=19" />
+        <link rel="stylesheet" href="css/panel.css?v=19" />
+        <link rel="stylesheet" href="css/cards.css?v=19" />
+        <link rel="stylesheet" href="css/tema.css?v=19" />
     </head>
     <body>
 
-        <h1>Secuenciador - Pixelar</h1>
 
         <div class="toolbar">
+            <button id="inicio" title="Secuenciador pixelar (recargar)" aria-label="Secuenciador pixelar: recargar" onclick="location.reload()"><img src="icon.svg" alt=""></button>
+            <span></span>
             <button id="add-sequencer" title="Agregar pista">+</button>
+            <button id="import-btn" title="Importar proyecto (Ctrl+Shift+I)" aria-label="Importar proyecto"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 1v9M4.5 6.5 8 10l3.5-3.5M2 11v3h12v-3"/></svg></button>
+            <button id="export-btn" title="Exportar proyecto (Ctrl+Shift+E)" aria-label="Exportar proyecto"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 10V1M4.5 4.5 8 1l3.5 3.5M2 11v3h12v-3"/></svg></button>
+            <button id="audio-btn" title="Cargar tus audios como onda" aria-label="Cargar audios" onclick="Muestras.elegir()">♫</button>
+            <span></span>
             <button id="global-play-btn" title="Play/Pause global">All Play</button>
+            <div id="global-volume" class="toolbar-slider"></div>
             <label class="toolbar-switch" title="Auto sincronizacion"><input type="checkbox" id="sync-switch" /> SYNC</label>
             <label class="toolbar-switch" title="Reloj de audio: ritmo preciso"><input type="checkbox" id="reloj-switch" /> AUDIO</label>
-            <div id="global-volume" class="toolbar-slider"></div>
+            <span></span>
             <button id="rec-btn" title="Grabar la mezcla en tiempo real">REC</button>
             <select id="rec-rate" title="Frecuencia de muestreo del WAV">
                 <option value="0">Rate original</option><option value="8000">8000 Hz</option><option value="11025">11025 Hz</option>
                 <option value="22050">22050 Hz</option><option value="32000">32000 Hz</option><option value="44100">44100 Hz</option>
                 <option value="48000">48000 Hz</option><option value="96000">96000 Hz</option>
             </select>
-            <button id="audio-btn" title="Cargar tus audios como onda" aria-label="Cargar audios" onclick="Muestras.elegir()">♫</button>
-            <button id="import-btn" title="Importar proyecto (Ctrl+Shift+I)" aria-label="Importar proyecto"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 1v9M4.5 6.5 8 10l3.5-3.5M2 11v3h12v-3"/></svg></button>
-            <button id="export-btn" title="Exportar proyecto (Ctrl+Shift+E)" aria-label="Exportar proyecto"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 10V1M4.5 4.5 8 1l3.5 3.5M2 11v3h12v-3"/></svg></button>
+            <span></span>
             <span id="sitio-codigo"></span>
             <button id="zen-btn" title="Modo zen (Alt+Z)">ZenMode</button>
+
             <button id="tema-btn" title="Apariencia">◐</button>
             <button id="help-btn" title="Ayuda">?</button>
             <input type="file" id="import-file" accept=".json" style="display:none" />
@@ -39,39 +44,41 @@
 
         <div id="sequencers-container"></div>
 
-        <div id="help-panel" class="hidden"><div class="cabeza"><h1>Secuenciador pixelar</h1><input id="ayuda-buscar" type="search" placeholder="Buscar en la ayuda"><button id="help-close">✕</button><nav></nav></div><div class="fichas"><section><h2>La idea</h2><ul><li>Cada pista recorre su grilla de izquierda a derecha y de arriba abajo; cada píxel es un paso.</li><li>El brillo (0 a 255) es el volumen: negro calla, blanco suena fuerte.</li><li>Se toca con el mouse, el teclado o escribiendo código.</li></ul></section><section><h2>Barra</h2><ul><li><code>+</code> crea una pista. All Play arranca o pausa todas.</li><li>SYNC: al activarlo, y al agregar o quitar pistas, todas vuelven al primer paso para sonar alineadas.</li><li>AUDIO: reloj de la placa de sonido, con ritmo más preciso.</li><li>VOL general, REC (graba un WAV) y rate del archivo.</li><li>♫ carga audios. Flechas: importar y exportar (pistas, ajustes, tema y código).</li><li>PilaCode, ZenMode, ◐ apariencia y ? esta ayuda.</li></ul></section><section><h2>Pista</h2><ul><li>El puntito marca el foco; el nombre se puede editar.</li><li>Play/pausa, M silencia, S deja sola.</li><li>⋯: detener, invertir (recorre del último píxel al primero), compactar, ajustar grilla, duplicar, mover y borrar.</li><li>Pestañas Sonido, FX y Matriz: cada una se muestra u oculta.</li><li>Arrastrá el puntito o la etiqueta para reordenar.</li><li>Clic o dedo pinta; clic derecho borra.</li><li>Perillas: arrastrar ↕ (<kbd>Shift</kbd> fino), doble clic para escribir.</li></ul></section><section><h2>Sonido y efectos</h2><ul><li>ONDA: forma, ruido o un audio propio. FREQ: altura (en audios, 440 es la velocidad original). GLIS desliza la altura.</li><li>CICLO: segundos por fila. FADE suaviza; ATAQUE y CAIDA lo afinan.</li><li>AMP volumen, PAN izquierda/derecha, INICIO punto de arranque de un audio.</li><li>FILTRO, CUT, Q: color del sonido. TIME, FDBK, MIX: eco. SALA y COLA: reverberación.</li><li>Matriz: tamaño (conserva los píxeles en orden), ZOOM, GRIS y PINCEL.</li></ul></section><section><h2>Teclas de pista</h2><ul><li><kbd>1</kbd>…<kbd>9</kbd> gris 10–90 %, <kbd>0</kbd> blanco.</li><li><kbd>P</kbd> play, <kbd>R</kbd> invertir, <kbd>S</kbd> detener, <kbd>M</kbd> silenciar, <kbd>Delete</kbd> borrar, <kbd>↑</kbd><kbd>↓</kbd> cambiar de pista.</li><li>Elegir control: <kbd>G</kbd> <kbd>B</kbd> <kbd>Z</kbd> <kbd>D</kbd> <kbd>O</kbd> <kbd>F</kbd> <kbd>C</kbd> <kbd>E</kbd> <kbd>V</kbd> <kbd>W</kbd> <kbd>A</kbd> <kbd>L</kbd> <kbd>H</kbd> <kbd>J</kbd> <kbd>I</kbd> <kbd>U</kbd> <kbd>Q</kbd> <kbd>T</kbd> <kbd>K</kbd> <kbd>X</kbd> <kbd>Y</kbd> <kbd>N</kbd>; luego números o flechas. <kbd>Esc</kbd> suelta.</li><li><kbd>Shift</kbd>+<kbd>←</kbd><kbd>→</kbd> mueve la pista.</li><li><kbd>Alt</kbd>+<kbd>C</kbd> compacta (con <kbd>Shift</kbd>, todas).</li></ul></section><section><h2>Código</h2><ul><li><kbd>Alt</kbd>+<kbd>Enter</kbd> bloque; <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd> todo; <kbd>Alt</kbd>+<kbd>G</kbd> trae los datos.</li><li><kbd>Alt</kbd>+<kbd>E</kbd> muestra el panel; <kbd>Ctrl</kbd>+<kbd>/</kbd> comenta; <kbd>Ctrl</kbd>+<kbd>S</kbd> guarda el código.</li><li><kbd>Insert</kbd> sobrescribe. <kbd>Ctrl</kbd>+<kbd>A</kbd>/<kbd>E</kbd> inicio y fin de línea, <kbd>Ctrl</kbd>+<kbd>M</kbd> salto, <kbd>Ctrl</kbd>+<kbd>K</kbd> corta y copia.</li><li><kbd>Ctrl</kbd>+<kbd>F</kbd> busca: <kbd>↑</kbd><kbd>↓</kbd> recorren, <kbd>Enter</kbd> elige (o <kbd>Esc</kbd>).</li><li>Las palabras están en el <kbd>?</kbd> del panel de código.</li></ul></section><section><h2>Archivos</h2><ul><li><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> exporta, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> importa (o con <kbd>Alt</kbd>).</li><li>Arrastrá a la ventana: audios, <code>.json</code> o <code>.pila</code>.</li><li>Los audios se guardan en este navegador, no dentro del proyecto; al importar se avisa cuáles faltan.</li></ul></section><section><h2>Vista y apariencia</h2><ul><li>Compacta: grilla y nombre; los botones aparecen al pasar el mouse.</li><li>ZenMode (<kbd>Alt</kbd>+<kbd>Z</kbd>): solo grillas. Se sale con <kbd>Esc</kbd>.</li><li>◐ elige temas, colores por zona, tamaños de letra y tinte. Cada control tiene su palabra, por ejemplo <code>200 TONO</code> o <code>"marea" TEMA</code>.</li></ul></section></div></div>
+        <div id="help-panel" class="hidden"><div class="cabeza"><h1>Secuenciador pixelar</h1><input id="ayuda-buscar" type="search" placeholder="Buscar en la ayuda"><button id="help-close">✕</button><nav></nav></div><div class="fichas"><section><h2>La idea</h2><ul><li>Cada pista recorre su grilla de izquierda a derecha y de arriba abajo; cada píxel es un paso.</li><li>El brillo (0 a 255) es el volumen: negro calla, blanco suena fuerte.</li><li>Se toca con el mouse, el teclado o escribiendo código.</li></ul></section><section><h2>Barra</h2><ul><li><code>+</code> crea una pista. All Play arranca o pausa todas.</li><li>SYNC: al activarlo, y al agregar o quitar pistas, todas vuelven al primer paso para sonar alineadas.</li><li>AUDIO: reloj de la placa de sonido, con ritmo más preciso.</li><li>VOL general, REC (graba un WAV) y rate del archivo.</li><li>♫ carga audios. Flechas: importar y exportar (pistas, ajustes, tema y código).</li><li>PilaCode, ZenMode, ◐ apariencia y ? esta ayuda.</li></ul></section><section><h2>Pista</h2><ul><li>El puntito marca el foco; el nombre se puede editar.</li><li>Play/pausa, M silencia, S deja sola.</li><li>⋯: detener, invertir (recorre del último píxel al primero), compactar, ajustar grilla, duplicar, mover y borrar.</li><li>Pestañas Sonido, FX y Matriz: cada una se muestra u oculta.</li><li>Arrastrá el puntito o la etiqueta para reordenar.</li><li>Clic o dedo pinta; clic derecho borra.</li><li>Perillas: arrastrar ↕ (<kbd>Shift</kbd> fino), doble clic para escribir.</li></ul></section><section><h2>Sonido y efectos</h2><ul><li>ONDA: forma, ruido o un audio propio. FREQ: altura (en audios, 440 es la velocidad original). GLIS desliza la altura.</li><li>CICLO: segundos por fila. FADE suaviza; ATAQUE y CAIDA lo afinan.</li><li>AMP volumen, PAN izquierda/derecha, INICIO punto de arranque de un audio.</li><li>FILTRO, CUT, Q: color del sonido. TIME, FDBK, MIX: eco. SALA y COLA: reverberación.</li><li>Matriz: tamaño (conserva los píxeles en orden), ZOOM, GRIS y PINCEL.</li></ul></section><section><h2>Teclas de pista</h2><ul><li><kbd>1</kbd>…<kbd>9</kbd> gris 10–90 %, <kbd>0</kbd> blanco.</li><li><kbd>P</kbd> play, <kbd>R</kbd> invertir, <kbd>S</kbd> detener, <kbd>M</kbd> silenciar, <kbd>Delete</kbd> borrar, <kbd>↑</kbd><kbd>↓</kbd> cambiar de pista.</li><li>Elegir control: <kbd>G</kbd> <kbd>B</kbd> <kbd>Z</kbd> <kbd>D</kbd> <kbd>O</kbd> <kbd>F</kbd> <kbd>C</kbd> <kbd>E</kbd> <kbd>V</kbd> <kbd>W</kbd> <kbd>A</kbd> <kbd>L</kbd> <kbd>H</kbd> <kbd>J</kbd> <kbd>I</kbd> <kbd>U</kbd> <kbd>Q</kbd> <kbd>T</kbd> <kbd>K</kbd> <kbd>X</kbd> <kbd>Y</kbd> <kbd>N</kbd>; luego números o flechas. <kbd>Esc</kbd> suelta.</li><li><kbd>Shift</kbd>+<kbd>←</kbd><kbd>→</kbd> mueve la pista.</li><li><kbd>Alt</kbd>+<kbd>C</kbd> compacta (con <kbd>Shift</kbd>, todas).</li></ul></section><section><h2>Código</h2><ul><li><kbd>Alt</kbd>+<kbd>Enter</kbd> bloque; <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd> todo; <kbd>Alt</kbd>+<kbd>G</kbd> trae los datos.</li><li><kbd>Alt</kbd>+<kbd>E</kbd> muestra el panel; <kbd>Ctrl</kbd>+<kbd>/</kbd> comenta; <kbd>Ctrl</kbd>+<kbd>S</kbd> guarda el código.</li><li><kbd>Insert</kbd> sobrescribe. <kbd>Ctrl</kbd>+<kbd>A</kbd>/<kbd>E</kbd> inicio y fin de línea, <kbd>Ctrl</kbd>+<kbd>M</kbd> salto, <kbd>Ctrl</kbd>+<kbd>K</kbd> corta y copia.</li><li><kbd>Ctrl</kbd>+<kbd>F</kbd> busca: <kbd>↑</kbd><kbd>↓</kbd> recorren, <kbd>Enter</kbd> elige (o <kbd>Esc</kbd>).</li><li>Las palabras están en el <kbd>?</kbd> del panel de código.</li></ul></section><section><h2>Archivos</h2><ul><li>Importar y Abrir aceptan un archivo o una URL (también de páginas de GitHub).</li><li>Para compartir: agregá a la dirección <code>?proyecto=URL</code> o <code>?codigo=URL</code>. Carga sin ejecutar.</li><li>En el celular el panel de código va abajo y empieza cerrado.</li><li><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> exporta, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> importa (o con <kbd>Alt</kbd>).</li><li>Arrastrá a la ventana: audios, <code>.json</code> o <code>.pila</code>.</li><li>Los audios se guardan en este navegador, no dentro del proyecto; al importar se avisa cuáles faltan.</li></ul></section><section><h2>Vista y apariencia</h2><ul><li>Compacta: grilla y nombre; los botones aparecen al pasar el mouse.</li><li>ZenMode (<kbd>Alt</kbd>+<kbd>Z</kbd>): solo grillas. Se sale con <kbd>Esc</kbd>.</li><li>◐ elige temas, colores por zona, tamaños de letra y tinte. Cada control tiene su palabra, por ejemplo <code>200 TONO</code> o <code>"marea" TEMA</code>.</li></ul></section><section><h2>Proyecto y créditos</h2><ul><li>Código fuente: <a href="https://github.com/caalma/secuenciador-pixelar" target="_blank" rel="noopener">github.com/caalma/secuenciador-pixelar</a></li><li>Autor: caalma · <a href="https://caalma.net.ar" target="_blank" rel="noopener">caalma.net.ar</a></li></ul></section></div></div>
 
-        <script src="js/utils.js?v=17"></script>
-        <script src="js/vslider.js?v=17"></script>
-        <script src="js/audio-engine.js?v=17"></script>
-        <script src="js/recorder.js?v=17"></script>
-        <script src="js/pixel-grid.js?v=17"></script>
-        <script src="js/track-fx.js?v=17"></script>
-        <script src="js/render-loop.js?v=17"></script>
-        <script src="js/sequencer.js?v=17"></script>
-        <script src="js/knob.js?v=17"></script>
-        <script src="js/params.js?v=17"></script>
-        <script src="js/sequencer-view.js?v=17"></script>
-        <script src="js/help-panel.js?v=17"></script>
-        <script src="js/keyboard-manager.js?v=17"></script>
-        <script src="js/app.js?v=17"></script>
-        <script src="js/pila/maquina.js?v=17"></script>
-        <script src="js/pila/palabras.js?v=17"></script>
-        <script src="js/pila/valores.js?v=17"></script>
-        <script src="js/resaltado.js?v=17"></script>
-        <script src="js/muestras.js?v=17"></script>
-        <script src="js/zen.js?v=17"></script>
-        <script src="js/arrastrar.js?v=17"></script>
-        <script src="js/archivos.js?v=17"></script>
-        <script src="js/editor.js?v=17"></script>
-        <script src="js/buscar.js?v=17"></script>
-        <script src="js/proyecto.js?v=17"></script>
-        <script src="js/motor.js?v=17"></script>
-        <script src="js/bancos.js?v=17"></script>
-        <script src="js/ayuda-grupos.js?v=17"></script>
-        <script src="js/tema.js?v=17"></script>
-        <script src="js/panel-codigo.js?v=17"></script>
-        <script src="js/main.js?v=17"></script>
+        <script src="js/utils.js?v=19"></script>
+        <script src="js/vslider.js?v=19"></script>
+        <script src="js/audio-engine.js?v=19"></script>
+        <script src="js/recorder.js?v=19"></script>
+        <script src="js/pixel-grid.js?v=19"></script>
+        <script src="js/track-fx.js?v=19"></script>
+        <script src="js/render-loop.js?v=19"></script>
+        <script src="js/sequencer.js?v=19"></script>
+        <script src="js/knob.js?v=19"></script>
+        <script src="js/params.js?v=19"></script>
+        <script src="js/sequencer-view.js?v=19"></script>
+        <script src="js/help-panel.js?v=19"></script>
+        <script src="js/keyboard-manager.js?v=19"></script>
+        <script src="js/app.js?v=19"></script>
+        <script src="js/pila/maquina.js?v=19"></script>
+        <script src="js/pila/palabras.js?v=19"></script>
+        <script src="js/pila/valores.js?v=19"></script>
+        <script src="js/resaltado.js?v=19"></script>
+        <script src="js/muestras.js?v=19"></script>
+        <script src="js/zen.js?v=19"></script>
+        <script src="js/arrastrar.js?v=19"></script>
+        <script src="js/archivos.js?v=19"></script>
+        <script src="js/editor.js?v=19"></script>
+        <script src="js/buscar.js?v=19"></script>
+        <script src="js/proyecto.js?v=19"></script>
+        <script src="js/motor.js?v=19"></script>
+        <script src="js/bancos.js?v=19"></script>
+        <script src="js/ayuda-grupos.js?v=19"></script>
+        <script src="js/tema.js?v=19"></script>
+        <script src="js/remoto.js?v=19"></script>
+        <script src="js/movil.js?v=19"></script>
+        <script src="js/panel-codigo.js?v=19"></script>
+        <script src="js/main.js?v=19"></script>
 
     </body>
 </html>
