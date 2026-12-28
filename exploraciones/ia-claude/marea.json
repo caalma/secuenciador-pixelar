@@ -31,10 +31,10 @@
     "panel": {
       "modo": "dock",
       "visible": true,
-      "ancho": "800px",
+      "ancho": "647px",
       "caja": null,
       "ajuste": true,
-      "ayuda": true,
+      "ayuda": false,
       "sobrescribir": false
     }
   },

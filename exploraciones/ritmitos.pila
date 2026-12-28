@@ -1,3 +1,5 @@
+/* Ritmitos */
+
 1 ZEN DELT PARAR
 : eco 0.3 TIME 0.6 FDBK 0.5 MIX ;
 : seco off FILTRO 0 MIX ;
@@ -39,10 +41,10 @@ melodia FOC
 // 12 [ 0 PLAY ] LUEGO
 
 melodia FOC
-3 [ 
-  "seco,lejos" N ELEG EJEC 
-  "8000,5000" N 2 MOD ELEG FREC 
-  "-5,7" N 2 MOD ELEG GLIS 
+3 [
+  "seco,lejos" N ELEG EJEC
+  "8000,5000" N 2 MOD ELEG FREC
+  "-5,7" N 2 MOD ELEG GLIS
 ] CADA
 
 avecita NVO
@@ -50,3 +52,5 @@ avecita NVO
 "255,0,200,0,0,0,0,0" DATOS  2500 FREC  5 GLIS
 1 [ -8 8 AZAR GLIS  1000 9000 AZAR FREC ] CADA
 1 PLAY
+
+0 TPLAY

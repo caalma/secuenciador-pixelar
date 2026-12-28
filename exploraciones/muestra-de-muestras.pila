@@ -1,12 +1,10 @@
-// muestra de muestras
-
+/* Muestra de muestras */
 0 RELOJ  0 ZEN DELT  PARAR CLEART
 
+// Cargar banco de sonidos
 "https://caalma.github.io/curso_ptav_estuary/audio/samples.json" SLURPLIST
 
+// Que suenen algunos
 golpe NVO  4x1 MAT  "46,0,131,46" DATOS  15 ZOOM  255 GRIS  1 PINCEL  metal_41 ONDA  440 FREC  -7 GLIS  4 CICLO  66 FADE  -0.1 ATQ  0.61 CAI  1 AMP  0 PAN  0.8 INI  off FILTRO  1000 CUT  1 Q  0.25 TIME  0.3 FDBK  0 SALA  2.5 COLA  0 MIX  0 REV  0 MUTE  0 SOLO  1 CTRL  1 PLAY  1 [ "metal" 0 4 AZAR BANCO ONDA 0 8 AZAR 10 DIV INI ] cambia CADA
 
-
 frot NVO  4x1 MAT  "46,0,131,46" DATOS  15 ZOOM  255 GRIS  1 PINCEL  frotado_41  ONDA  440 FREC  2 GLIS  4 CICLO  66 FADE  -0.1 ATQ  0.61 CAI  1 AMP  0 PAN  0.8 INI  off FILTRO  1000 CUT  1 Q  0.25 TIME  0.3 FDBK  0 SALA  2.5 COLA  0 MIX  0 REV  0 MUTE  0 SOLO  1 CTRL  1 PLAY  1 [ "frotado" 0 4 AZAR BANCO ONDA 0 8 AZAR 10 DIV INI ] cambia CADA
-
-
