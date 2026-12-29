@@ -1,7 +1,7 @@
 // Palabras del sintetizador. Actúan sobre la pista enfocada.
 const vm = new Maquina();
 const foco = () => {
-  const s = vm.objetivo || App.sequencers[App.focusedIndex];
+  const s = App.sequencers.includes(vm.objetivo) ? vm.objetivo : App.sequencers[App.focusedIndex];
   if (!s) throw new Error('no hay pista enfocada');
   return s;
 };
@@ -61,6 +61,7 @@ vm.usar({
     NVO: m => {
       const id = String(m.pop()), i = porId(id);
       if (i >= 0) App.setFocused(i); else App.addSequencer({ id }, false);
+      if (vm.objetivo) vm.objetivo = App.sequencers[porId(id)];
     },
     DEL: () => App.removeSequencer(foco()),
     DELT: () => App.clearAll(),
@@ -168,8 +169,8 @@ vm.usar({
     MOD: m => { const b = m.num(), a = m.num(); m.push(a % b); },
     Y: comparar((a, b) => a && b), O: comparar((a, b) => a || b),
     NO: m => m.push(+!m.num()),
-    SI: m => { const b = m.bloque(); if (bool(m)) m.correr(b, 1); },
-    SINO: m => { const no = m.bloque(), si = m.bloque(); m.correr(bool(m) ? si : no, 1); },
+    SI: m => { const b = m.bloque(); if (bool(m)) return m.pasos(b, 1); },
+    SINO: m => { const no = m.bloque(), si = m.bloque(); return m.pasos(bool(m) ? si : no, 1); },
     // n [ ... ] nombre CADA   (sin nombre usa "cada")
     CADA: m => {
       let q = m.pop();
@@ -189,13 +190,15 @@ vm.usar({
       donde.forEach(x => { x.cadas.delete(nombre); if (!x.cadas.size) quitarCada(x); });
     },
     NOCADAT: () => quitarCada(foco()),
-    PARAR: () => { App.sequencers.forEach(quitarCada); relojes.forEach(clearTimeout); relojes.clear(); },
+    PARAR: () => { Esperas.cancelar(); App.sequencers.forEach(quitarCada); relojes.forEach(clearTimeout); relojes.clear(); },
     N: m => m.push(vm.vuelta || 0),
     // ejecuta un texto (o un bloque) como código
     EJEC: m => {
       const q = m.pop();
       if ((m.hondo = (m.hondo || 0) + 1) > 50) { m.hondo = 0; throw new Error('demasiada recursión'); }
-      try { m.correr(q.b || m.tokenizar(q), 1); } finally { m.hondo = Math.max(0, m.hondo - 1); }
+      return (function* () {
+        try { yield* m.pasos(q.b || m.tokenizar(q), 1); } finally { m.hondo = Math.max(0, m.hondo - 1); }
+      })();
     },
     LUEGO: m => {
       const b = m.bloque(), seg = m.num(), s = foco();
@@ -252,12 +255,20 @@ function quitarCada(s) { s.cadas = null; s.view.idInput.classList.remove('vivo')
 const relojes = new Set();
 
 // ejecuta un bloque sobre la pista s sin alterar la pila ni el foco
-function ejecutar(s, b, vuelta) {
-  if (!App.sequencers.includes(s)) return;
+// c: el CADA que lo lanza; mientras espera en un WAIT no se vuelve a lanzar
+function ejecutar(s, b, vuelta, c) {
+  if (!App.sequencers.includes(s) || (c && c.ocupado)) return;
   const pila = vm.pila;
   vm.pila = []; vm.objetivo = s; vm.vuelta = vuelta; vm.insertar = [];
-  try { vm.correr(b); }
-  catch (e) { quitarCada(s); vm.decir('✗ pista ' + s.id + ': ' + e.message); }
+  const fallo = e => { quitarCada(s); vm.decir('✗ pista ' + s.id + ': ' + e.message); };
+  try {
+    const tarea = vm.pasos(b), r = tarea.next();
+    if (!r.done) {
+      if (c) c.ocupado = true;
+      Esperas.agendar(tarea, r.value, fallo, () => { if (c) c.ocupado = false; });
+    }
+  }
+  catch (e) { fallo(e); }
   finally { vm.pila = pila; vm.objetivo = null; vm.vuelta = 0; }
 }
 
@@ -265,6 +276,6 @@ function ejecutar(s, b, vuelta) {
 vm.alPaso = s => {
   for (const [nombre, c] of s.cadas || []) {
     if (++c.k % c.n) continue;
-    setTimeout(() => { if (s.cadas && s.cadas.get(nombre) === c) ejecutar(s, c.b, ++c.v); }, 0);
+    setTimeout(() => { if (s.cadas && s.cadas.get(nombre) === c) ejecutar(s, c.b, ++c.v, c); }, 0);
   }
 };

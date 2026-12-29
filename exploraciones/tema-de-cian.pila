@@ -1,0 +1,137 @@
+/* Tema de Cian
+   Basado en composición de Marquician, 2026.
+ */
+
+PARAR DELT  1 RELOJ  0.78 VOL  1 ZEN
+
+/* ---------------------------------------------------------------
+   1) FONDO: Eb4 sostenido, suavizado y colocado ligeramente atrás.
+*/
+fondo-cian NVO  30 ZOOM
+1x2 MAT "255,255" DATOS
+triangle ONDA 63 NOTA FREC
+16.915 CICLO 0 FADE 0.42 AMP 0 ATQ 0 CAI
+lp FILTRO 1500 CUT 0.8 Q
+3.6 COLA 0.12 SALA
+1 PLAY
+33.83 [ 0 PLAY ] LUEGO
+
+/* ---------------------------------------------------------------
+   2) MELODÍA: seis notas por pista; algo más presente, sin perder aire.
+*/
+melodia-cian NVO  30 ZOOM
+6x1 MAT "190,170,220,210,170,220" DATOS
+square ONDA 67 NOTA FREC
+7.716 CICLO 0 FADE 0.48 AMP
+0.015 ATQ 0.07 CAI
+0.72 AMP
+lp FILTRO 5200 CUT 0.8 Q
+0.215 TIME 0.22 FDBK 0.08 MIX
+2.8 COLA 0.17 SALA
+
+1 [
+  "67,70,72,74,70,72" P 1 SUM 6 MOD ELEG NOTA FREC
+  "7.716,2.574,10.284,7.716,2.574,10.284" P 1 SUM 6 MOD ELEG CICLO
+] frase CADA
+
+/* Paneo muy moderado, diferente en cada nota. */
+1 [
+  "-0.07,0.04,0.08,0,-0.04,-0.08" P 1 SUM 6 MOD ELEG PAN
+] paneo CADA
+
+/* Brillo ligeramente distinto según la nota que sigue. */
+1 [
+  "4900,5300,5700,6100,5300,5700" P 1 SUM 6 MOD ELEG CUT
+] brillo CADA
+
+melodia-cian FOC
+3.77 [ 1 PLAY ] LUEGO
+10.63 [ 0 PLAY ] LUEGO
+11.89 [ 1 PLAY ] LUEGO
+33.83 [ 0 PLAY ] LUEGO
+
+/* ---------------------------------------------------------------
+   3) BAJO: una pista que cambia de 4x1 a 5x1. Más cuerpo, poco efecto.
+*/
+bajo-cian NVO  30 ZOOM
+4x1 MAT "0,205,255,0" DATOS
+sine ONDA 94 FREC
+1.714 CICLO 0 FADE 0.52 AMP
+0.01 ATQ 0.52 CAI
+0.76 AMP
+1.4 COLA 0.05 SALA
+
+1 [
+  N 8 < [
+    "94,94,112,94" P 1 SUM 4 MOD ELEG FREC
+    "1.714,3.428,3.428,5.142" P 1 SUM 4 MOD ELEG CICLO
+    "0.35,0.55,0.55,0.35" P 1 SUM 4 MOD ELEG CAI
+  ] SI
+  N 8 = [
+    5x1 MAT "0,205,255,205,255" DATOS
+    2.1425 CICLO
+  ] SI
+  N 8 > [
+    "94,94,112,94,112" P 1 SUM 5 MOD ELEG FREC
+    "2.1425,4.285,4.285,4.285,2.1425" P 1 SUM 5 MOD ELEG CICLO
+    "0.35,0.55,0.55,0.55,0.35" P 1 SUM 5 MOD ELEG CAI
+  ] SI
+] ritmo CADA
+
+bajo-cian FOC
+11.89 [ 1 PLAY ] LUEGO
+32.89 [ 0 PLAY ] LUEGO
+
+/* ---------------------------------------------------------------
+   4) PERCUSIÓN / RUIDO: 16x2, con acentos y espacio rítmico.
+   El HP a 42 Hz limpia el extremo subsónico sin anular el golpe brown
+   centrado alrededor de 82 Hz. La demora de 0.214 s equivale a dos pasos
+   de esta pista (cada paso ≈ 0.107 s).
+*/
+percusion-cian NVO  30 ZOOM
+16x2 MAT
+"230,0,80,0,255,225,75,0,240,0,0,0,245,210,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0" DATOS
+white ONDA 8000 FREC
+1.714 CICLO 0 FADE 0.26 AMP
+0.01 ATQ 0.62 CAI
+0.98 AMP
+hp FILTRO 42 CUT 0.8 Q
+0.214 TIME 0.24 FDBK 0.14 MIX
+1.1 COLA 0.16 SALA
+
+/* Timbre: cada golpe elige tipo de ruido y frecuencia central. */
+1 [
+  "white,white,white,white,brown,pink,white,white,white,white,white,white,brown,pink,white,white,white,white,white,white,brown,pink,white,white,white,white,white,white,brown,pink,white,white"
+  P 1 SUM 32 MOD ELEG ONDA
+  "8000,8000,8000,8000,82,1600,8000,8000,8000,8000,8000,8000,82,1600,8000,8000,8000,8000,8000,8000,82,1600,8000,8000,8000,8000,8000,8000,82,1600,8000,8000"
+  P 1 SUM 32 MOD ELEG FREC
+] timbre CADA
+
+/* Piel: ataques cortos y caídas moduladas por la posición del golpe. */
+1 [
+  P 1 SUM 32 MOD 4 MOD 0 = [ 0.01 ATQ 0.56 CAI ] SI
+  P 1 SUM 32 MOD 4 MOD 1 = [ 0.02 ATQ 0.78 CAI ] SI
+] piel CADA
+
+/* Pegada: dinámica por paso + paneo + profundidad del eco y de la sala.
+   P+1 se usa porque CADA actúa después de reproducir el paso actual. */
+1 [
+  "1.25,1.08,1.17,1.06,1.42,1.12,1.22,1.08,1.31,1.10,1.18,1.06,1.48,1.14,1.25,1.08"
+  P 1 SUM 16 MOD ELEG AMP
+  "-0.05,0.03,0.08,0.02,0,-0.06,-0.10,-0.02"
+  P 1 SUM 8 MOD ELEG PAN
+  "0.12,0.17,0.13,0.21" P 1 SUM 4 MOD ELEG MIX
+  "0.13,0.17,0.14,0.20" P 1 SUM 4 MOD ELEG SALA
+] pegada CADA
+
+/* La segunda mitad entra después de dos vueltas completas de 32 pasos. */
+1 [
+  N 64 = [
+    16 205 PIX  18 95 PIX  20 245 PIX  21 220 PIX
+    22 75 PIX  24 225 PIX  28 240 PIX  29 210 PIX
+  ] SI
+] entrada CADA
+
+percusion-cian FOC
+11.89 [ 1 PLAY ] LUEGO
+33.83 [ 0 PLAY  0 ZEN ] LUEGO

@@ -49,3 +49,9 @@ body.con-dock { padding-right: calc(var(--dock) + 16px); }
 /* ayuda: sin scroll horizontal */
 #panel-codigo dl { overflow-x: hidden; grid-template-columns: fit-content(35%) minmax(0, 1fr); }
 #panel-codigo dt, #panel-codigo dd { min-width: 0; overflow-wrap: anywhere; }
+
+#panel-codigo .espera { display: flex; align-items: center; gap: 8px; font: 12px ui-monospace, monospace; color: var(--muted); }
+#panel-codigo .espera svg { width: 16px; height: 16px; transform: rotate(-90deg); fill: none; stroke-width: 3; }
+#panel-codigo .espera circle { stroke: var(--border-soft); }
+#panel-codigo .espera .avance { stroke: var(--accent); stroke-dasharray: 100; stroke-dashoffset: 100; animation: avanzar linear forwards; }
+@keyframes avanzar { to { stroke-dashoffset: 0; } }

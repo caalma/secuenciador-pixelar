@@ -304,6 +304,23 @@ En el celular el panel de código va abajo y empieza cerrado; se abre con **Pila
 
 El ícono de la barra recarga la página. El panel **◐** se mueve arrastrando su título.
 
+### Menús, carga remota y copias
+
+```
+0 MENUG  0 MENUC                      // oculta los dos menús (con 1 vuelven)
+"https://.../pieza.pila" LOADCOD      // trae código, sin ejecutarlo
+"https://.../proyecto.json" LOADPRJ   // reemplaza pistas y código
+bombo bombo2 COPY                     // duplica la pista
+```
+
+### Esperas: WAIT
+
+```
+1 PLAY  2000 WAIT  square ONDA  2000 WAIT  STOP
+```
+
+`WAIT` pausa el código los milisegundos indicados, sin frenar el sonido ni la pantalla. El panel muestra el avance. Lo que sigue se aplica a la pista que estaba en foco al pausar. `PARAR` (o ■) cancela. Un `CADA` que está esperando no se vuelve a lanzar hasta terminar.
+
 ## Usar tus propios sonidos
 
 Apretá **♫** y elegí una grabación. Aparece en la lista de sonidos con ♪. Si se llama `Mi lluvia.wav`, en el código es `mi-lluvia ONDA`.

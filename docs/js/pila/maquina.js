@@ -27,7 +27,8 @@ Maquina.prototype.bloque = function () {
 Maquina.prototype.tokenizar = function (codigo) {
   return (String(codigo).match(/"[^"]*"|\/\*[\s\S]*?(?:\*\/|$)|\/\/[^\n]*|[\[\]]|[^\s"\[\]]+|"/g) || []).filter(t => !t.startsWith('//') && !t.startsWith('/*'));
 };
-Maquina.prototype.correr = function (tokens, nivel = 0) {
+// ejecución pausable: un generador que entrega los milisegundos que pide cada WAIT
+Maquina.prototype.pasos = function* (tokens, nivel = 0) {
   if (nivel > 50) throw new Error('demasiada recursión');
   for (let i = 0; i < tokens.length; i++) {
     const t = tokens[i];
@@ -49,14 +50,21 @@ Maquina.prototype.correr = function (tokens, nivel = 0) {
       i = fin; continue;
     }
     try {
-      if (this.usuario.has(t)) this.correr(this.usuario.get(t), nivel + 1);
-      else if (this.palabras.has(t)) this.palabras.get(t)(this);
-      else this.push(t);
+      if (this.usuario.has(t)) yield* this.pasos(this.usuario.get(t), nivel + 1);
+      else if (this.palabras.has(t)) {
+        // una palabra que ejecuta código o espera devuelve un generador
+        const r = this.palabras.get(t)(this);
+        if (r && typeof r.next === 'function') yield* r;
+      } else this.push(t);
     } catch (e) { throw e.marcado ? e : Object.assign(new Error(t + ': ' + e.message), { marcado: true }); }
   }
 };
 Maquina.prototype.eval = function (codigo) {
   this.pila = [];
-  try { this.correr(this.tokenizar(codigo)); return null; }
-  catch (e) { return e.message; }
+  this.pendiente = false;
+  try {
+    const tarea = this.pasos(this.tokenizar(codigo)), r = tarea.next();
+    if (!r.done) { this.pendiente = true; Esperas.agendar(tarea, r.value); }
+    return null;
+  } catch (e) { return e.message; }
 };

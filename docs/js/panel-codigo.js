@@ -160,7 +160,7 @@ const PanelCodigo = {
     const error = vm.eval(codigo);
     if (vm.insertar.length) this.insertar(vm.insertar.join('\n\n'), a !== 'get');
     if (error) vm.decir('✗ ' + error);
-    else vm.decir(vm.mensajes.join('\n') || 'ok  [' + vm.pila.join(' ') + ']');
+    else vm.decir(vm.mensajes.join('\n') || (vm.pendiente ? '' : 'ok  [' + vm.pila.join(' ') + ']'));
     vm.mensajes = null;
     this.area.focus();
     if (rango) Editor.pulso(rango[0], rango[1], !error);

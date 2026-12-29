@@ -15,6 +15,7 @@ const Proyecto = {
         rate: +document.getElementById('rec-rate').value,
         foco: App.focusedIndex,
         zen: document.body.classList.contains('zen'),
+        menus: { global: Menus.global, codigo: Menus.codigo },
         panel: {
           modo: P.ventana ? 'ventana' : caja.classList.contains('flot') ? 'flot' : 'dock',
           visible: !caja.classList.contains('hidden'),
@@ -78,6 +79,7 @@ const Proyecto = {
     }
     App.setFocused(g.foco || 0);
     if (g.zen) Zen.poner(true);
+    if (g.menus) { Menus.poner('global', g.menus.global); Menus.poner('codigo', g.menus.codigo); }
   },
 
   faltantes() {
