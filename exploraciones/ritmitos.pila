@@ -1,4 +1,4 @@
-/* Ritmitos */
+| Ritmitos
 
 1 ZEN DELT PARAR
 : eco 0.3 TIME 0.6 FDBK 0.5 MIX ;
@@ -38,7 +38,7 @@ bombo-rev FOC eco
 melodia FOC
 200 CUT  lp FILTRO
 4000 10 [ CUT ] HACIA
-// 12 [ 0 PLAY ] LUEGO
+| 12 [ 0 PLAY ] LUEGO
 
 melodia FOC
 3 [

@@ -1,0 +1,64 @@
+|- PINCELES · vos pintás, ellos interpretan.
+   1) Alt+Enter: cómo se lee un gris. -|
+: rango OVR RES ROT MUL 255 DIV SUM ;              | gris min max rango → valor
+: entero DUP 1 MOD RES ;
+: t "timbre,datos," SWP , VAL ;                    | n t → gris del timbre
+: c "clima,datos," SWP , VAL ;                     | n c → gris del clima
+: nota "melo,datos," SWP 16 MOD , VAL ;            | n nota → gris de la melodía
+: de SWP "," , SWP , ;
+: sig P 1 SUM ;
+: vel 0 c 0.5 0.12 rango ;                         | más claro, más rápido
+: registro 1 c 3 MUL 255 DIV entero 1 RES 12 MUL ; | oscuro grave, claro agudo
+: altura 10 MUL 255 DIV "57,60,62,64,67,69,72,74,76,79,81" SWP ELEG ;
+: viste DUP "atq" de 0 t 0 0.6 rango PUT  DUP "cai" de 1 t 0.05 0.8 rango PUT
+  DUP "sala" de 2 t 0 0.8 rango PUT  DUP "cola" de 3 t 0.5 6 rango PUT
+  DUP "cut" de 4 t 300 7000 rango PUT  DUP "sat" de 5 t 0 0.8 rango PUT
+  DUP "mix" de 6 t 0 0.5 rango PUT  "glis" de 7 t -7 7 rango entero PUT ;
+| cada personalidad: el pájaro se distrae, el monje va lento, el reflejo lee al revés
+: p-paj 0 255 AZAR 6 c < [ 0 15 AZAR ] [ sig ] SINO nota
+  DUP altura 24 SUM registro SUM NOTA "paj,frec" SWP PUT
+  "paj,datos," sig 16 MOD , SWP PUT
+  "paj,ciclo" vel 8 MUL PUT  "paj,amp" 2 c 0 0.3 rango PUT  "paj" viste ;
+: mon sig 4 MUL nota
+  DUP altura 12 RES registro SUM NOTA "monje,frec" SWP PUT
+  "monje,datos," sig 4 MOD , SWP 30 > 220 MUL PUT
+  "monje,ciclo" vel 16 MUL PUT  "monje,amp" 3 c 0 0.8 rango PUT  "monje" viste ;
+: ref 15 sig 16 MOD RES nota
+  DUP altura 138 SWP RES registro SUM NOTA "reflejo,frec" SWP PUT
+  "reflejo,datos," sig 16 MOD , SWP PUT
+  "reflejo,ciclo" vel 16 MUL PUT  "reflejo,amp" 4 c 0 0.5 rango PUT  "reflejo" viste ;
+: tam "tambor,datos," sig 16 MOD , sig nota 150 > 255 MUL sig 4 MOD 0 = 120 MUL SUM PUT
+  "tambor,ciclo" vel 16 MUL PUT  "tambor,amp" 5 c 0 1.6 rango PUT
+  7 c 0 360 rango entero TONO ;
+"Ya sé leer. Falta que pintes." DECIR
+
+|- 2) Alt+Enter una vez: memorias e intérpretes.
+   melo (16 notas, negro = silencio)
+   timbre: 0 ataque 1 caída 2 sala 3 cola / 4 brillo 5 saturación 6 eco 7 deslizamiento
+   clima:  0 velocidad 1 registro 2 pájaro 3 monje / 4 reflejo 5 tambor 6 distracción 7 color 
+-|
+PARAR DELT 0 SYNC 1 RELOJ 0.6 VOL
+melo NVO 8x2 MAT "140,0,180,200,0,230,180,0,120,140,0,255,200,0,160,0" DATOS 40 ZOOM
+timbre NVO 4x2 MAT "60,110,120,100,120,20,60,128" DATOS 40 ZOOM
+clima NVO 4x2 MAT "120,128,150,180,110,120,40,155" DATOS 40 ZOOM
+paj NVO 16x1 MAT "0" DATOS triangle ONDA 0.6 PAN lp FILTRO 0.3 TIME 0.3 FDBK 10 ZOOM
+monje NVO 4x1 MAT "0" DATOS sine ONDA -0.3 PAN lp FILTRO 30 ZOOM
+reflejo NVO 16x1 MAT "0" DATOS square ONDA -0.7 PAN lp FILTRO 0.45 TIME 0.4 FDBK 10 ZOOM
+tambor NVO 16x1 MAT "0" DATOS sine ONDA 60 FREC -12 GLIS 0.01 ATQ 0.5 CAI 10 ZOOM
+paj FOC 1 [ p-paj ] vive CADA
+monje FOC 1 [ mon ] vive CADA
+reflejo FOC 1 [ ref ] vive CADA
+tambor FOC 1 [ tam ] vive CADA
+paj FOC 1 PLAY  monje FOC 1 PLAY  reflejo FOC 1 PLAY  tambor FOC 1 PLAY  CERO  melo FOC
+"Pintá sobre melo, timbre y clima. Las teclas 1 a 9 y 0 eligen el gris." DECIR
+
+| lienzos de ejemplo: evaluá cualquiera cuando quieras 
+"siesta" DECIR
+"clima,datos" "40,70,40,230,90,0,0,30" PUT  "timbre,datos" "200,220,210,220,60,0,120,128" PUT
+
+"tormenta" DECIR
+"clima,datos" "215,128,170,120,160,230,190,10" PUT  "timbre,datos" "5,60,90,60,200,190,40,90" PUT
+"melo,datos" "255,200,255,0,180,255,0,220,255,0,240,200,255,0,255,180" PUT
+
+"dado" DECIR
+"melo,datos" 16 AZARS PUT

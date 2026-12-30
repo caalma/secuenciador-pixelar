@@ -1,5 +1,7 @@
-/* FARO · 100 BPM · La menor
-   Evaluá de a un bloque, en orden, con Alt+Enter. */
+|- FARO · 100 BPM · La menor
+   Evaluá de a un bloque, en orden, con Alt+Enter.
+-|
+
 : compas 16x1 MAT 2.4 CICLO ;
 : sig P 1 SUM 16 MOD ;
 : nota-o-nada DUP 0 > [ NOTA FREC ] [ DRP ] SINO ;
@@ -51,6 +53,5 @@ latido FOC "255,0,0,110,0,0,0,0" DATOS 2.4 CICLO
 PARAR 0 TPLAY
 "Silencio otra vez, pero ya no es el mismo." DECIR
 
-/* Para grabar la pieza en lo-fi, quitá estas marcas
-22050 RATE 1 REC
-*/
+| Para grabar la pieza en lo-fi, quitá estas marcas
+| 22050 RATE 1 REC

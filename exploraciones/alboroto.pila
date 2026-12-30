@@ -1,9 +1,9 @@
-/* Alboroto */ 
+| Alboroto
 
 1 ZEN DELT PARAR 1 RELOJ 0.8 VOL 1 TPLAY
-: 2DUP /* a b -- a b a b */ OVR OVR ;
-: DIVENT /* a b -- c */ 2DUP MOD ROT SWP RES SWP DIV ; 
-: DIVMOD /* a b -- c d */ 2DUP DIVENT ROT ROT MOD ;
+: 2DUP |- a b -- a b a b -| OVR OVR ;
+: DIVENT |- a b -- c -| 2DUP MOD ROT SWP RES SWP DIV ;
+: DIVMOD |- a b -- c d -| 2DUP DIVENT ROT ROT MOD ;
 : alborotar FOC [ -10 10 AZAR 10 DIV PAN ] pa CADA ;
 
 a NVO 4x1 MAT 1 PLAY
@@ -12,40 +12,40 @@ square ONDA .2 FDBK 0.7 MIX 0.1 TIME  40 ZOOM 0 CTRL
 1 [ a,frec VAL -10 10 AZAR SUM FREC ] fr CADA
 a.col VAL  [ triangle,sawtooth,square 0 2 AZAR ELEG ONDA ] on CADA
 
-b NVO 5x1 MAT 1 PLAY 800 FREC 0.8 SALA 4 COLA 0.3 AMP 
-sine ONDA 
+b NVO 5x1 MAT 1 PLAY 800 FREC 0.8 SALA 4 COLA 0.3 AMP
+sine ONDA
 b,col VAL [ 5 AZARS DATOS ] da CADA
 1 [ -6 6 AZAR 10 DIV PAN ] pa CADA
-3 [ 1 8 AZAR CICLO ] ci CADA 
+3 [ 1 8 AZAR CICLO ] ci CADA
 40 ZOOM 0 CTRL
 
-c NVO 8x1 MAT 1 PLAY 
-200,0,0,0,0,250,0,0 DATOS  
-0.2 FDBK 0.4 MIX  .3 SALA  2 COLA 1 AMP  
+c NVO 8x1 MAT 1 PLAY
+200,0,0,0,0,250,0,0 DATOS
+0.2 FDBK 0.4 MIX  .3 SALA  2 COLA 1 AMP
 brown ONDA  40 ZOOM 0 CTRL
 c.col VAL [ -1 ROTAR ] ro CADA
 
 d NVO 16x1 MAT 1 PLAY 880 FREC 2 CICLO
-0.2 FDBK 0.4 MIX .3 SALA 3 COLA pink ONDA 
+0.2 FDBK 0.4 MIX .3 SALA 3 COLA pink ONDA
 40 ZOOM 0 CTRL
 1 [ 1 0 10 AZAR 10 DIV DUP CAI RES ATQ ] env CADA
 d.col VAL 1 4 AZAR MUL [ 2 5 AZAR AZARS DATOS ] rit CADA
 
-e NVO 3 4x4 MAT triangle ONDA 1 PLAY 0.3 CICLO 50 FADE 
+e NVO 3 4x4 MAT triangle ONDA 1 PLAY 0.3 CICLO 50 FADE
 0.4 CAI 0.7 ATQ 0.7 AMP 0 CTRL 40 ZOOM
 4 [
-  b,datos,0 VAL d,datos,0 VAL OR ","  
+  b,datos,0 VAL d,datos,0 VAL OR ","
   b,datos,1 VAL d,datos,1 VAL AND ","
   b,datos,2 VAL d,datos,2 VAL XOR ","
   b,datos,3 VAL d,datos,3 VAL AND ","
-  b,datos,4 VAL d,datos,4 VAL OR 
-  , , , , , , , ,  DATOS 
+  b,datos,4 VAL d,datos,4 VAL OR
+  , , , , , , , ,  DATOS
 ] da CADA
 
 : t 6 ;
-t a alborotar  
-t b alborotar  
-t c alborotar  
-t d alborotar 
+t a alborotar
+t b alborotar
+t c alborotar
+t d alborotar
 
 0  TPLAY

@@ -1,0 +1,32 @@
+| Autoescritos replicados
+
+| Seteos de entorno
+DELT PARAR  1 ZEN  -20 CMPUMB  10 CMPPRO  1 RELOJ
+
+| Definiciones
+: matTot col VAL fil VAL MUL ;
+: proxPix P 1 SUM matTot  MOD ;
+: espera 5 15 AZAR 1000 MUL WAIT ;
+: incA 10 ;
+: altA DUP 0 = OVR 255 = OR [ ": incA " incA -1 MUL " ;" , , EJEC ] SI incA SUM 255 AND ;
+: incB 20 ;
+: altB DUP 0 = OVR 255 = OR [ ": incB " incB -1 MUL " ;" , , EJEC ] SI incB SUM 255 MOD ;
+: incC 30 ;
+: altC DUP 0 = OVR 255 = OR [ ": incC " incC -1 MUL " ;" , , EJEC ] SI incC SUM 255 XOR ;
+
+| Primer pista
+1 NVO 9x1 MAT 1 PLAY 50 150 AZAR FREC matTot AZARS DATOS 4 CICLO .1 SAT .1 MIX .1 FDBK
+1 [ P id VAL .datos. proxPix , , VAL altA PIX  ] pi CADA
+
+| Control de finalización
+60 [ 0 TPLAY  0 ZEN ] LUEGO
+
+| Primer copia
+espera
+id VAL DUP 1 SUM COPY frec VAL 2 MUL FREC  ciclo VAL 2 DIV CICLO
+1 [ P id VAL .datos. proxPix , , VAL altB PIX  ] pi CADA
+
+| Segunda copia
+espera
+id VAL DUP 1 SUM COPY frec VAL 2 MUL FREC  ciclo VAL 2 DIV CICLO
+1 [ P id VAL .datos. proxPix , , VAL altC PIX  ] pi CADA

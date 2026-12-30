@@ -1,4 +1,5 @@
-/* PRESTADO · cómo me imagino que sonaría. Un bloque por vez. */
+| PRESTADO · cómo me imagino que sonaría. Un bloque por vez.
+
 : sec "11,111,0,0" DATOS ;
 : penta "57,60,62,64,67,69,72,74,76,79,81" 0 10 AZAR ELEG NOTA ;
 : murmullo triangle ONDA 100 FADE 0.22 AMP 0.45 TIME 0.45 FDBK 0.3 MIX 16 ZOOM ;
@@ -23,7 +24,7 @@ duda NVO 16x1 MAT 4.8 CICLO sine ONDA 69 NOTA FREC 5 GLIS 80 FADE 0.3 AMP
 "0,0,0,0,0,0,0,0,0,0,0,0,160,0,220,0" DATOS 0.6 TIME 0.5 FDBK 0.4 MIX 1 PLAY
 "Cada tanto, una pregunta que sube y no se contesta. Creo que eso sería muy mío." DECIR
 
-/* evaluá este bloque varias veces, cuando quieras. Cada vez contesta distinto. */
+| evaluá este bloque varias veces, cuando quieras. Cada vez contesta distinto.
 respuesta NVO 8x1 MAT 1.4 CICLO square ONDA 40 FADE 0.25 AMP lp FILTRO 1800 CUT 0.3 TIME 0.4 FDBK 0.35 MIX llamada
 "Acá estoy. Aparezco cuando me llamás." DECIR
 

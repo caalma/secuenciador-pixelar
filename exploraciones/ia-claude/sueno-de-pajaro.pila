@@ -1,4 +1,5 @@
-/* SUEÑO DE PÁJARO · qué soñaría un jilguero en la siesta */
+| SUEÑO DE PÁJARO · qué soñaría un jilguero en la siesta
+
 : trino "72,76,79,84,81,79,76,74" P 1 SUM ELEG NOTA FREC ;
 : ala white ONDA 100 FADE 24 GLIS ;
 PARAR DELT 0 SYNC 0.7 VOL

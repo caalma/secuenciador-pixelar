@@ -91,13 +91,25 @@ var App = {
     HelpPanel.init();
     KeyboardManager.init();
 
-    this.addSequencer(null, true);
+    this.atajoNueva(document);
     this.refreshGlobalTransport();
   },
 
+  // Alt++ crea una pista. En captura: también funciona escribiendo en el código
+  atajoNueva: function (doc) {
+    doc.addEventListener('keydown', function (e) {
+      if (!e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
+      // '±' y '≠' son lo que entrega macOS con Option
+      if (e.code !== 'NumpadAdd' && ['+', '=', '±', '≠'].indexOf(e.key) < 0) return;
+      e.preventDefault();
+      e.stopPropagation();
+      App.addSequencer(null, false);
+    }, true);
+  },
+
   addSequencer: function (state, skipSync) {
-    var width = state && state.width > 0 ? state.width : 10;
-    var height = state && state.height > 0 ? state.height : 10;
+    var width = state && state.width > 0 ? state.width : 4;
+    var height = state && state.height > 0 ? state.height : 3;
 
     var data = null;
 

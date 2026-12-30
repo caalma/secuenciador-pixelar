@@ -1,4 +1,5 @@
-/* INDULTO EN NEO-TOKIO · Alt+Shift+Enter una vez (unos 4 minutos y medio) */
+| INDULTO EN NEO-TOKIO · Alt+Shift+Enter una vez (unos 4 minutos y medio)
+
 : frase "64,66,71,73,74,66,64,73,71,66,74,73" ;
 : suena NOTA FREC ;
 : fase-a frase P 1 SUM ELEG suena ;

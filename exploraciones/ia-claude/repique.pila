@@ -1,0 +1,45 @@
+|- REPIQUE · Plain Bob Minor, un repique de campanas inglés.
+   Seis campanas, 60 cambios, ninguna fila repetida, y vuelta al principio.
+   Nadie tiene la partitura: cada campana sabe dónde empieza y una regla,
+   y con eso calcula y dibuja su propio camino. El dibujo ES la música:
+   12 lugares (dos filas de seis) y un silencio, como respiran los campaneros.
+   Alt+Shift+Enter ejecuta todo.
+-|
+
+PARAR DELT  0 SYNC  1 RELOJ  0.8 VOL  -18 CMPUMB  3 CMPPRO  "noche" TEMA  1 ZEN
+
+| la regla. En la pila: lugar (0..5) y fila
+: cruzan  DUP 2 MOD 2 MUL 1 SWP RES SUM ;       | 1-2 3-4 5-6
+: medias  DUP 2 MOD 2 MUL 1 RES SUM ;           | 2-3 4-5
+: puntas-quietas  DUP 0 > OVR 5 < Y [ medias ] SI ;
+: dos-quietas     DUP 1 > [ cruzan ] SI ;       | fin de cada guía
+: mueve  SWP OVR 12 MOD  DUP 11 =
+         [ DRP dos-quietas ] [ 2 MOD [ puntas-quietas ] [ cruzan ] SINO ] SINO  SWP ;
+
+: golpe  OVR OVR  DUP 6.5 MUL SWP 2 MOD 0.5 MUL RES SUM  255 PIX ;
+: camino golpe mueve 1 SUM  DUP 60 < [ camino ] SI ;
+: campana  13x30 MAT LIMPIAR  0 camino DRP DRP
+           2.86 CICLO  sine ONDA  0.01 ATQ  0.9 CAI  0.55 SALA  3.5 COLA  12 ZOOM  0 CTRL ;
+
+| 1 es la aguda, 6 la grave
+1 NVO 76 NOTA FREC  0.32 AMP -0.75 PAN  0 campana
+2 NVO 74 NOTA FREC  0.34 AMP -0.45 PAN  1 campana
+3 NVO 72 NOTA FREC  0.36 AMP -0.15 PAN  2 campana
+4 NVO 71 NOTA FREC  0.38 AMP  0.15 PAN  3 campana
+5 NVO 69 NOTA FREC  0.42 AMP  0.45 PAN  4 campana
+6 NVO 67 NOTA FREC  0.48 AMP  0.75 PAN  5 campana
+
+| el metal: a cada campana, su tercera menor de arriba (lo que la hace sonar a bronce)
+: metal  DUP "t" , OVR OVR COPY  SWP DRP  DUP FOC  DUP ",frec" , VAL 2.4 MUL FREC  DRP  0.07 AMP  0.6 CAI ;
+1 metal  2 metal  3 metal  4 metal  5 metal  6 metal
+
+CERO 1 TPLAY
+"Suenan las rondas: de aguda a grave. Después empiezan a trenzarse." DECIR
+
+|- Para escuchar (de a una línea, Alt+Enter):
+   seguí a un campanero: su línea en zigzag es lo que tendría que memorizar
+-|
+
+| 3 FOC solo VAL 0 = [ 1 ] [ 0 ] SINO SOLO
+
+| "1t,2t,3t,4t,5t,6t" "," SPLIT  FOC 1 MUTE FOC 1 MUTE FOC 1 MUTE FOC 1 MUTE FOC 1 MUTE FOC 1 MUTE

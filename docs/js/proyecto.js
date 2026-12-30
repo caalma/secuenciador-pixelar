@@ -9,6 +9,8 @@ const Proyecto = {
       version: 2,
       global: {
         volumen: App.globalVolSlider.value,
+        compUmb: Compresor.umbral,
+        compPro: Compresor.proporcion,
         sync: App.autoSync,
         tema: { ...Tema.valores },
         reloj: Reloj.audio,
@@ -58,6 +60,10 @@ const Proyecto = {
 
   globales(g, codigo, archivo) {
     const P = PanelCodigo, p = g.panel;
+    // proyectos viejos: un solo valor "comp" (0..1) movía las dos cosas
+    const viejo = g.comp || 0;
+    Compresor.perillas.umbral.setValue(g.compUmb ?? (viejo ? -36 * viejo : -24), true);
+    Compresor.perillas.proporcion.setValue(g.compPro ?? 1 + 11 * viejo, true);
     if (g.volumen !== undefined) App.globalVolSlider.setValue(g.volumen, true);
     if (g.sync !== undefined) document.getElementById('sync-switch').checked = App.autoSync = !!g.sync;
     if (g.reloj !== undefined) Reloj.usar(!!g.reloj);

@@ -3,16 +3,16 @@ const GRUPOS_AYUDA = {
   'Pistas': 'NVO COPY FOC ID DEL DELT MOV POS',
   'Reproducción y reloj': 'PLAY STOP REV MUTE SOLO TPLAY CERO SYNC RELOJ REC RATE',
   'Sonido': 'ONDA FREC NOTA GLIS CICLO FADE ATQ CAI AMP PAN INI VOL',
-  'Efectos': 'FILTRO CUT Q TIME FDBK MIX SALA COLA',
+  'Efectos': 'SAT CMPUMB CMPPRO FILTRO CUT Q TIME FDBK MIX SALA COLA',
   'Matriz': 'MAT COL FIL DATOS PIX LIMPIAR RELLENAR ROTAR AZARS GRIS PINCEL ZOOM',
   'Audios': 'CARGAR SLURP SLURPLIST BANCO AUDIOS CLEAR CLEART',
   'Bucles y tiempo': 'WAIT CADA NOCADA NOCADAT PARAR N P LUEGO HACIA',
   'Condiciones y lógica': 'SI SINO = Y O NO',
   'Números y bits': 'SUM RES MUL DIV MOD AZAR AND OR XOR NAND NOT SHL SHR',
-  'Pila, textos y datos': 'DUP DRP SWP ROT OVR , SPLIT ELEG EJEC VAL PUT DECIR :',
+  'Pila, textos y datos': 'DUP DRP SWP ROT OVR , SPLIT ELEG EJEC ENV VAL PUT DECIR :',
   'Apariencia': 'TEMA APARIENCIA TONO SATURA FONDO TEXTO ACENTO ACENTOS ACENTOL TINTE ETONO ELUZ CTONO CLUZ HTONO HLUZ LETRAC LETRAUI REDONDO AIRE',
-  'Interfaz': 'MENUG MENUC LOADCOD LOADPRJ CTRL TCTRL ZEN GET GETT AYU',
-  'Sintaxis y teclas': '// /**/ [] "..." Teclas Panel'
+  'Interfaz': 'MENUG MENUC PRJNAME CODNAME CODLOAD PRJLOAD CTRL TCTRL ZEN GET GETT AYU LC',
+  'Sintaxis y teclas': '| |--| [] "..." Teclas Panel'
 };
 
 // devuelve [título, [[palabra, explicación]]] por grupo, o un solo grupo alfabético
@@ -21,7 +21,7 @@ function agruparAyuda(ayuda, alfabetico) {
   if (alfabetico) return [['', todas.sort((a, b) => a[0].localeCompare(b[0]))]];
   const resto = new Map(todas);
   const grupos = Object.entries(GRUPOS_AYUDA).map(([titulo, nombres]) => {
-    const claves = nombres.split(' ').map(n => ({ '/**/': '/* */', '[]': '[ ]' }[n] || n));
+    const claves = nombres.split(' ').map(n => ({ '|--|': '|- -|', '[]': '[ ]' }[n] || n));
     return [titulo, claves.filter(k => resto.has(k)).map(k => { const t = resto.get(k); resto.delete(k); return [k, t]; })];
   });
   return grupos.concat([['Otras', [...resto]]]);

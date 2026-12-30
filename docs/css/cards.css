@@ -59,12 +59,12 @@ body.zen #zen-salir:is(:hover, :focus) { opacity: 1; }
 .toolbar > * { margin-left: 0 !important; margin-right: 0 !important; }
 .toolbar svg { display: block; }
 #audio-btn { font-size: 17px; }
-#global-volume { display: flex; align-items: center; gap: 6px; }
-#global-volume .knob { flex-direction: row; gap: 5px; }
-#global-volume .dial { width: 28px; height: 28px; }
-#global-volume .aguja { inset: 4px; }
-#global-volume .aguja::after { left: 9px; top: 1px; height: 7px; }
-#global-volume em { min-width: 4ch; }
+:is(#global-volume, #global-comp) { display: flex; align-items: center; gap: 6px; }
+:is(#global-volume, #global-comp) .knob { flex-direction: row; gap: 5px; }
+:is(#global-volume, #global-comp) .dial { width: 28px; height: 28px; }
+:is(#global-volume, #global-comp) .aguja { inset: 4px; }
+:is(#global-volume, #global-comp) .aguja::after { left: 9px; top: 1px; height: 7px; }
+:is(#global-volume, #global-comp) em { min-width: 4ch; }
 
 /* barras de scroll delgadas */
 * { scrollbar-width: thin; scrollbar-color: #343d52 transparent; }
@@ -130,10 +130,10 @@ html.movil dialog.nombre input { font-size: 16px; }
 #inicio img { width: 20px; height: 20px; image-rendering: pixelated; border-radius: 3px; }
 
 /* VOL: perilla chica dentro de su caja */
-#global-volume { flex: none; width: auto; gap: 6px; padding: 0 8px; }
-#global-volume .dial { width: 20px; height: 20px; }
-#global-volume .aguja { inset: 3px; }
-#global-volume .aguja::after { left: 6px; top: 1px; height: 5px; }
+:is(#global-volume, #global-comp) { flex: none; width: auto; gap: 6px; padding: 0 8px; }
+:is(#global-volume, #global-comp) .dial { width: 20px; height: 20px; }
+:is(#global-volume, #global-comp) .aguja { inset: 3px; }
+:is(#global-volume, #global-comp) .aguja::after { left: 6px; top: 1px; height: 5px; }
 
 /* barra del panel de código: una sola fila, alineada a la derecha */
 #panel-codigo header { flex: none; flex-wrap: nowrap; justify-content: flex-end; gap: 2px; overflow-x: auto; scrollbar-width: none; }
@@ -148,3 +148,8 @@ dialog.nombre { margin: 12px auto auto; }
 
 /* enlaces y créditos en la ayuda */
 #help-panel a { color: var(--accent); }
+
+/* bienvenida: solo cuando no hay pistas */
+#bienvenida { display: none; max-width: 420px; margin: 32px auto; padding: 16px 22px; text-align: center; line-height: 1.6; border: 1px dashed var(--border-soft); border-radius: 10px; color: var(--muted); font-size: 0.9rem; }
+#sequencers-container:empty + #bienvenida { display: block; }
+body.zen #bienvenida { display: none; }

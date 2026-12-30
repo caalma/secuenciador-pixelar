@@ -1,8 +1,10 @@
-/* VERBÍVOROS · su canción es su programa. Cada gris es un verbo,
+|- VERBÍVOROS · su canción es su programa. Cada gris es un verbo,
    y cada ser hace lo que está sonando en él.
    0 dormir · 48 comer · 80 morder · 112 contagiar · 144 aprender
    176 parir · 208 corear · 240 mutar
-   1) Alt+Enter en este bloque: las leyes. */
+   1) Alt+Enter en este bloque: las leyes.
+-|
+
 : m "mundo,datos," SWP , ;  : m@ m VAL ;  : m! m SWP PUT ;
 : yo 16 m@ ;  : otro 17 m@ ;  : hijo 18 m@ ;  : pop 23 m@ ;
 : vivo m@ 0 > ;
@@ -45,7 +47,7 @@
   ritmo viste  22 ZOOM 1 PLAY  120 hijo m!  pop 1 SUM 23 m! ;
 "Las leyes están. Falta quien las lea." DECIR
 
-/* 2) Génesis: Alt+Enter una vez. */
+| 2) Génesis: Alt+Enter una vez.
 PARAR DELT 0 SYNC 1 RELOJ 0.55 VOL 1 ZEN
 mundo NVO 24x1 MAT "0" DATOS 3.6 CICLO 1 MUTE 16 ZOOM
 0 funda  1 funda  2 funda  3 funda  4 funda  5 funda

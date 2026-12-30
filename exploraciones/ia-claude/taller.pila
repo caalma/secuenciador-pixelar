@@ -1,8 +1,9 @@
-/* TALLER · tocado con tus sonidos.
-   1) Alt+Enter en este bloque y esperá «lista cargada». */
+| TALLER · tocado con tus sonidos.
+
+| 1) Alt+Enter en este bloque y esperá «lista cargada».
 "https://caalma.github.io/curso_ptav_estuary/audio/samples.json" SLURPLIST
 
-/* 2) Alt+Enter en este otro. Se toca solo, unos 3 minutos. */
+| 2) Alt+Enter en este otro. Se toca solo, unos 3 minutos.
 : toca P 1 SUM ELEG DUP 0 > [ NOTA FREC ] [ DRP ] SINO ;
 : pinta DUP 16 < [ DUP N AND 0 = 235 MUL OVR "golpe,datos," SWP , SWP PUT 1 SUM pinta ] SI ;
 : entra FOC 6 [ AMP ] HACIA ;

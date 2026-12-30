@@ -1,0 +1,46 @@
+|- ENMIENDAS  (a partir de "Autoescritos replicados")
+   Tres voces. Cada una transforma sus píxeles según una ley, que es una palabra.
+   Ninguna escribe la suya: cuando lee un valor bajo, le redacta la ley a otra.
+   Después cambia también la regla que dice a quién se le legisla.
+   Alt+Shift+Enter, y seguir el registro: ahí queda el boletín oficial. -|
+
+PARAR DELT  1 ZEN  0 SYNC  1 RELOJ  0.8 VOL  -10 CMPUMB  4 CMPPRO
+
+| las leyes iniciales
+: r1  7 SUM ;
+: r2  13 XOR ;
+: r3  29 RES ;
+
+: yo  id VAL ;
+: destino  yo 3 MOD 1 SUM ;                 | a quién le legislo: a la siguiente
+: escala  "0,3,5,7,10,12,15,17,19,22" SWP ELEG ;
+
+: enmienda                                  | v →
+  "SUM,RES,XOR" SWP ELEG                    | el operador sale del valor leído
+  yo ",datos," , P 3 SUM 8 MOD , VAL  63 AND 1 OR    | la cifra, de un vecino
+  ": r" destino , " " ,  SWP ,  " " ,  SWP ,  " ;" ,
+  DUP EJEC                                  | promulgada
+  yo " promulga " , SWP , DECIR ;
+
+: paso
+  yo ",datos," , P 1 SUM 8 MOD , VAL        | leo el que viene
+  "r" yo , EJEC  255 AND                    | cumplo mi ley
+  DUP P SWP PIX
+  DUP 10 MOD escala  yo 12 MUL 21 SUM SUM NOTA FREC
+  DUP 20 < [ enmienda ] [ DRP ] SINO ;
+
+: voz  8x1 MAT  8 AZARS DATOS  0.02 ATQ  0.7 CAI  0.3 SALA  0.3 AMP  0 CTRL
+       1 [ paso ] ley CADA ;
+
+1 NVO voz  triangle ONDA  4 CICLO  -0.6 PAN  0.3 SAT
+2 NVO voz  sawtooth ONDA  2 CICLO   0.6 PAN  0.1 AMP  0.3 SALA  0.8 COLA 0.5 CAI
+3 NVO voz  sine ONDA      1 CICLO   0 PAN  0.2 AMP  0.3 MIX  0.5 FDBK
+
+CERO  1 TPLAY
+
+20 [ : destino yo 1 SUM 3 MOD 1 SUM ;  "Reforma: ahora se legisla a la anterior." DECIR ] LUEGO
+40 [ : destino yo ;  "Segunda reforma: cada una legisla sobre sí misma." DECIR ] LUEGO
+60 [ : enmienda DRP ;  : r1 0 SUM ;  : r2 0 SUM ;  : r3 0 SUM ;
+     "Amnistía: no hay más leyes. Queda lo que hicieron." DECIR ] LUEGO
+72 [ 1 FOC 0 5 [ AMP ] HACIA  2 FOC 0 5 [ AMP ] HACIA  3 FOC 0 5 [ AMP ] HACIA ] LUEGO
+78 [ 0 TPLAY  PARAR ] LUEGO

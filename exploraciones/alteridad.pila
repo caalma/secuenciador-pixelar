@@ -1,4 +1,4 @@
-/* Alteridad */
+| Alteridad
 
 1 ZEN DELT PARAR
 : sec "11,111,0,0" DATOS ;
@@ -7,5 +7,5 @@
 1 NVO sec 3x5 MAT 30 ZOOM 1 PLAY
 2 NVO sec 1.fil VAL x 1.col VAL  , , MAT 30 ZOOM 1 PLAY
 
-/* evaluar las veces que sea necesario */
+| evaluar las veces que sea necesario
 2 alt 1 alt

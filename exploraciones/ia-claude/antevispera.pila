@@ -1,0 +1,46 @@
+| ANTEVÍSPERA · Alt+Shift+Enter una vez, unos 3 minutos. ■ la detiene.
+
+: toca P 1 SUM ELEG DUP 0 > [ NOTA FREC ] [ DRP ] SINO ;
+: entra FOC 6 [ AMP ] HACIA ;
+: sale FOC 0 8 [ AMP ] HACIA ;
+: campanada campana FOC STOP 1 PLAY 1300 WAIT 0 PLAY 400 WAIT ;
+: doce DUP 0 > [ campanada 1 RES doce ] SI ;
+PARAR DELT 0 SYNC 1 RELOJ 0.65 VOL 1 ZEN 0 MENUG "noche" TEMA
+"Quedan dos días de año. Sentémonos a escucharlo irse." DECIR
+reloj NVO 4x1 MAT "200,90,140,90" DATOS 4 CICLO triangle ONDA 1200 FREC 0.01 ATQ 0.12 CAI 0 PAN 0.12 AMP 0.2 SALA 30 ZOOM 1 PLAY
+8000 WAIT
+lluvia NVO 16x1 MAT "40,90,60,120,50,80,100,70" DATOS 3.2 CICLO pink ONDA 2600 FREC 0 FADE 0 AMP 0.3 SALA 1 PLAY
+0.22 lluvia entra
+"Algo de lluvia, porque así empezamos a conocernos." DECIR
+12000 WAIT
+bajo NVO 8x1 MAT "230,0,0,150,0,0,190,0" DATOS 4 CICLO sine ONDA 45 NOTA FREC 0.05 ATQ 0.6 CAI 0.35 SAT 0 AMP 26 ZOOM
+1 [ "45,0,0,52,0,0,41,0,43,0,0,50,0,0,40,0" toca ] camina CADA 1 PLAY
+0.55 bajo entra
+14000 WAIT
+canto NVO 8x1 MAT "200,160,0,220,180,0,150,0" DATOS 4 CICLO triangle ONDA 69 NOTA FREC 0.2 ATQ 0.5 CAI 0.45 SALA 4 COLA 0.375 TIME 0.3 FDBK 0.25 MIX 0 AMP 30 ZOOM
+1 [ "69,72,0,76,74,0,72,0,71,72,0,67,69,0,64,0" toca ] recuerda CADA 1 PLAY
+0.3 canto entra
+"Una canción chica, para las cosas que hicimos." DECIR
+24000 WAIT
+"brasa" TEMA
+eco NVO 8x1 MAT "0,0,180,0,0,0,160,0" DATOS 4 CICLO sine ONDA 81 NOTA FREC 0.1 ATQ 0.6 CAI 0.6 SALA 5 COLA 0.6 PAN 0 AMP
+1 [ "81,0,84,0,0,0,79,0,0,0,76,0,81,0,0,0" toca ] contesta CADA 1 PLAY
+0.2 eco entra
+bajo FOC 0.55 20 [ SAT ] HACIA
+"El año se calienta antes de terminar." DECIR
+30000 WAIT
+reloj sale lluvia sale bajo sale eco sale
+canto FOC NOCADAT 0 6 [ AMP ] HACIA
+9000 WAIT
+campana NVO 1x1 MAT "255" DATOS 2 CICLO sine ONDA 57 NOTA FREC 0.003 ATQ 0.9 CAI 8 COLA 0.8 SALA 0.5 AMP 40 ZOOM
+"Doce." DECIR
+12 doce DRP
+4000 WAIT
+"papel" TEMA
+canto FOC 0.375 TIME 0.45 FDBK 1 [ "69,72,0,76,74,0,72,0,79,0,76,0,81,0,0,0" toca ] recuerda CADA 0.3 6 [ AMP ] HACIA 1 PLAY
+"Y vuelve la canción, pero termina más arriba. Que el que llega te trate bien." DECIR
+22000 WAIT
+canto sale
+10000 WAIT
+PARAR 0 TPLAY 0 ZEN 1 MENUG "grafito" TEMA
+"Feliz año, compañero." DECIR

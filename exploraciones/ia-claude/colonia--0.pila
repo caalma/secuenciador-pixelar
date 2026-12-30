@@ -1,4 +1,5 @@
-/* COLONIA · vida sonora. 1) Alt+Enter en este bloque: define las leyes. */
+| COLONIA · vida sonora. 1) Alt+Enter en este bloque: define las leyes.
+
 : m "mundo,datos," SWP , ;
 : m@ m VAL ;
 : m! m SWP PUT ;
@@ -33,7 +34,7 @@
 : cuna DUP 12 < [ DUP org NVO  DUP org FOC  8x1 MAT "0" DATOS 0 AMP 1.6 CICLO 0.05 ATQ 0.5 CAI 3 COLA 0.3 SALA 24 ZOOM 1 PLAY  1 SUM cuna ] SI ;
 "Las leyes están escritas. Todavía no hay nadie." DECIR
 
-/* 2) Génesis: Alt+Enter una sola vez y dejalo vivir. */
+| 2) Génesis: Alt+Enter una sola vez y dejalo vivir.
 PARAR DELT 0 SYNC 1 RELOJ 0.6 VOL 1 ZEN
 mundo NVO 24x1 MAT "0" DATOS 1 MUTE 6 CICLO 30 ZOOM
 0 cuna DRP
@@ -44,4 +45,4 @@ o3,frec 110 PUT  o3,onda triangle PUT  o3,datos "255,0,0,0,0,0,0,0" PUT  o3,amp 
 mundo FOC 1 [ turno ] vida CADA 1 PLAY
 "Cuatro fundadores. Desde ahora no decido nada: ni yo sé quién va a quedar." DECIR
 
-/* Opcional, si se extinguen y querés otra era: evaluá el génesis de nuevo. */
+| Opcional, si se extinguen y querés otra era: evaluá el génesis de nuevo.

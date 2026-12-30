@@ -1,5 +1,7 @@
-/* NÚCLEO · pensando en que te gusta Melodicore.
-   Se toca solo (unos 4 minutos): Alt+Shift+Enter una vez, y a escuchar. */
+|- NÚCLEO · pensando en que te gusta Melodicore.
+   Se toca solo (unos 4 minutos): Alt+Shift+Enter una vez, y a escuchar.
+-|
+
 : toca P 1 SUM ELEG DUP 0 > [ NOTA FREC ] [ DRP ] SINO ;
 : entra FOC 10 [ AMP ] HACIA ;
 : uno "Primero el núcleo, solo." DECIR 0.35 nucleo entra ;

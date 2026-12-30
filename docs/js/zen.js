@@ -5,6 +5,7 @@ const Zen = {
     if (!v) App.views.forEach(x => x.element.classList.remove('zen-abierta'));
     App.views.forEach(x => x.render());
   },
+    valor() { return document.body.classList.contains('zen') ? 1 : 0 },
   alternar() { this.poner(!document.body.classList.contains('zen')); },
   init() {
     const salir = document.createElement('button');

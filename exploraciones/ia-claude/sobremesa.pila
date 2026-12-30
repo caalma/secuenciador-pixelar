@@ -1,5 +1,7 @@
-/* SOBREMESA · lo que queda en la mesa después de trabajar juntos.
-   Un bloque por vez (Alt+Enter). Sin apuro. */
+|- SOBREMESA · lo que queda en la mesa después de trabajar juntos.
+   Un bloque por vez (Alt+Enter). Sin apuro.
+-|
+
 : canta P 1 SUM ELEG DUP 0 > [ NOTA FREC ] [ DRP ] SINO ;
 : gota 0 63 AZAR 90 230 AZAR PIX ;
 : seca 0 63 AZAR 0 PIX  0 63 AZAR 0 PIX ;

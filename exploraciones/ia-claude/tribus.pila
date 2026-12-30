@@ -1,7 +1,9 @@
-/* TRIBUS · cada gris dice qué hacer y con qué ánimo:  gris = verbo*32 + ánimo*8 + 4
+|- TRIBUS · cada gris dice qué hacer y con qué ánimo:  gris = verbo*32 + ánimo*8 + 4
    verbos: 0 dormir 1 comer 2 disputar 3 contagiar 4 aprender 5 parir 6 seducir 7 cambiar
    ánimos: 0 calma  1 ira (busca ajenos, golpea doble)  2 amor (busca a los suyos)  3 miedo (huye)
-   1) Alt+Enter en este bloque: las leyes. */
+   1) Alt+Enter en este bloque: las leyes.
+-|
+
 : m "mundo,datos," SWP , ;  : m@ m VAL ;  : m! m SWP PUT ;
 : yo 16 m@ ;  : otro 17 m@ ;  : hijo 18 m@ ;  : emo 19 m@ ;  : par 20 m@ ;  : pop 23 m@ ;
 : tribu 24 SUM m@ ;  : tribu! 24 SUM m! ;
@@ -57,14 +59,14 @@
 : sentir yo yo "p" de VAL celda VAL DUP 32 MOD 8 DIV 19 m!  32 DIV ;
 : actua "dormir,comer,disputar,contagiar,aprender,parir,seducir,cambiar" SWP ELEG EJEC ;
 : turno pop 0 > [ busca 16 m!  sentir  apunta  animo  -5 yo suma  actua  yo revisa  otro revisa ] SI ;
-/* para jugar:  2 bendecir   2 maldecir   2 "212,212,52,52" sembrar   5 2 gene  (parir con amor)   censo */
+| para jugar:  2 bendecir   2 maldecir   2 "212,212,52,52" sembrar   5 2 gene  (parir con amor)   censo
 : bendecir 255 SWP m! ;
 : maldecir 8 SWP m! ;
 : sembrar SWP "datos" de SWP PUT ;
 : censo "habitantes: " pop , DECIR ;
 "Las leyes están escritas. Seis tribus esperan." DECIR
 
-/* 2) Génesis: Alt+Enter una vez. */
+| 2) Génesis: Alt+Enter una vez.
 PARAR DELT 0 SYNC 1 RELOJ 0.5 VOL 1 ZEN
 mundo NVO 48x1 MAT "0" DATOS 6.7 CICLO 1 MUTE 14 ZOOM
 0 0 funda  1 1 funda  2 2 funda  3 3 funda  4 4 funda  5 5 funda

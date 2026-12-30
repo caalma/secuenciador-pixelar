@@ -1,0 +1,64 @@
+|- LUCIÉRNAGAS
+   Ocho pistas, sin director. Cada una tiene un instante en que destella, y
+   cuando lo hace, las demás pueden correrse UN paso. Eso es todo.
+   En "mirador" cada fila es una luciérnaga y la luz es su instante:
+   una columna es un coro; las luces repartidas, una melodía que nadie escribió.
+   No tiene duración fija: cada acto termina cuando ellas lo logran.
+-|
+
+PARAR DELT  0 SYNC  1 RELOJ  0.8 VOL  -18 CMPUMB  3 CMPPRO  1 ZEN
+
+| variables hechas de palabras que se reescriben
+: =J  ": J " SWP , " ;" , EJEC ;
+: =X  ": X " SWP , " ;" , EJEC ;
+: =D  ": D " SWP , " ;" , EJEC ;
+: =M  ": M " SWP , " ;" , EJEC ;
+: =F  ": F " SWP , " ;" , EJEC ;
+0 =F
+
+: pos    "mem,datos," SWP , VAL ;
+: pinta  J 1 SUM ",datos," , X ,  OVR PUT  "mirador,datos," J 16 MUL X SUM ,  SWP PUT ;
+: guarda "mem,datos," J , X PUT ;
+: mueve  J pos =X  0 pinta  X D SUM 16 SUM 16 MOD =X  255 pinta  guarda ;
+
+| dos leyes. δ = cuántos pasos le faltan a la otra  →  cuánto se corre
+: juntarse  DUP 0 = [ DRP 0 ] [ 8 > [ 1 ] [ -1 ] SINO ] SINO ;
+: separarse DUP 0 = [ DRP 0 1 AZAR 2 MUL 1 RES ]
+            [ DUP 1 = [ DRP 1 ] [ 15 = [ -1 ] [ 0 ] SINO ] SINO ] SINO ;
+: ley juntarse ;
+: ganas  0 3 AZAR 0 = ;              | no siempre prestan atención
+
+: otras  DUP =J
+         J 1 SUM id VAL <>  ganas Y
+         [ J pos P RES 16 SUM 16 MOD ley =D  D 0 <> [ mueve ] SI ] SI
+         1 SUM DUP 8 < [ otras ] SI ;
+: mira   id VAL 1 RES pos P = [ 0 otras DRP ] SI ;
+
+| alguien que solo observa (no toca a ninguna)
+: suma-luz  DUP pos 1 SWP SHL  ROT OR  SWP 1 SUM  DUP 8 < [ suma-luz ] SI ;
+: observa
+  0 0 suma-luz DRP =M
+  F 0 =  M M 1 RES AND 0 =  Y
+    [ 1 =F  "Coro: las ocho a la vez." DECIR
+      8 [ ": ley separarse ;" EJEC  ": ganas 1 ;" EJEC  2 =F
+          "Misma vida, ley contraria: ahora se esquivan." DECIR ] LUEGO ] SI
+  F 2 =  M 21845 =  M 43690 =  O  Y
+    [ 3 =F  "Melodía: cada una encontró su lugar." DECIR
+      16 [ "mirador,play" 0 PUT  0 TPLAY  PARAR ] LUEGO ] SI ;
+
+mem NVO  8x1 MAT LIMPIAR  1 MUTE  0 CTRL
+mirador NVO  16x8 MAT LIMPIAR  2 CICLO  1 MUTE  22 ZOOM  0 CTRL
+
+: nace   NVO  16x1 MAT LIMPIAR  2 CICLO  triangle ONDA  0.01 ATQ  0.9 CAI
+         0.4 SALA  3 COLA  0.22 AMP  4 ZOOM  0 CTRL  1 [ mira ] vida CADA ;
+1 nace 57 NOTA FREC -0.8 PAN    2 nace 60 NOTA FREC -0.55 PAN
+3 nace 62 NOTA FREC -0.3 PAN    4 nace 64 NOTA FREC -0.1 PAN
+5 nace 67 NOTA FREC  0.1 PAN    6 nace 69 NOTA FREC  0.3 PAN
+7 nace 72 NOTA FREC  0.55 PAN   8 nace 74 NOTA FREC  0.8 PAN
+
+: siembra  DUP =J  0 15 AZAR =X  255 pinta  guarda  1 SUM DUP 8 < [ siembra ] SI ;
+0 siembra DRP
+
+mirador FOC  16 [ observa ] ojo CADA
+CERO 1 TPLAY
+"Ocho luciérnagas, cada una a su tiempo." DECIR

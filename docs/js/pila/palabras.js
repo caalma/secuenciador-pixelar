@@ -25,7 +25,9 @@ for (const [n, [sl, , rango]] of Object.entries(SLIDERS)) {
 }
 vm.usar(sliders);
 
-const texto = v => /[\s"]/.test(v) ? '"' + v.replace(/"/g, '') + '"' : v;
+//const texto = v => /[\s"]/.test(v) ? '"' + v.replace(/"/g, '') + '"' : v;
+const texto = v => JSON.stringify(String(v));
+
 function codigoDe(s) {
   const e = s.getState(), n = v => Math.round(v * 1000) / 1000;
   const linea = g => Params.filter(p => p.grupo === g)
@@ -141,6 +143,8 @@ vm.usar({
     MUL: m => { const b = m.num(); m.push(m.num() * b); },
     DIV: m => { const b = m.num(); m.push(m.num() / b); },
     DUP: m => { const a = m.pop(); m.push(a); m.push(a); },
+    ROT: m => { const c = m.pop(), b = m.pop(), a = m.pop(); m.push(b); m.push(c); m.push(a); },
+    OVR: m => { const b = m.pop(), a = m.pop(); m.push(a); m.push(b); m.push(a); },
     DRP: m => { m.pop(); },
     SWP: m => { const b = m.pop(), a = m.pop(); m.push(b); m.push(a); },
     AZAR: m => { const b = m.num(), a = m.num(); m.push(Math.floor(a + Math.random() * (b - a + 1))); },
@@ -153,6 +157,7 @@ vm.usar({
     CERO: 'alinea todas al inicio', REC: '1 graba, 0 detiene y descarga', AYU: 'abre esta ayuda',
     SUM: 'a b → a+b', RES: 'a b → a−b', MUL: 'a b → a×b', DIV: 'a b → a÷b',
     DUP: 'a → a a', DRP: 'a →', SWP: 'a b → b a', AZAR: 'min max → n', AZARS: 'n →  patrón al azar',
+    ROT: 'a b c → b c a', OVR: 'a b → a b a',
     ':': ': NOMBRE ... ;  define una palabra'
   }
 });
@@ -243,7 +248,7 @@ vm.usar({
     HACIA: 'valor seg [ CUT ] →  cambia gradualmente un control', ELEG: '"a,b,c" i →  elemento i (cíclico)',
     NOTA: 'midi → Hz   (69 = La 440)', DECIR: '"texto" →  lo muestra en el registro',
     RATE: 'Hz →  del WAV grabado: 0 (original) 8000 11025 22050 32000 44100 48000 96000',
-    '//': 'comentario hasta fin de línea', '/* */': 'comentario de bloque (Ctrl+/ comenta líneas)',
+    '|': 'comentario hasta fin de línea', '|- -|': 'comentario de bloque (Ctrl+/ comenta líneas)',
     '[ ]': 'bloque de código para SI, CADA, LUEGO', '"..."': 'texto literal',
     Teclas: 'Alt+Enter bloque · Alt+Shift+Enter todo · Alt+G traer · Alt+E ocultar panel · Alt+Z zen · números y letras sobre la pista: ver ? de la barra · arrastrar audios, .json o .pila · Alt+C compactar pista (con Shift: todas) · Ctrl+/ comentar · Ctrl+S guardar código · Ctrl+Shift+E exportar · Ctrl+Shift+I importar · Insert sobrescribir · Emacs: Ctrl+A E M K · Ctrl+F buscar',
     Panel: 'se acopla (arrastrar su borde), flota o sale a ventana propia'

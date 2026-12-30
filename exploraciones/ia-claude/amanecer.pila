@@ -1,4 +1,5 @@
-/* AMANECER EN LA PAMPA · evaluá de a un bloque y dejá que cada ave se instale */
+| AMANECER EN LA PAMPA · evaluá de a un bloque y dejá que cada ave se instale
+
 : sig P 1 SUM ELEG ;
 : canta SWP sig FREC sig GLIS ;
 PARAR DELT 0 SYNC 0.7 VOL

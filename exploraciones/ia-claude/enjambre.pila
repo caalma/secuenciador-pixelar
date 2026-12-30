@@ -1,5 +1,6 @@
-/* ENJAMBRE · criaturas del aire. Se mueven, se irradian, mutan en vida.
-   1) Alt+Enter en este bloque: las leyes. */
+| ENJAMBRE · criaturas del aire. Se mueven, se irradian, mutan en vida.
+
+| 1) Alt+Enter en este bloque: las leyes.
 : m "mundo,datos," SWP , ;  : m@ m VAL ;  : m! m SWP PUT ;
 : yo 16 m@ ;  : otro 17 m@ ;  : hijo 18 m@ ;  : pop 23 m@ ;
 : vivo m@ 0 > ;
@@ -59,7 +60,7 @@
   mu-tiempo mu-onda mu-gesto mu-sala  hijo "amp" de 0.2 PUT  24 ZOOM 1 PLAY  alta ;
 "Las leyes del aire están escritas." DECIR
 
-/* 2) Génesis: Alt+Enter una vez. */
+| 2) Génesis: Alt+Enter una vez.
 PARAR DELT 0 SYNC 1 RELOJ 0.6 VOL 1 ZEN
 mundo NVO 24x1 MAT "0" DATOS 4.8 CICLO 1 MUTE 16 ZOOM  "mundo,datos,19" 60 PUT
 aire NVO 1x1 MAT "200" DATOS pink ONDA 460 FREC 4 CICLO 0.5 ATQ 0.5 CAI 0.07 AMP 30 ZOOM 1 PLAY

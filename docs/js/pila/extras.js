@@ -15,8 +15,10 @@ vm.usar({
   palabras: {
     MENUG: m => Menus.poner('global', m.num() !== 0),
     MENUC: m => Menus.poner('codigo', m.num() !== 0),
-    LOADCOD: m => { Remoto.traer('pila', String(m.pop())); },
-    LOADPRJ: m => { Remoto.traer('json', String(m.pop())); },
+    PRJLOAD: m => { Remoto.traer('json', String(m.pop())); },
+    PRJNAME: m => { localStorage.setItem('pixelar.nombre.json', m.pop()); },
+    CODLOAD: m => { Remoto.traer('pila', String(m.pop())); },
+    CODNAME: m => { localStorage.setItem('pixelar.nombre.pila', m.pop()); },
     // original nueva COPY  (si la nueva ya existe, solo la enfoca)
     COPY: m => {
       const nueva = String(m.pop()), original = String(m.pop());
@@ -34,13 +36,17 @@ vm.usar({
       copia.view.render();
       if (s.isPlaying) copia.start();
       if (vm.objetivo) vm.objetivo = copia;
-    }
+    },
+    LC: m => { PanelCodigo.reemplazar('',''); }
   },
   ayuda: {
     MENUG: '0|1 →  oculta o muestra la barra general',
     MENUC: '0|1 →  oculta o muestra los botones del panel de código',
-    LOADCOD: '"url" →  carga código desde la red (no lo ejecuta; Ctrl+Z recupera)',
-    LOADPRJ: '"url" →  carga un proyecto .json (reemplaza las pistas y el código)',
-    COPY: 'original nueva →  duplica una pista con otro nombre'
+    CODLOAD: '"url" →  carga código desde la red (no lo ejecuta; Ctrl+Z recupera)',
+    CODNAME: 'a →  Setea el nombre del código con el TOS',
+    PRJLOAD: '"url" →  carga un proyecto .json (reemplaza las pistas y el código)',
+    PRJNAME: 'a →  Setea el nombre del proyecto con el TOS',
+    COPY: 'original nueva →  duplica una pista con otro nombre',
+    LC: 'Limpia/borra todo el código del panel PilaCode'
   }
 });

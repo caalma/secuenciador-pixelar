@@ -1,6 +1,6 @@
 // Resaltado de sintaxis: capa coloreada detrás del textarea (transparente).
 const Resaltado = {
-  RE: /("[^"]*"?|\/\*[\s\S]*?(?:\*\/|$)|\/\/[^\n]*|[\[\]]|[^\s"\[\]]+)/g,
+  RE: /("[^"]*"?|\|-[\s\S]*?(?:-\||$)|\|[^\n]*|[\[\]]|[^\s"\[\]]+)/g,
 
   crear(area) {
     const caja = document.createElement('div'), capa = document.createElement('div'), texto = document.createElement('code');
@@ -19,8 +19,8 @@ const Resaltado = {
     return () => { texto.innerHTML = this.html(area.value); mover(); };
   },
 
-  clase(t, anterior, propias) {
-    if (t.startsWith('//') || t.startsWith('/*')) return 'com';
+    clase(t, anterior, propias) {
+    if (t.startsWith('|')) return 'com';
     if (t[0] === '"') return 'str';
     if (anterior === ':') return 'def';
     if ('[]:;'.includes(t)) return 'sig';

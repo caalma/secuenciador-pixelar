@@ -1,5 +1,7 @@
-/* PECERA · el cuerpo es la grilla: su luz es su fuerza.
-   1) Alt+Enter en este bloque: las leyes. */
+|- PECERA · el cuerpo es la grilla: su luz es su fuerza.
+   1) Alt+Enter en este bloque: las leyes.
+-|
+
 : m "mundo,datos," SWP , ;  : m@ m VAL ;  : m! m SWP PUT ;
 : yo 16 m@ ;  : otro 17 m@ ;  : hijo 18 m@ ;  : pop 23 m@ ;
 : vivo m@ 0 > ;
@@ -51,7 +53,7 @@
   mu-tiempo mu-onda mu-gesto mu-sala  hijo "amp" de 0.2 PUT  24 ZOOM 1 PLAY  alta ;
 "Las leyes del agua están escritas." DECIR
 
-/* 2) Génesis: Alt+Enter una vez. */
+| 2) Génesis: Alt+Enter una vez.
 PARAR DELT 0 SYNC 1 RELOJ 0.6 VOL 1 ZEN
 mundo NVO 24x1 MAT "0" DATOS 4.8 CICLO 1 MUTE 20 ZOOM
 0 funda  1 funda  2 funda  3 funda  4 funda

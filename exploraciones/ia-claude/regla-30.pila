@@ -1,6 +1,8 @@
-/* REGLA 30 · una grilla que se escribe sola.
+|- REGLA 30 · una grilla que se escribe sola.
    Cada fila nace de la anterior con una regla mínima, y eso es la partitura.
-   Un bloque por vez, con Alt+Enter. */
+   Un bloque por vez, con Alt+Enter.
+-|
+
 : r memoria,datos,0 VAL ;
 : c memoria,datos,1 VAL ;
 : antes 16 MOD r 16 MUL SUM "vida,datos," SWP , VAL 0 > ;
@@ -39,7 +41,7 @@ vida FOC 0 MOV  1 ZEN
 sombra FOC sawtooth ONDA lp FILTRO 300 CUT 6 Q 2000 9 [ CUT ] HACIA
 "La sombra se despierta." DECIR
 
-/* cambiamos la ley del mundo mientras suena */
+| cambiamos la ley del mundo mientras suena
 : regla c 15 SUM antes  c 1 SUM antes  <> ;
 "Regla 90: más ordenada, simétrica. Y en 16 casillas está condenada a apagarse sola. Escuchá cómo se calla." DECIR
 

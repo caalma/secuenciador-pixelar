@@ -30,7 +30,10 @@ function TrackFX() {
   this.panner = ctx.createStereoPanner ? ctx.createStereoPanner() : ctx.createGain();
   this.output = ctx.createGain();
 
-  this.input.connect(this.filter);
+  this.saturador = ctx.createWaveShaper();
+  this.saturador.oversample = '2x';
+  this.input.connect(this.saturador);
+  this.saturador.connect(this.filter);
 
   this.filter.connect(this.dry);
   this.dry.connect(this.sum);

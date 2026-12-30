@@ -1,4 +1,5 @@
-/* TU LLUVIA · cargá tu grabación con el botón Audio y poné su nombre acá */
+| TU LLUVIA · cargá tu grabación con el botón Audio y poné su nombre acá
+
 : mia "lluvia" ;
 PARAR DELT 1 SYNC 0.8 VOL
 

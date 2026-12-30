@@ -1,0 +1,56 @@
+|- APARIENCIAS
+   Una pista. 55 píxeles. Alt+Shift+Enter y esperar un minuto, sin tocar.
+   Conviene no leer más abajo antes de escucharla una vez.
+-|
+
+PARAR DELT  0 SYNC  1 RELOJ  0.8 VOL  -20 CMPUMB  3 CMPPRO
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+|  ----- de acá para abajo se cuenta el secreto ----
+|  Cada gris es a la vez volumen e instrucción: gris MOD 5 elige el gen.
+: g0 ;                                          | negro: silencio
+: nota  "57,60,62,64,67,69,72,74,76" "r,datos,0" VAL ELEG NOTA ;
+: anda  "r,datos,0" SWP "r,datos,0" VAL SUM 9 MOD PUT ;   | la memoria es un píxel
+: g1  "bajo,frec" nota 0.25 MUL PUT ;           | planta una raíz
+: g2  1 anda  "canto,frec" nota PUT ;           | el canto sube
+: g3  7 anda  "canto,frec" nota PUT ;           | el canto baja
+: g4  4 anda  "frec" nota 2 MUL PUT ;           | el lector cambia su propia voz
+: lee  "g0,g1,g2,g3,g4" "adn,datos," P , VAL 5 MOD ELEG EJEC ;
+
+| cinco actos, uno por cada lectura completa
+: a1  1 [ lee ] genes CADA  "canto,mute" 0 PUT  "bajo,mute" 0 PUT
+      "Esto no era ruido: eran instrucciones." DECIR ;
+: a2  "El programa se escucha a sí mismo." DECIR ;
+: a3  11x5 MAT  2.2 CICLO
+      "Tampoco eran solo instrucciones. Suena igual: mirá." DECIR ;
+: a4  1 [ P 0 PIX ] come CADA  "Ahora se lee por última vez." DECIR ;
+: a5  P 0 PIX  NOCADAT STOP  "canto,play" 0 PUT  "bajo,play" 0 PUT
+      "Queda la matriz vacía. ¿Estaba en los píxeles o en vos?" DECIR ;
+
+r NVO  1x1 MAT  0 0 PIX  1 MUTE  0 CTRL
+canto NVO  1x1 MAT  0 150 PIX  220 FREC  triangle ONDA  1 CICLO  0.05 ATQ  0.8 CAI  0.6 SALA  0.3 AMP  -0.4 PAN  1 MUTE  0 CTRL
+bajo NVO  1x1 MAT  0 200 PIX  110 FREC  sine ONDA  2 CICLO  0.1 ATQ  0.7 CAI  0.4 SALA  0.4 AMP  0.4 PAN  1 MUTE  0 CTRL
+
+adn NVO  5x11 MAT
+"96,0,147,0,147,198,249,0,147,96,198,96,0,147,0,147,0,198,0,249,0,0,147,0,96,0,198,0,96,0,147,147,198,249,0,147,0,96,0,198,0,0,0,96,0,147,0,0,147,198,249,0,147,96,198" DATOS
+440 FREC  sine ONDA  1 CICLO  0.02 ATQ  0.6 CAI  0.35 SALA  0.5 AMP  40 ZOOM  0 CTRL
+55 [ "a1,a2,a3,a4,a5" N 1 RES ELEG EJEC ] acto CADA
+
+CERO 1 TPLAY

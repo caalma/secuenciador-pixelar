@@ -27,6 +27,7 @@ Podés tener muchas pistas sonando juntas, cada una con su sonido y su velocidad
 | Control              | Qué hace                                                           |
 |----------------------|--------------------------------------------------------------------|
 | +                    | Crea una pista.                                                    |
+| Alt + +              | Crea una pista (también escribiendo en el código).                  |
 | All Play / All Pause | Arranca o pausa todas las secuencias.                              |
 | SYNC                 | Mantiene las secuencias empezando juntas.                          |
 | VOL (perilla)        | Volumen general.                                                   |
@@ -111,9 +112,9 @@ Para no perder nada, guardá las dos cosas: el proyecto y el código.
 Para anotar o apagar cosas sin borrarlas:
 
 ```
-// esto es un comentario de una línea
-/* esto puede ocupar
-   varias líneas */
+| esto es un comentario de una línea
+|- esto puede ocupar
+   varias líneas -|
 ```
 
 El panel puede estar acoplado (arrastrá su borde para ensancharlo), flotando o en otra ventana. Abajo aparecen los mensajes y errores. El botón **?** del panel lista todas las palabras.
@@ -257,6 +258,15 @@ Con la coma suelta se unen dos valores para armar textos:
 "volumen " bombo,amp VAL , DECIR
 ```
 
+### Leer valores de entorno: ENV
+
+```
+vol ENV      | volumen general
+reloj ENV    | estado de actividad del reloj en modo audio
+codname ENV  | nombre del código actual
+tinte ENV    | tinte de los píxeles
+```
+
 ### Ordenar las pistas
 
 Arrastrá el puntito o la etiqueta de una pista sobre otra, usá el menú **⋯** o **Shift + flechas** izquierda y derecha. En código, `0 MOV` la lleva al primer lugar y `POS` dice dónde está.
@@ -307,11 +317,18 @@ El ícono de la barra recarga la página. El panel **◐** se mueve arrastrando 
 ### Menús, carga remota y copias
 
 ```
-0 MENUG  0 MENUC                      // oculta los dos menús (con 1 vuelven)
-"https://.../pieza.pila" LOADCOD      // trae código, sin ejecutarlo
-"https://.../proyecto.json" LOADPRJ   // reemplaza pistas y código
-bombo bombo2 COPY                     // duplica la pista
+0 MENUG  0 MENUC                      | oculta los dos menús (con 1 vuelven)
+"https://.../pieza.pila" CODLOAD      | trae código, sin ejecutarlo
+"https://.../proyecto.json" PRJLOAD   | reemplaza pistas y código
+bombo bombo2 COPY                     | duplica la pista
 ```
+### Setear nombre de projecto y código: PRJNAME y CODNAME
+
+```
+tema-variante-1 PRJNAME
+automatizacio-2 CODNAME
+```
+
 
 ### Esperas: WAIT
 
@@ -320,6 +337,13 @@ bombo bombo2 COPY                     // duplica la pista
 ```
 
 `WAIT` pausa el código los milisegundos indicados, sin frenar el sonido ni la pantalla. El panel muestra el avance. Lo que sigue se aplica a la pista que estaba en foco al pausar. `PARAR` (o ■) cancela. Un `CADA` que está esperando no se vuelve a lanzar hasta terminar.
+
+### Saturador y compresor
+
+- `0.4 SAT` satura la pista (0 a 1): suma armónicos, de cálido a distorsionado.
+- El compresor general actúa sobre la mezcla entera y tiene dos controles en la barra, junto a VOL. `-24 CMPUMB` fija el umbral en dB (desde qué nivel comprime) y `4 CMPPRO` la proporción (cuánto reduce lo que lo supera; 1 no hace nada).
+
+El saturador arranca en 0 y el compresor en 1:1: así no cambian el sonido.
 
 ## Usar tus propios sonidos
 

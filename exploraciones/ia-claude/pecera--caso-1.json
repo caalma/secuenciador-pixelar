@@ -3,11 +3,37 @@
   "version": 2,
   "global": {
     "volumen": 0.6,
+    "compUmb": -24,
+    "compPro": 1,
     "sync": false,
+    "tema": {
+      "TONO": 220,
+      "SATURA": 15,
+      "FONDO": 5,
+      "TEXTO": 90,
+      "ACENTO": 222,
+      "ACENTOS": 100,
+      "ACENTOL": 74,
+      "TINTE": 0,
+      "ETONO": 0,
+      "ELUZ": 0,
+      "CTONO": 0,
+      "CLUZ": 0,
+      "HTONO": 0,
+      "HLUZ": 0,
+      "LETRAC": 13,
+      "LETRAUI": 100,
+      "REDONDO": 14,
+      "AIRE": 12
+    },
     "reloj": true,
     "rate": 0,
     "foco": 0,
     "zen": true,
+    "menus": {
+      "global": true,
+      "codigo": true
+    },
     "panel": {
       "modo": "dock",
       "visible": true,
@@ -72,9 +98,10 @@
       "q": 1,
       "delayTime": 0.25,
       "feedback": 0.3,
+      "delayMix": 0,
       "reverb": 0,
       "reverbTime": 2.5,
-      "delayMix": 0,
+      "sat": 0,
       "vistas": [
         "sonido"
       ],
@@ -117,9 +144,10 @@
       "q": 1,
       "delayTime": 0.25,
       "feedback": 0.3,
+      "delayMix": 0,
       "reverb": 0.23,
       "reverbTime": 5,
-      "delayMix": 0,
+      "sat": 0,
       "vistas": [
         "sonido"
       ],
@@ -162,9 +190,10 @@
       "q": 1,
       "delayTime": 0.25,
       "feedback": 0.3,
+      "delayMix": 0,
       "reverb": 0.02,
       "reverbTime": 2.5,
-      "delayMix": 0,
+      "sat": 0,
       "vistas": [
         "sonido"
       ],
@@ -207,9 +236,10 @@
       "q": 1,
       "delayTime": 0.25,
       "feedback": 0.3,
+      "delayMix": 0,
       "reverb": 0.36,
       "reverbTime": 1,
-      "delayMix": 0,
+      "sat": 0,
       "vistas": [
         "sonido"
       ],
@@ -252,9 +282,10 @@
       "q": 1,
       "delayTime": 0.25,
       "feedback": 0.3,
+      "delayMix": 0,
       "reverb": 0.54,
       "reverbTime": 1,
-      "delayMix": 0,
+      "sat": 0,
       "vistas": [
         "sonido"
       ],
@@ -297,14 +328,15 @@
       "q": 1,
       "delayTime": 0.25,
       "feedback": 0.3,
+      "delayMix": 0,
       "reverb": 0.58,
       "reverbTime": 2.5,
-      "delayMix": 0,
+      "sat": 0,
       "vistas": [
         "sonido"
       ],
       "zoomManual": true
     }
   ],
-  "codigo": "/* PECERA · el cuerpo es la grilla: su luz es su fuerza.\n   1) Alt+Enter en este bloque: las leyes. */\n: m \"mundo,datos,\" SWP , ;  : m@ m VAL ;  : m! m SWP PUT ;\n: yo 16 m@ ;  : otro 17 m@ ;  : hijo 18 m@ ;  : pop 23 m@ ;\n: vivo m@ 0 > ;\n: org \"o\" SWP , ;\n: de SWP org \",\" , SWP , ;\n: busca 0 15 AZAR DUP vivo NO [ DRP busca ] SI ;\n: libre 0 15 AZAR DUP vivo [ DRP libre ] SI ;\n: px DUP \"col\" de VAL SWP \"fil\" de VAL MUL 1 RES 0 SWP AZAR ;\n: celda SWP \"datos\" de \",\" , SWP , ;\n: azarcelda DUP px celda ;\n: gris+ SWP DUP VAL ROT SUM PUT ;\n: junta 22 m@ 1 > [ SUM 22 m@ 1 RES 22 m! junta ] SI ;\n: masa DUP \"col\" de VAL OVR \"fil\" de VAL MUL 22 m!  \"datos\" de VAL \",\" SPLIT junta ;\n: muere DUP vivo [ 0 OVR m!  pop 1 RES 23 m!  DUP org FOC DEL ] SI DRP ;\n: revisa DUP vivo [ DUP masa 250 < [ DUP muere ] SI ] SI DRP ;\n: sol yo azarcelda 0 220 pop 15 MUL RES AZAR gris+ ;\n: hambre yo azarcelda -120 0 AZAR gris+  yo azarcelda -120 0 AZAR gris+ ;\n: progenitor 0 1 AZAR [ yo ] [ otro ] SINO ;\n: gen DUP progenitor SWP de VAL SWP hijo SWP de SWP PUT ;\n: genes 22 m@ 0 > [ gen 22 m@ 1 RES 22 m! genes ] SI ;\n: ajusta DUP 2 < [ DRP 2 ] SI  DUP 8 > [ DRP 8 ] SI ;\n: tope DUP 1 < [ DRP 1 ] SI  DUP 4 > [ DRP 4 ] SI ;\n: forma yo \"col\" de VAL -1 1 AZAR SUM ajusta \"x\" , otro \"fil\" de VAL -1 1 AZAR SUM tope , ;\n: mu-tono hijo \"frec\" de DUP VAL \"0.5,0.667,0.75,0.889,1.125,1.333,1.5,2\" 0 7 AZAR ELEG MUL PUT ;\n: mu-tiempo hijo \"ciclo\" de \"0.4,0.8,1.2,1.6,2.4,3.2,4.8\" 0 6 AZAR ELEG PUT ;\n: mu-onda hijo \"onda\" de \"sine,triangle,square,sawtooth,pink,white\" 0 5 AZAR ELEG PUT ;\n: mu-eco hijo \"time\" de \"0.1,0.2,0.3,0.45,0.6\" 0 4 AZAR ELEG PUT  hijo \"fdbk\" de 0 60 AZAR 100 DIV PUT  hijo \"mix\" de 0 45 AZAR 100 DIV PUT ;\n: mu-filtro hijo \"filtro\" de \"off,lp,hp,bp\" 0 3 AZAR ELEG PUT  hijo \"cut\" de 200 4000 AZAR PUT  hijo \"q\" de 1 9 AZAR PUT ;\n: mu-gesto hijo \"atq\" de 0 60 AZAR 100 DIV PUT  hijo \"cai\" de 10 90 AZAR 100 DIV PUT  hijo \"glis\" de -5 5 AZAR PUT ;\n: mu-sala hijo \"sala\" de 0 70 AZAR 100 DIV PUT  hijo \"cola\" de \"1,2.5,5\" 0 2 AZAR ELEG PUT ;\n: mutar \"mu-tono,mu-tiempo,mu-onda,mu-eco,mu-filtro,mu-gesto,mu-sala\" 0 6 AZAR ELEG EJEC ;\n: ajustar-tono hijo \"frec\" de VAL 70 < [ hijo \"frec\" de 220 PUT ] SI  hijo \"frec\" de VAL 2000 > [ hijo \"frec\" de 440 PUT ] SI ;\n: parte 22 m@ 0 > [ yo azarcelda 0 PUT 22 m@ 1 RES 22 m! parte ] SI ;\n: alta 255 hijo m!  pop 1 SUM 23 m! ;\n: nace libre 18 m!  hijo org NVO  hijo org FOC  forma MAT\n  hijo \"datos\" de yo \"datos\" de VAL PUT\n  hijo azarcelda otro azarcelda VAL PUT\n  \"onda,frec,ciclo,atq,cai,glis,sala,cola,time,fdbk,mix,filtro,cut,q\" \",\" SPLIT 14 22 m! genes\n  mutar mutar ajustar-tono\n  hijo \"pan\" de -90 90 AZAR 100 DIV PUT  hijo \"amp\" de 0.2 PUT  24 ZOOM 1 PLAY  alta\n  yo px 22 m!  parte ;\n: morder otro masa 64 DIV 21 m!  yo masa 64 DIV 21 m@ > [ otro azarcelda DUP VAL yo azarcelda SWP gris+ 0 PUT ] SI ;\n: imitar \"frec,ciclo,onda,time,cut,glis\" 0 5 AZAR ELEG DUP yo SWP de SWP otro SWP de VAL PUT ;\n: cortejar pop 15 < [ yo masa 1000 > [ nace ] SI ] SI ;\n: nada ;\n: encuentro busca 17 m!  otro yo <> [ \"morder,morder,imitar,cortejar,cortejar\" 0 4 AZAR ELEG EJEC  otro revisa ] SI ;\n: turno pop 0 > [ busca 16 m!  sol hambre yo revisa  yo vivo [ pop 1 > [ encuentro ] SI ] SI ] SI ;\n: funda 18 m!  hijo org NVO  hijo org FOC  4x2 MAT  8 AZARS DATOS  hijo \"frec\" de 110 660 AZAR PUT\n  mu-tiempo mu-onda mu-gesto mu-sala  hijo \"amp\" de 0.2 PUT  24 ZOOM 1 PLAY  alta ;\n\"Las leyes del agua están escritas.\" DECIR\n\n/* 2) Génesis: Alt+Enter una vez. */\n// PARAR DELT 0 SYNC 1 RELOJ 0.6 VOL 1 ZEN\n// mundo NVO 24x1 MAT \"0\" DATOS 4.8 CICLO 1 MUTE 20 ZOOM\n// 0 funda  1 funda  2 funda  3 funda  4 funda\n\n/* 3) Saltear la sección 2 para continuar este mundo */\n1 TPLAY 1 ZEN\nmundo FOC 1 [ turno ] vida CADA 1 PLAY\n\"Cinco criaturas. Se alimentan de luz, se muerden, se copian y se buscan.\" DECIR\n\n"
+  "codigo": "|- PECERA · el cuerpo es la grilla: su luz es su fuerza.\n   1) Alt+Enter en este bloque: las leyes. -|\n: m \"mundo,datos,\" SWP , ;  : m@ m VAL ;  : m! m SWP PUT ;\n: yo 16 m@ ;  : otro 17 m@ ;  : hijo 18 m@ ;  : pop 23 m@ ;\n: vivo m@ 0 > ;\n: org \"o\" SWP , ;\n: de SWP org \",\" , SWP , ;\n: busca 0 15 AZAR DUP vivo NO [ DRP busca ] SI ;\n: libre 0 15 AZAR DUP vivo [ DRP libre ] SI ;\n: px DUP \"col\" de VAL SWP \"fil\" de VAL MUL 1 RES 0 SWP AZAR ;\n: celda SWP \"datos\" de \",\" , SWP , ;\n: azarcelda DUP px celda ;\n: gris+ SWP DUP VAL ROT SUM PUT ;\n: junta 22 m@ 1 > [ SUM 22 m@ 1 RES 22 m! junta ] SI ;\n: masa DUP \"col\" de VAL OVR \"fil\" de VAL MUL 22 m!  \"datos\" de VAL \",\" SPLIT junta ;\n: muere DUP vivo [ 0 OVR m!  pop 1 RES 23 m!  DUP org FOC DEL ] SI DRP ;\n: revisa DUP vivo [ DUP masa 250 < [ DUP muere ] SI ] SI DRP ;\n: sol yo azarcelda 0 220 pop 15 MUL RES AZAR gris+ ;\n: hambre yo azarcelda -120 0 AZAR gris+  yo azarcelda -120 0 AZAR gris+ ;\n: progenitor 0 1 AZAR [ yo ] [ otro ] SINO ;\n: gen DUP progenitor SWP de VAL SWP hijo SWP de SWP PUT ;\n: genes 22 m@ 0 > [ gen 22 m@ 1 RES 22 m! genes ] SI ;\n: ajusta DUP 2 < [ DRP 2 ] SI  DUP 8 > [ DRP 8 ] SI ;\n: tope DUP 1 < [ DRP 1 ] SI  DUP 4 > [ DRP 4 ] SI ;\n: forma yo \"col\" de VAL -1 1 AZAR SUM ajusta \"x\" , otro \"fil\" de VAL -1 1 AZAR SUM tope , ;\n: mu-tono hijo \"frec\" de DUP VAL \"0.5,0.667,0.75,0.889,1.125,1.333,1.5,2\" 0 7 AZAR ELEG MUL PUT ;\n: mu-tiempo hijo \"ciclo\" de \"0.4,0.8,1.2,1.6,2.4,3.2,4.8\" 0 6 AZAR ELEG PUT ;\n: mu-onda hijo \"onda\" de \"sine,triangle,square,sawtooth,pink,white\" 0 5 AZAR ELEG PUT ;\n: mu-eco hijo \"time\" de \"0.1,0.2,0.3,0.45,0.6\" 0 4 AZAR ELEG PUT  hijo \"fdbk\" de 0 60 AZAR 100 DIV PUT  hijo \"mix\" de 0 45 AZAR 100 DIV PUT ;\n: mu-filtro hijo \"filtro\" de \"off,lp,hp,bp\" 0 3 AZAR ELEG PUT  hijo \"cut\" de 200 4000 AZAR PUT  hijo \"q\" de 1 9 AZAR PUT ;\n: mu-gesto hijo \"atq\" de 0 60 AZAR 100 DIV PUT  hijo \"cai\" de 10 90 AZAR 100 DIV PUT  hijo \"glis\" de -5 5 AZAR PUT ;\n: mu-sala hijo \"sala\" de 0 70 AZAR 100 DIV PUT  hijo \"cola\" de \"1,2.5,5\" 0 2 AZAR ELEG PUT ;\n: mutar \"mu-tono,mu-tiempo,mu-onda,mu-eco,mu-filtro,mu-gesto,mu-sala\" 0 6 AZAR ELEG EJEC ;\n: ajustar-tono hijo \"frec\" de VAL 70 < [ hijo \"frec\" de 220 PUT ] SI  hijo \"frec\" de VAL 2000 > [ hijo \"frec\" de 440 PUT ] SI ;\n: parte 22 m@ 0 > [ yo azarcelda 0 PUT 22 m@ 1 RES 22 m! parte ] SI ;\n: alta 255 hijo m!  pop 1 SUM 23 m! ;\n: nace libre 18 m!  hijo org NVO  hijo org FOC  forma MAT\n  hijo \"datos\" de yo \"datos\" de VAL PUT\n  hijo azarcelda otro azarcelda VAL PUT\n  \"onda,frec,ciclo,atq,cai,glis,sala,cola,time,fdbk,mix,filtro,cut,q\" \",\" SPLIT 14 22 m! genes\n  mutar mutar ajustar-tono\n  hijo \"pan\" de -90 90 AZAR 100 DIV PUT  hijo \"amp\" de 0.2 PUT  24 ZOOM 1 PLAY  alta\n  yo px 22 m!  parte ;\n: morder otro masa 64 DIV 21 m!  yo masa 64 DIV 21 m@ > [ otro azarcelda DUP VAL yo azarcelda SWP gris+ 0 PUT ] SI ;\n: imitar \"frec,ciclo,onda,time,cut,glis\" 0 5 AZAR ELEG DUP yo SWP de SWP otro SWP de VAL PUT ;\n: cortejar pop 15 < [ yo masa 1000 > [ nace ] SI ] SI ;\n: nada ;\n: encuentro busca 17 m!  otro yo <> [ \"morder,morder,imitar,cortejar,cortejar\" 0 4 AZAR ELEG EJEC  otro revisa ] SI ;\n: turno pop 0 > [ busca 16 m!  sol hambre yo revisa  yo vivo [ pop 1 > [ encuentro ] SI ] SI ] SI ;\n: funda 18 m!  hijo org NVO  hijo org FOC  4x2 MAT  8 AZARS DATOS  hijo \"frec\" de 110 660 AZAR PUT\n  mu-tiempo mu-onda mu-gesto mu-sala  hijo \"amp\" de 0.2 PUT  24 ZOOM 1 PLAY  alta ;\n\"Las leyes del agua están escritas.\" DECIR\n\n|2) Génesis: Alt+Enter una vez.\n|-\nPARAR DELT 0 SYNC 1 RELOJ 0.6 VOL 1 ZEN\nmundo NVO 24x1 MAT \"0\" DATOS 4.8 CICLO 1 MUTE 20 ZOOM\n0 funda  1 funda  2 funda  3 funda  4 funda\n-|\n\n| 3) Saltear la sección 2 para continuar este mundo\n1 TPLAY 1 ZEN\nmundo FOC 1 [ turno ] vida CADA 1 PLAY\n\"Cinco criaturas. Se alimentan de luz, se muerden, se copian y se buscan.\" DECIR\n\n"
 }

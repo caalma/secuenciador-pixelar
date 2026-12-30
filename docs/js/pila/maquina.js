@@ -25,7 +25,7 @@ Maquina.prototype.bloque = function () {
   return q.b;
 };
 Maquina.prototype.tokenizar = function (codigo) {
-  return (String(codigo).match(/"[^"]*"|\/\*[\s\S]*?(?:\*\/|$)|\/\/[^\n]*|[\[\]]|[^\s"\[\]]+|"/g) || []).filter(t => !t.startsWith('//') && !t.startsWith('/*'));
+  return (String(codigo).match(/"[^"]*"|\|-[\s\S]*?(?:-\||$)|\|[^\n]*|[\[\]]|[^\s"\[\]]+|"/g) || []).filter(t => !t.startsWith('|'));
 };
 // ejecución pausable: un generador que entrega los milisegundos que pide cada WAIT
 Maquina.prototype.pasos = function* (tokens, nivel = 0) {

@@ -1,4 +1,5 @@
-/* CHAPA · lluvia sobre un techo, de la llovizna al chaparrón */
+| CHAPA · lluvia sobre un techo, de la llovizna al chaparrón
+
 : gota 0 15 AZAR  60 255 AZAR  PIX ;
 : seca 0 15 AZAR 0 PIX ;
 : afinada "81,84,86,88,91,93" 0 5 AZAR ELEG NOTA FREC ;

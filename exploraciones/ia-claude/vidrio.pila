@@ -1,4 +1,5 @@
-/* VIDRIO · ciclos de 7, 11 y 13 pasos que casi nunca coinciden */
+| VIDRIO · ciclos de 7, 11 y 13 pasos que casi nunca coinciden
+
 : voz-larga sine ONDA 100 FADE lp FILTRO 2500 CUT 1.2 TIME 0.55 FDBK 0.4 MIX ;
 PARAR DELT 1 SYNC 0.7 VOL
 "Empecemos despacio. Quiero que haya lugar entre las notas." DECIR

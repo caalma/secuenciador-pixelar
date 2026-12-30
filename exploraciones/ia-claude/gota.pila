@@ -1,4 +1,5 @@
-/* GOTA · una gota de agua bajo el microscopio. Un bloque por vez. */
+| GOTA · una gota de agua bajo el microscopio. Un bloque por vez.
+
 : azarpan -80 80 AZAR 100 DIV PAN ;
 : nace 0 48 AZAR 90 255 AZAR PIX ;
 : muere 0 48 AZAR 0 PIX ;
@@ -32,7 +33,7 @@ diatomea NVO 5x5 MAT "0,0,180,0,0,0,120,0,120,0,180,0,255,0,180,0,120,0,120,0,0,
 oso NVO 4x1 MAT "255,0,170,0" DATOS 3.2 CICLO brown ONDA 90 FREC 90 FADE 1.6 AMP 30 ZOOM 1 PLAY
 "Un tardígrado. Camina pesado, como si el mundo fuera suyo." DECIR
 
-/* división: la hija nace copiando a la madre. Podés cambiar hija por otro nombre y repetir. */
+| división: la hija nace copiando a la madre. Podés cambiar hija por otro nombre y repetir.
 hija NVO ameba,mat VAL MAT ameba,datos VAL DATOS 9.1 CICLO sine ONDA 100 FADE 0.45 AMP 22 ZOOM
 ameba,frec VAL 1.5 MUL FREC 0.4 PAN 1 [ late ] CADA 1 PLAY
 "Se parte en dos. ¿Cuál es la de antes?" DECIR

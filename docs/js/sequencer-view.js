@@ -301,8 +301,6 @@ SequencerView.prototype._buildDOM = function (state) {
     b.addEventListener('click', function () {
       var cl = self.element.classList;
       cl.toggle('v-' + t[0]);
-      // siempre queda al menos un grupo visible
-      if (!['v-sonido', 'v-fx', 'v-matriz'].some(function (x) { return cl.contains(x); })) cl.add('v-' + t[0]);
     });
     t[2].classList.add('p-' + t[0]);
     paneles.appendChild(t[2]);

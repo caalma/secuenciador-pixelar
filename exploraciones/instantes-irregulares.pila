@@ -1,8 +1,8 @@
-/* Instantes irregulares */
+| Instantes irregulares
 
 1 RELOJ  1 ZEN DELT  PARAR
 
-/* requiere servidor local de audios corriendo */
+| requiere servidor local de audios corriendo
 "http://localhost:8000/lluvia.ogg" SLURP
 "http://localhost:8000/regla.flac" SLURP
 

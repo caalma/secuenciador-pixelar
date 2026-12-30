@@ -3,6 +3,7 @@ document.addEventListener('DOMContentLoaded', function () {
   PanelCodigo.init();
   Zen.init();
   Tema.init();
+  Compresor.init();
   AyudaGeneral.init();
   Movil.init();
   Remoto.init();

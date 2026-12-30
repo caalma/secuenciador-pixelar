@@ -1,5 +1,6 @@
-/* CASA TORCIDA · a la manera de Leila Arab, imaginada. */
-/* Nota humana: se queda en las intenciones.  */
+| CASA TORCIDA · a la manera de Leila Arab, imaginada.
+| Nota humana: se queda en las intenciones.
+
 : cojea P 2 MOD 0 = [ 2.56 CICLO ] [ 1.92 CICLO ] SINO ;
 : cinta 988 1012 AZAR MUL 1000 DIV FREC ;
 : toca P 1 SUM ELEG DUP 0 > [ NOTA cinta ] [ DRP ] SINO cojea ;
@@ -28,7 +29,7 @@ voz NVO 8x1 MAT 8.96 CICLO square ONDA 64 NOTA FREC 100 FADE 0.12 AMP 0.4 PAN lp
 1 [ "64,67,66,0,71,69,0,0" P 1 SUM ELEG DUP 0 > [ NOTA cinta  -1 1 AZAR GLIS ] [ DRP ] SINO ] CADA 1 PLAY
 "Alguien tararea en el cuarto de al lado." DECIR
 
-/* la cinta se traba: repetí este bloque cuando quieras */
+| la cinta se traba: repetí este bloque cuando quieras
 caja-musica FOC 1 REV  polvo FOC -3 7 AZAR ROTAR  pulso FOC 0 PLAY  abrigo FOC 2500 CUT
 2 [ caja-musica FOC 0 REV  pulso FOC 1 PLAY  abrigo FOC 500 CUT ] LUEGO
 "¡Se trabó! Ya vuelve." DECIR

@@ -1,14 +1,14 @@
-/* Copia alterada */ 
+| Copia alterada
 
-"0 - Entorno seteado" DECIR 
+"0 - Entorno seteado" DECIR
 DELT PARAR 1 ZEN
-0 MENUG 0 MENUC /* ocultar menues */
+0 MENUG 0 MENUC | ocultar menues
 : esperar 1000 MUL WAIT ;
 
 1 esperar
 
 "1 - Pista originaria" DECIR
-1 NVO 3x4 MAT 0,111 DATOS 30 ZOOM 
+1 NVO 3x4 MAT 0,111 DATOS 30 ZOOM
 
 1 esperar
 
@@ -18,12 +18,12 @@ DELT PARAR 1 ZEN
 0.5 esperar
 
 "3 - Pista alterada" DECIR
-2 FOC // redundante, solo a fines didácticos 
-triangle ONDA 
+2 FOC  | redundante, solo a fines didácticos
+triangle ONDA
 frec VAL 2 MUL FREC
 4x3 MAT
 
 0.5 esperar
 
 "4 - Sonando !" DECIR
-0.4 VOL CERO 1 TPLAY 
+0.4 VOL CERO 1 TPLAY

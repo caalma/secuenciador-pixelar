@@ -1,4 +1,5 @@
-/* HORMIGAS · ritmo nervioso con una melodía tranquila encima */
+| HORMIGAS · ritmo nervioso con una melodía tranquila encima
+
 : compas 16x1 MAT 1.44 CICLO ;
 : redoble 0 3 AZAR 0 = [ 0.48 CICLO ] [ 1.44 CICLO ] SINO ;
 PARAR DELT 1 SYNC 0.7 VOL

@@ -1,4 +1,5 @@
-/* REFLEJO · después de escuchar a Pärt. Alt+Shift+Enter una vez, unos 4 minutos. */
+| REFLEJO · después de escuchar a Pärt. Alt+Shift+Enter una vez, unos 4 minutos.
+
 : escala "55,57,59,60,62,64,66,67,69,71,72,74,76,78,79,81,83" ;
 : grado "0,1,-1,0,2,1,0,-2,-1,0,3,1,2,0,-3,-1,0,4,2,1,0" SWP ELEG ;
 : nota 11 SUM escala SWP ELEG NOTA ;

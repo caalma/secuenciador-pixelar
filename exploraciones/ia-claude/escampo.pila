@@ -1,4 +1,5 @@
-/* ESCAMPÓ · un canon: la misma melodía entra tres veces */
+| ESCAMPÓ · un canon: la misma melodía entra tres veces
+
 : tema "69,72,76,74,72,71,69,64,65,69,72,71,69,68,69,0" SWP ELEG DUP 0 > [ NOTA FREC ] [ DRP ] SINO ;
 : voz 16x1 MAT 4.8 CICLO 70 FADE 0.45 TIME 0.3 FDBK 0.25 MIX 255 GRIS RELLENAR ;
 PARAR DELT 1 SYNC 0.7 VOL

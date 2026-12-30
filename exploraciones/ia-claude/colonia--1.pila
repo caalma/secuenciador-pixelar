@@ -1,8 +1,9 @@
-/* COLONIA · vida sonora. 1) Alt+Enter en este bloque: define las leyes. */
+| COLONIA · vida sonora. 1) Alt+Enter en este bloque: define las leyes.
+
 : m "mundo,datos," SWP , ;
 : m@ m VAL ;
 : m! m SWP PUT ;
-/* memoria: 0..23 energía · 24 yo · 25 otro · 26 cría · 27..30 padres */
+| memoria: 0..23 energía · 24 yo · 25 otro · 26 cría · 27..30 padres
 : yo 24 m@ ;  : otro 25 m@ ;  : cria 26 m@ ;
 : org "o" SWP , ;
 : de SWP org "," , SWP , ;
@@ -37,11 +38,11 @@
 : ondarnd sine,triangle,square,sawtooth,white,brown,pink 0 6 AZAR ELEG ONDA ;
 : amprnd 2 5 AZAR 10 DIV AMP ;
 : ciclornd 1 10 AZAR 5 DIV 1 5 AZAR SUM CICLO ;
-: glisrnd -5 5 AZAR GLIS ; 
+: glisrnd -5 5 AZAR GLIS ;
 : datosrnd 9 AZARS DATOS ;
-: fundar FOC frecrnd ondarnd datosrnd amprnd ciclornd glisrnd 150 ; 
+: fundar FOC frecrnd ondarnd datosrnd amprnd ciclornd glisrnd 150 ;
 
-/* 2) Génesis: Alt+Enter una sola vez y dejalo vivir. */
+| 2) Génesis: Alt+Enter una sola vez y dejalo vivir.
 PARAR DELT 0 SYNC 1 RELOJ 0.4 VOL 1 ZEN
 mundo NVO 31x1 MAT "0" DATOS 1 MUTE 6 CICLO 30 ZOOM
 0 cuna DRP
@@ -49,4 +50,4 @@ o0 fundar 0 m!  o1 fundar 1 m!  o2 fundar 2 m!  o3 fundar 3 m!
 mundo FOC 1 [ turno ] vida CADA 1 PLAY
 "Cuatro fundadores. Desde ahora no decido nada: ni yo sé quién va a quedar." DECIR
 
-/* Opcional, si se extinguen y querés otra era: evaluá el génesis de nuevo. */
+| Opcional, si se extinguen y querés otra era: evaluá el génesis de nuevo.

@@ -14,7 +14,7 @@ const PanelCodigo = {
       <button data-a="ayu" title="Ayuda">?</button><span></span>
       <button data-a="flot" title="Flotar">❐</button><button data-a="dock" title="Acoplar">◨</button>
       <button data-a="win" title="Ventana propia">↗</button><button data-a="x" title="Ocultar (Alt+E)">✕</button></header>
-      <main><textarea spellcheck="false" placeholder="1 FOC&#10;square ONDA  110 FREC&#10;4 [ 100 400 AZAR FREC ] CADA  1 PLAY"></textarea>
+      <main><textarea spellcheck="false" placeholder="1 NVO&#10;square ONDA  110 FREC&#10;4 [ 100 400 AZAR FREC ] CADA  1 PLAY"></textarea>
       <aside class="hidden"><input type="search" placeholder="Buscar palabra"><dl></dl></aside></main><pre></pre>`;
     document.body.append(caja);
     const area = this.area = caja.querySelector('textarea'), salida = caja.querySelector('pre');
@@ -107,8 +107,9 @@ const PanelCodigo = {
   // líneas contiguas no vacías alrededor del cursor
   bloque() {
     // las líneas dentro de /* */ no cortan el bloque
-    const tapado = this.area.value.replace(/"[^"]*"|\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$)/g,
-      t => t.startsWith('/*') ? t.split('\n').map(() => '\u0001').join('\n') : t);
+
+    const tapado = this.area.value.replace(/"[^"]*"|\|-[\s\S]*?(?:-\||$)|\|[^\n]*/g,
+      t => t.startsWith('|-') ? t.split('\n').map(() => '\u0001').join('\n') : t);
     const l = tapado.split('\n');
     let i = this.area.value.slice(0, this.area.selectionStart).split('\n').length - 1, a = i, b = i;
     if (!l[i].trim()) return '';
@@ -135,8 +136,9 @@ const PanelCodigo = {
     const a = v.lastIndexOf('\n', t.selectionStart - 1) + 1;
     let b = v.indexOf('\n', Math.max(t.selectionEnd - 1, a));
     if (b < 0) b = v.length;
-    const l = v.slice(a, b).split('\n'), quitar = l.every(x => /^\s*(\/\/|$)/.test(x));
-    t.setRangeText(l.map(x => quitar ? x.replace(/\/\/ ?/, '') : '// ' + x).join('\n'), a, b, 'select');
+
+    const l = v.slice(a, b).split('\n'), quitar = l.every(x => /^\s*(\|(?!-)|$)/.test(x));
+    t.setRangeText(l.map(x => quitar ? x.replace(/\|(?!-) ?/, '') : '| ' + x).join('\n'), a, b, 'select');
     this.guardar();
   },
 
@@ -178,11 +180,24 @@ const PanelCodigo = {
     this.guardar();
   },
 
+
   modo(m) {
     this.volver();
     this.caja.className = m + (this.ayuda.classList.contains('hidden') ? '' : ' con-ayuda');
     this.caja.style.cssText = '';
     document.body.classList.toggle('con-dock', m === 'dock');
+
+    // Resaltar el modo de composición actual.
+    for (const [modo, accion] of Object.entries({
+      flot: 'flot',
+      dock: 'dock',
+      ventana: 'win'
+    })) {
+      const boton = this.caja.querySelector(`[data-a="${accion}"]`);
+      const activo = m === modo;
+      boton.classList.toggle('active', activo);
+      boton.setAttribute('aria-pressed', String(activo));
+    }
   },
 
   alternar() {
@@ -207,6 +222,7 @@ const PanelCodigo = {
     Arrastrar.init(v.document);
     Tema.aplicar();
     Archivos.atajos(v.document);
+    App.atajoNueva(v.document);
     document.querySelectorAll('link[rel=stylesheet]').forEach(l => {
       const c = v.document.createElement('link');
       c.rel = 'stylesheet'; c.href = l.href;
