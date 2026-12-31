@@ -50,7 +50,7 @@ check_command "nc"  # netcat, para verificar puerto
 # ============== PRESENTACIÓN ==============
 clear
 echo "=================================================="
-echo "    SECUENCIADOR-SINTETIZADOR MATRICIAL"
+echo "    SECUENCIADOR PIXELAR                          "
 echo "=================================================="
 echo "Sirviendo: $DIR_TO_SERVE"
 echo "Puerto:    $PORT"

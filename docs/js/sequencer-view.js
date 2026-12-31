@@ -273,11 +273,15 @@ SequencerView.prototype._buildDOM = function (state) {
 
   matrixRow.appendChild(this.clearBtn);
   matrixRow.appendChild(this.fillBtn);
+
+  this.cabBtn = this._el('button', 'small-btn', 'Cabeza');
+  this.cabBtn.title = 'Mostrar u ocultar la cabeza lectora (CAB)';
+  matrixRow.appendChild(this.cabBtn);
   matrixButtonsGroup.appendChild(matrixRow);
 
   matrixControls.appendChild(dimsGroup);
-  this._grupo(matrixControls, 'matriz', state);
   matrixControls.appendChild(matrixButtonsGroup);
+  this._grupo(matrixControls, 'matriz', state);
 
   /* Sound controls */
 
@@ -427,6 +431,11 @@ SequencerView.prototype._bindEvents = function () {
     self.markDirty();
   });
 
+  this.cabBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    self.sequencer.setCabeza(!self.sequencer.cabeza);
+  });
+
   this.playPauseBtn.addEventListener('click', function (e) {
     e.stopPropagation();
     self.sequencer.togglePlay();
@@ -569,6 +578,8 @@ SequencerView.prototype.updateTransportUI = function () {
   this.reverseBtn.classList.toggle('active', seq.isReversed);
   this.muteBtn.classList.toggle('active', seq.mute);
   this.soloBtn.classList.toggle('active', seq.solo);
+  this.cabBtn.classList.toggle('active', seq.cabeza);
+  this.cabBtn.setAttribute('aria-pressed', String(seq.cabeza));
 };
 
 SequencerView.prototype.updateStepIndicator = function () {
@@ -610,8 +621,8 @@ SequencerView.prototype.render = function () {
   ctx.fillRect(0, 0, displayWidth, displayHeight);
 
   var playing = seq.isPlaying;
-  var activeIndex = seq.activeIndex;
-  var currentIndex = seq.currentIndex;
+  var activeIndex = seq.cabeza ? seq.activeIndex : -1;
+  var currentIndex = seq.cabeza ? seq.currentIndex : -1;
 
   for (var y = 0; y < h; y++) {
     for (var x = 0; x < w; x++) {

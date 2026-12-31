@@ -1,0 +1,45 @@
+| Especificaciones                                  min     max   default
+| -----------------------------------------------------------------------
+| TONO      Tono general                  Color      0      360   220
+| SATURA    Saturación                    Color      0      70    15
+| FONDO     Claridad del fondo            Color      2      96    5
+| TEXTO     Claridad del texto            Color      0      100   90
+| ACENTO    Tono del resaltado            Color      0      360   222
+| ACENTOS   Saturación del resaltado      Color      0      100   100
+| ACENTOL   Claridad del resaltado        Color      20     85    74
+| TINTE     Tinte de los píxeles          Color      0      100   0
+| ETONO     Grilla: giro de tono          Paneles    -180   180   0
+| ELUZ      Grilla: claridad              Paneles    -20    20    0
+| CTONO     Código: giro de tono          Paneles    -180   180   0
+| CLUZ      Código: claridad              Paneles    -20    20    0
+| HTONO     Ayuda: giro de tono           Paneles    -180   180   0
+| HLUZ      Ayuda: claridad               Paneles    -20    20    0
+| LETRAC    Letra del código (px)         Forma      9      28    13
+| LETRAUI   Tamaño de la interfaz (%)     Forma      75     160   100
+| REDONDO   Redondez                      Forma      0      24    14
+| AIRE      Separación de pistas          Forma      0      40    12
+
+: t-basico | grafito
+  |- Color   -| 220 TONO 15 SATURA 5 FONDO 90 TEXTO 222 ACENTO 100 ACENTOS 74 ACENTOL 0 TINTE
+  |- Paneles -| 0 ETONO 0 ELUZ 0 CTONO 0 CLUZ 0 HTONO 0 HLUZ
+  |- Forma   -| 13 LETRAC 100 LETRAUI 14 REDONDO 12 AIRE ;
+
+: t-bosque  140 TONO 25 SATURA 8 FONDO 90 ACENTO 65 ACENTOL 40 TINTE ;
+: t-brasa  18 TONO 30 SATURA 7 FONDO 28 ACENTO 62 ACENTOL 55 TINTE ;
+: t-fosforo 120 TONO 60 SATURA 3 FONDO 75 TEXTO 120 ACENTO 60 ACENTOL 100 TINTE 2 REDONDO ;
+: t-marea  195 TONO 45 SATURA 10 FONDO 170 ACENTO 60 ACENTOL 45 TINTE 22 REDONDO ;
+: t-noche  250 TONO 40 SATURA 6 FONDO 280 ACENTO 35 TINTE ;
+: t-papel  40 TONO 30 SATURA 92 FONDO 14 TEXTO 215 ACENTO 75 ACENTOS 42 ACENTOL ;
+
+:: tema | n --
+  t-basico
+  DUP 1 = [ t-bosque ] SI
+  DUP 2 = [ t-brasa ] SI
+  DUP 3 = [ t-fosforo ] SI
+  DUP 4 = [ t-marea ] SI
+  DUP 5 = [ t-noche ] SI
+  DUP 6 = [ t-papel ] [ DRP ] SINO
+;
+
+| automatizar esto
+"temas disponibles: basico noche bosque" DECIR

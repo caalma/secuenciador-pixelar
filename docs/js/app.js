@@ -137,6 +137,7 @@ var App = {
 
     if (state) {
       sequencer.isReversed = !!state.isReversed;
+      sequencer.cabeza = state.cabeza !== false;
       sequencer.currentIndex = clamp(state.currentIndex || 0, 0, sequencer.getTotal() - 1);
       sequencer.mute = !!state.mute;
       sequencer.solo = !!state.solo;

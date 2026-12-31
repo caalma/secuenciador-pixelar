@@ -79,7 +79,7 @@ var Recorder = {
             })
             .then(function (buffer) {
                 var wavBlob = encodeWav(buffer);
-                downloadBlob(wavBlob, this.filename);
+                downloadBlob(wavBlob, Recorder.filename);
             })
             .catch(function (err) {
                 console.error(err);

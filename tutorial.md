@@ -85,6 +85,8 @@ Un **bloque** son líneas seguidas, sin líneas vacías en el medio. Así podés
 | Alt+Shift+Enter | Ejecuta todo                           |
 | Alt+G           | Escribe el código de la pista elegida  |
 | Alt+E           | Muestra u oculta el panel              |
+| Alt+P           | Lleva el cursor al código (abre el panel si hace falta) |
+| Alt+H           | Abre la ayuda en su buscador; otra vez, la cierra y vuelve al código |
 | Ctrl+/          | Activa o desactiva líneas              |
 
 **Atajos de las pistas** (fuera del panel de código, salvo los de compactar):
@@ -147,6 +149,10 @@ Con **ZenMode**, **Alt+Z** o `1 ZEN` desaparecen el título y la barra, y quedan
 | `1 ROTAR`                           | Corre el dibujo un lugar                                                        |
 | `16 AZARS DATOS`                    | Dibujo al azar                                                                  |
 | `40 ZOOM`, `0 CTRL`                 | Agranda los puntos, esconde controles                                           |
+| `0 CAB`                             | Oculta la cabeza lectora (útil en matrices usadas como memoria); `1 CAB` la muestra |
+| `"toma-1" RECNAME`               | Nombre del archivo WAV que graba REC                                            |
+| `LC`                                | Borra todo el código del panel (Ctrl+Z lo recupera)                             |
+| `GETT`                              | Inserta palabras definidas, ajustes globales y todas las pistas                 |
 | `DEL`                               | Borra la secuencia                                                              |
 
 Para todo el proyecto: `0.7 VOL`, `1 TPLAY` (todas), `CERO` (alinear), `1 REC` y `0 REC` (grabar y detener), `DELT` (borra todas las pistas).
@@ -290,7 +296,7 @@ El `.json` exportado incluye las pistas, los ajustes generales y el código. Los
 
 - `ATQ` y `CAI` fijan cuánto tarda en aparecer y en apagarse cada punto, como parte del paso (`0.5 ATQ`). Con `-1` manda `FADE`.
 - `SALA` (0 a 1) suma reverberación y `4 COLA` hace que la de esa pista dure 4 segundos.
-- La casilla **AUDIO**, o `1 RELOJ`, usa el reloj de audio: las pistas no se corren entre sí. `0 RELOJ` vuelve al modo clásico.
+- La casilla **RELOJ**, o `1 RELOJ`, usa el reloj de audio: las pistas no se corren entre sí. `0 RELOJ` vuelve al modo clásico.
 - Cada `CADA` puede llevar nombre: `4 [ 1 ROTAR ] gira CADA`. `gira NOCADA` quita ese y `NOCADAT` todos los de la pista.
 - `"url" SLURP` carga un audio desde la red; `"url.json" SLURPLIST` carga una lista entera y `metal 3 BANCO ONDA` elige uno por banco; `nombre CLEAR` lo borra y `CLEART` los borra todos.
 - Operadores de bits: `AND OR XOR NAND NOT SHL SHR`.
@@ -370,3 +376,35 @@ El proyecto exportado guarda el nombre del audio, no el sonido: hay que cargarlo
 4. Armá una canción en cuatro bloques y grabala con `1 REC`.
 
 No se puede romper nada: probá, escuchá y cambiá.
+
+## Textos y salida anticipada
+
+```
+"do" "do" T=     | 1: los textos son iguales (distingue mayúsculas)
+"grafito" T#     | 7: cantidad de caracteres
+: ver  DUP 0 = [ DRP . ] SI  DECIR ;
+```
+
+`.` sale de la palabra en curso, aunque esté dentro de varios bloques, y sigue la palabra que la llamó. No ejecuta nada de lo que quedaba. En un `CADA` termina ese turno, y en el código suelto termina la ejecución. No limpia la pila: sacá antes lo que sobre.
+
+## Librerías
+
+Una librería es un archivo `.pila` dentro de `docs/lib/` con palabras para usar en varios proyectos.
+
+```
+"estructura" LIB      | carga docs/lib/estructura.pila
+RESET
+```
+
+- `docs/lib/inicio.pila` se carga sola al abrir la aplicación. Ahí se listan las librerías de uso permanente.
+- Necesita servidor (`activar.sh` o la versión publicada). Abriendo `index.html` directamente, `LIB` avisa que no está disponible.
+- Cada librería se carga una sola vez, aunque varias la pidan. Después de editarla, usá `LIBRESET` y volvé a cargarla.
+- Si tiene un error, avisa cuál y no deja definiciones a medias. Lo que ya haya hecho sobre las pistas no se deshace.
+- `::` define una palabra pública; `:` una privada, visible solo dentro de esa librería.
+- Toda palabra definida con `::` (en una librería o en una pieza) aparece en la ayuda del panel: un grupo por librería y "Propias" para las demás. El comentario en la línea del nombre es su descripción: `:: RESET | deja todo en cero`.
+- `LIBLS` inserta las librerías cargadas como `"inicio,estructura"`.
+- `"estructura" LIBINC` inserta el contenido de la librería en el código, sin ejecutarlo.
+- `LIBRESET` olvida todas las librerías y sus palabras (avisa si un `CADA` las usa). Sirve para volver a cargar una que editaste.
+- Los nombres privados no se ven desde un texto ejecutado con `EJEC`: una variable que se reescribe así debe ser pública. Tampoco conviene usar el mismo nombre para una palabra privada y una pista.
+- `GETT` anota qué librerías estaban cargadas en lugar de volcar su contenido.
+- Al escribir en el panel, el registro sugiere las palabras que empiezan igual.

@@ -5,6 +5,7 @@ function Sequencer(grid) {
 
   this.isPlaying = false;
   this.isReversed = false;
+  this.cabeza = true;
   this.currentIndex = 0;
   this.stepDuration = 100;
   this.timeout = null;
@@ -260,6 +261,14 @@ Sequencer.prototype.alignToZero = function () {
   }
 };
 
+Sequencer.prototype.setCabeza = function (value) {
+  this.cabeza = !!value;
+  if (this.view) {
+    this.view.updateTransportUI();
+    this.view.markDirty();
+  }
+};
+
 Sequencer.prototype.setMute = function (value) {
   this.mute = !!value;
 
@@ -292,6 +301,7 @@ Sequencer.prototype.getState = function () {
     height: this.grid.height,
     pixelData: this.grid.toJSON(),
     isReversed: this.isReversed,
+    cabeza: this.cabeza,
     currentIndex: this.currentIndex,
     mute: this.mute,
     solo: this.solo,

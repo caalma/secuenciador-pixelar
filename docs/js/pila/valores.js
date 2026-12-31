@@ -19,12 +19,14 @@
         mute: s => +s.mute,
         solo: s => +s.solo,
         ctrl: s => +s.view.abierta(),
+        cab: s => +s.cabeza,
         id: s => s.id,
         mov: s => App.sequencers.indexOf(s),
         p: s => s.isPlaying && s.activeIndex >= 0 ? s.activeIndex : s.currentIndex
     };
 
     const ENVIRONMENT = {
+        recname: s => Recorder.filename,
         rec: s =>  Recorder.recording ? 1 : 0,
         rate: s => document.getElementById('rec-rate').value,
         vol: s => App.globalVolSlider.value,
@@ -79,7 +81,11 @@
     vm.usar({
         nombre: 'valores',
         palabras: {
-            ENV: m => { m.push(ENVIRONMENT[m.pop()]()); },
+            ENV: m => {
+                const k = String(m.pop()), f = ENVIRONMENT[k];
+                if (!f) throw new Error('valor de entorno desconocido: ' + k);
+                m.push(f());
+            },
             VAL: m => {
                 const { pista, param, indice } = ruta(m.pop());
                 m.push(typeof param === 'string' ? EXTRAS[param](pista, indice) : leerParam(pista.view, param));

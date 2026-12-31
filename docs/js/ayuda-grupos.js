@@ -1,19 +1,31 @@
 // Orden de la ayuda del panel. Una palabra nueva que no figure acá aparece en "Otras".
 const GRUPOS_AYUDA = {
   'Pistas': 'NVO COPY FOC ID DEL DELT MOV POS',
-  'Reproducción y reloj': 'PLAY STOP REV MUTE SOLO TPLAY CERO SYNC RELOJ REC RATE',
+  'Reproducción y reloj': 'PLAY STOP REV MUTE SOLO TPLAY CERO SYNC RELOJ REC RATE RECNAME',
   'Sonido': 'ONDA FREC NOTA GLIS CICLO FADE ATQ CAI AMP PAN INI VOL',
   'Efectos': 'SAT CMPUMB CMPPRO FILTRO CUT Q TIME FDBK MIX SALA COLA',
   'Matriz': 'MAT COL FIL DATOS PIX LIMPIAR RELLENAR ROTAR AZARS GRIS PINCEL ZOOM',
   'Audios': 'CARGAR SLURP SLURPLIST BANCO AUDIOS CLEAR CLEART',
   'Bucles y tiempo': 'WAIT CADA NOCADA NOCADAT PARAR N P LUEGO HACIA',
-  'Condiciones y lógica': 'SI SINO = Y O NO',
+  'Condiciones y lógica': 'SI SINO . = T= T# Y O NO',
   'Números y bits': 'SUM RES MUL DIV MOD AZAR AND OR XOR NAND NOT SHL SHR',
   'Pila, textos y datos': 'DUP DRP SWP ROT OVR , SPLIT ELEG EJEC ENV VAL PUT DECIR :',
   'Apariencia': 'TEMA APARIENCIA TONO SATURA FONDO TEXTO ACENTO ACENTOS ACENTOL TINTE ETONO ELUZ CTONO CLUZ HTONO HLUZ LETRAC LETRAUI REDONDO AIRE',
-  'Interfaz': 'MENUG MENUC PRJNAME CODNAME CODLOAD PRJLOAD CTRL TCTRL ZEN GET GETT AYU LC',
+  'Interfaz': 'MENUG MENUC PRJNAME CODNAME LIB LIBLS LIBINC LIBRESET :: CODLOAD PRJLOAD CTRL TCTRL CAB ZEN GET GETT AYU LC',
   'Sintaxis y teclas': '| |--| [] "..." Teclas Panel'
 };
+
+// la ayuda del sistema más las palabras "::", un grupo por librería y "Propias"
+function ayudaCompleta(alfabetico) {
+  const grupos = new Map();
+  for (const [nombre, d] of vm.docs) {
+    if (!grupos.has(d.grupo)) grupos.set(d.grupo, []);
+    grupos.get(d.grupo).push([nombre, d.texto]);
+  }
+  const sistema = agruparAyuda(vm.ayuda, alfabetico);
+  if (!alfabetico) return [...grupos, ...sistema];
+  return [['', [...sistema[0][1], ...[...grupos.values()].flat()].sort((a, b) => a[0].localeCompare(b[0]))]];
+}
 
 // devuelve [título, [[palabra, explicación]]] por grupo, o un solo grupo alfabético
 function agruparAyuda(ayuda, alfabetico) {

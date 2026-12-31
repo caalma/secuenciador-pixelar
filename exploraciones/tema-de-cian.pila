@@ -1,7 +1,8 @@
 | Tema de Cian
-|   Basado en composición de Marquician, 2026.
+| Basado en composición de Marquician, 2026.
 
 PARAR DELT  1 RELOJ  0.78 VOL  1 ZEN
+codname ENV  RECNAME  1 REC
 
 | 1) FONDO: Eb4 sostenido, suavizado y colocado ligeramente atrás.
 
@@ -36,7 +37,7 @@ lp FILTRO 5200 CUT 0.8 Q
   "-0.07,0.04,0.08,0,-0.04,-0.08" P 1 SUM 6 MOD ELEG PAN
 ] paneo CADA
 
-/* Brillo ligeramente distinto según la nota que sigue. */
+|- Brillo ligeramente distinto según la nota que sigue. -|
 1 [
   "4900,5300,5700,6100,5300,5700" P 1 SUM 6 MOD ELEG CUT
 ] brillo CADA
@@ -132,4 +133,4 @@ hp FILTRO 42 CUT 0.8 Q
 
 percusion-cian FOC
 11.89 [ 1 PLAY ] LUEGO
-33.83 [ 0 PLAY  0 ZEN ] LUEGO
+33.83 [ 0 PLAY  0 ZEN  0 REC ] LUEGO

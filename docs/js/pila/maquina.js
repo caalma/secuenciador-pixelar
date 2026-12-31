@@ -2,7 +2,27 @@
 // Separador: espacios/saltos de línea. "texto" = dato literal. // comentario.
 // Ampliar: vm.usar({ nombre, palabras:{NOM(vm){}}, ayuda:{NOM:'...'} })
 // o desde el código:  : NOM ... ;
-function Maquina() { this.pila = []; this.palabras = new Map(); this.ayuda = new Map(); this.usuario = new Map(); }
+function Maquina() { this.pila = []; this.palabras = new Map(); this.ayuda = new Map(); this.usuario = new Map(); this.avisadas = new Set();
+  this.notas = new Map(); this.docs = new Map(); this.grupo = ''; }
+// el comentario que acompaña en la misma línea a ":: NOMBRE" es su ayuda
+Maquina.prototype.anotar = function (codigo) {
+  const texto = String(codigo);
+  const partes = [...texto.matchAll(/"[^"]*"|\|-[\s\S]*?(?:-\||$)|\|[^\n]*|[\[\]]|[^\s"\[\]]+|"/g)];
+  partes.forEach((p, i) => {
+    const nombre = partes[i + 1];
+    if (p[0] !== '::' || !nombre) return;
+    let nota = '';
+    for (const q of partes.slice(i + 2)) {
+      if (texto.slice(nombre.index, q.index).includes('\n')) break;
+      if (q[0].startsWith('|')) { nota = q[0].replace(/^\|-?|-\|$/g, '').trim(); break; }
+    }
+    this.notas.set(nombre[0], nota);
+  });
+};
+Maquina.prototype.documentar = function (nombre) {
+  this.docs.set(nombre, { grupo: this.grupo || 'Propias', texto: this.notas.get(nombre) || '' });
+  this.alDocumentar?.();
+};
 Maquina.prototype.usar = function (m) {
   for (const n in m.palabras) this.palabras.set(n, m.palabras[n]);
   for (const n in m.ayuda || {}) this.ayuda.set(n, m.ayuda[n]);
@@ -43,27 +63,49 @@ Maquina.prototype.pasos = function* (tokens, nivel = 0) {
       i = j; continue;
     }
     if (t === ']') throw new Error('sobra ]');
-    if (t === ':') {
+    if (t === ':' || t === '::') {
       const fin = tokens.indexOf(';', i), nombre = tokens[i + 1];
       if (fin < i + 2) throw new Error('definición incompleta, se espera  : NOMBRE ... ;');
       this.usuario.set(nombre, tokens.slice(i + 2, fin));
+      if (t === '::') this.documentar(nombre);
       i = fin; continue;
     }
+    if (t === '.') throw { salir: true };       // sale de la palabra en curso
     try {
-      if (this.usuario.has(t)) yield* this.pasos(this.usuario.get(t), nivel + 1);
+      if (this.usuario.has(t)) yield* this.tarea(this.usuario.get(t), nivel + 1);
       else if (this.palabras.has(t)) {
         // una palabra que ejecuta código o espera devuelve un generador
         const r = this.palabras.get(t)(this);
         if (r && typeof r.next === 'function') yield* r;
-      } else this.push(t);
-    } catch (e) { throw e.marcado ? e : Object.assign(new Error(t + ': ' + e.message), { marcado: true }); }
+      } else {
+        this.push(t);
+        this.avisar(t);
+      }
+    } catch (e) { throw e.marcado || e.salir ? e : Object.assign(new Error(t + ': ' + e.message), { marcado: true }); }
   }
 };
+// pasos que terminan sin error al encontrar "." (una palabra, un CADA, el código entero)
+Maquina.prototype.tarea = function* (tokens, nivel = 0) {
+  try { yield* this.pasos(tokens, nivel); }
+  catch (e) { if (!e.salir) throw e; }
+};
+// algo en MAYÚSCULAS que no es palabra suele ser un error de tipeo: se avisa una vez
+Maquina.prototype.avisar = function (t) {
+  if (!/^[A-ZÁÉÍÓÚÑ_]{2,}[0-9]*$/.test(t) || this.avisadas.has(t)) return;
+  this.avisadas.add(t);
+  this.aviso('⚠ ' + t + ': no es una palabra conocida (queda como texto)');
+};
+// durante una ejecución los mensajes se juntan, para que el "ok" final no los tape
+Maquina.prototype.aviso = function (t) {
+  if (this.mensajes) this.mensajes.push(t); else this.decir?.(t);
+};
 Maquina.prototype.eval = function (codigo) {
+  this.avisadas.clear();
+  this.anotar(codigo);
   this.pila = [];
   this.pendiente = false;
   try {
-    const tarea = this.pasos(this.tokenizar(codigo)), r = tarea.next();
+    const tarea = this.tarea(this.tokenizar(codigo)), r = tarea.next();
     if (!r.done) { this.pendiente = true; Esperas.agendar(tarea, r.value); }
     return null;
   } catch (e) { return e.message; }

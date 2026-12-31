@@ -22,8 +22,8 @@ const Resaltado = {
     clase(t, anterior, propias) {
     if (t.startsWith('|')) return 'com';
     if (t[0] === '"') return 'str';
-    if (anterior === ':') return 'def';
-    if ('[]:;'.includes(t)) return 'sig';
+    if (anterior === ':' || anterior === '::') return 'def';
+    if ('[]:;'.includes(t) || t === '::' || t === '.') return 'sig';
     if (propias.has(t) || vm.usuario.has(t)) return 'def';
     if (vm.palabras.has(t)) return 'pal';
     if (/^-?\d*[._]?\d+$|^\d+x\d+$|^~[0-9a-f]+$/i.test(t)) return 'num';
@@ -32,7 +32,7 @@ const Resaltado = {
 
   html(codigo) {
     const partes = codigo.split(this.RE);   // pares: hueco · impares: token
-    const propias = new Set(partes.filter((t, i) => i % 2 && i > 1 && partes[i - 2] === ':'));
+    const propias = new Set(partes.filter((t, i) => i % 2 && i > 1 && (partes[i - 2] === ':' || partes[i - 2] === '::')));
     const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
     let anterior = '';
     return partes.map((t, i) => {

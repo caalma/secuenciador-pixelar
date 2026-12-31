@@ -25,8 +25,27 @@ for (const [n, [sl, , rango]] of Object.entries(SLIDERS)) {
 }
 vm.usar(sliders);
 
-//const texto = v => /[\s"]/.test(v) ? '"' + v.replace(/"/g, '') + '"' : v;
-const texto = v => JSON.stringify(String(v));
+// el intérprete no entiende escapes: las comillas internas se quitan
+const texto = v => '"' + String(v).replace(/"/g, '') + '"';
+
+// estado completo: palabras definidas, ajustes globales y pistas
+function codigoCompleto() {
+  // las de librerías no se vuelcan: alcanza con volver a pedirlas
+  const libs = [...vm.libs.keys()].map(n => texto(n) + ' LIB');
+  const definidas = [...vm.usuario].filter(([n, t]) => vm.deLib.get(n) !== t)
+    .map(([nombre, t]) => {
+      const d = vm.docs.get(nombre);
+      return d?.grupo === 'Propias'
+        ? [':: ' + nombre + (d.texto ? ' | ' + d.texto : ''), ' ' + [...t, ';'].join(' ')].join('\n')
+        : [':', nombre, ...t, ';'].join(' ');
+    });
+  const globales = [
+    `${App.globalVolSlider.value} VOL  ${Compresor.umbral} CMPUMB  ${Compresor.proporcion} CMPPRO`,
+    `${+App.autoSync} SYNC  ${+Reloj.audio} RELOJ  ${document.getElementById('rec-rate').value} RATE  ${texto(Recorder.filename)} RECNAME`,
+    Object.entries(Tema.valores).map(([k, v]) => `${v} ${k}`).join('  ')
+  ];
+  return [...libs, ...definidas, ...globales, ...App.sequencers.map(codigoDe)].filter(Boolean).join('\n');
+}
 
 function codigoDe(s) {
   const e = s.getState(), n = v => Math.round(v * 1000) / 1000;
@@ -39,7 +58,7 @@ function codigoDe(s) {
     linea('matriz'),
     linea('sonido'),
     linea('fx'),
-    `${+e.isReversed} REV  ${+e.mute} MUTE  ${+e.solo} SOLO  ${+!e.ctrlHidden} CTRL  ${+s.isPlaying} PLAY`
+    `${+e.isReversed} REV  ${+e.mute} MUTE  ${+e.solo} SOLO  ${+!e.ctrlHidden} CTRL  ${+e.cabeza} CAB  ${+s.isPlaying} PLAY`
   ].concat([...(s.cadas || [])].map(([k, c]) => `${c.n} [ ${c.b.join(' ')} ] ${k} CADA`)).join('  ');
 }
 
@@ -113,8 +132,9 @@ vm.usar({
     SOLO: m => foco().setSolo(bool(m)),
     CTRL: m => { const v = bool(m), w = foco().view; if (w.abierta() !== v) w.toggleControls(); },
     TCTRL: () => foco().view.toggleControls(),
+    CAB: m => foco().setCabeza(bool(m)),
     GET: () => { vm.insertar.push(codigoDe(foco())); },
-    GETT: () => { vm.insertar.push(App.sequencers.map(codigoDe).join('\n')); }
+    GETT: () => { vm.insertar.push(codigoCompleto()); }
   },
   ayuda: {
     FOC: 'id →  enfoca la pista', NVO: 'id →  crea la pista (o la enfoca si ya existe)',
@@ -127,7 +147,8 @@ vm.usar({
     CARGAR: 'elige audios del disco (también botón Audio)', AUDIOS: 'lista los audios cargados', FILTRO: 'off|lp|hp|bp →',
     PLAY: '1|0 →', STOP: 'detiene', REV: '1|0 →  1 recorre la grilla al revés (del último píxel al primero)', MUTE: '1|0 →', SOLO: '1|0 →',
     CTRL: '1|0 →  muestra/oculta controles', TCTRL: 'conmuta controles',
-    GET: 'inserta el código de la pista enfocada', GETT: 'inserta el de todas'
+    CAB: '1|0 →  muestra/oculta la cabeza lectora',
+    GET: 'inserta el código de la pista enfocada', GETT: 'inserta todo: palabras definidas, ajustes globales y pistas'
   }
 });
 
@@ -174,6 +195,8 @@ vm.usar({
     MOD: m => { const b = m.num(), a = m.num(); m.push(a % b); },
     Y: comparar((a, b) => a && b), O: comparar((a, b) => a || b),
     NO: m => m.push(+!m.num()),
+    'T=': m => { const b = String(m.pop()), a = String(m.pop()); m.push(a === b ? 1 : 0); },
+    'T#': m => { m.push([...String(m.pop())].length); },
     SI: m => { const b = m.bloque(); if (bool(m)) return m.pasos(b, 1); },
     SINO: m => { const no = m.bloque(), si = m.bloque(); return m.pasos(bool(m) ? si : no, 1); },
     // n [ ... ] nombre CADA   (sin nombre usa "cada")
@@ -240,7 +263,9 @@ vm.usar({
   },
   ayuda: {
     P: '→ n  paso actual de la pista (desde 0)',
-    '=': 'a b → 1|0   también <> < > <= >=', MOD: 'a b → resto', Y: 'a b → 1|0', O: 'a b → 1|0', NO: 'a → 1|0',
+    '=': 'a b → 1|0   también <> < > <= >=',
+    'T=': '"a" "b" →  1 si los textos son iguales, 0 si no', 'T#': '"texto" →  cantidad de caracteres',
+    '.': 'sale de la palabra en curso (en un CADA, termina ese turno)', MOD: 'a b → resto', Y: 'a b → 1|0', O: 'a b → 1|0', NO: 'a → 1|0',
     SI: 'cond [ ... ] →', SINO: 'cond [ si ] [ no ] →',
     CADA: 'n [ ... ] nombre →  repite cada n pasos (varios por pista, uno por nombre)',
     NOCADA: 'nombre →  quita ese CADA', NOCADAT: 'quita todos los CADA de la pista', PARAR: 'quita repeticiones, rampas y esperas',
@@ -249,7 +274,7 @@ vm.usar({
     NOTA: 'midi → Hz   (69 = La 440)', DECIR: '"texto" →  lo muestra en el registro',
     RATE: 'Hz →  del WAV grabado: 0 (original) 8000 11025 22050 32000 44100 48000 96000',
     '|': 'comentario hasta fin de línea', '|- -|': 'comentario de bloque (Ctrl+/ comenta líneas)',
-    '[ ]': 'bloque de código para SI, CADA, LUEGO', '"..."': 'texto literal',
+    '[ ]': 'bloque de código para CADA, LUEGO, HACIA, SI, SINO', '"..."': 'texto literal',
     Teclas: 'Alt+Enter bloque · Alt+Shift+Enter todo · Alt+G traer · Alt+E ocultar panel · Alt+Z zen · números y letras sobre la pista: ver ? de la barra · arrastrar audios, .json o .pila · Alt+C compactar pista (con Shift: todas) · Ctrl+/ comentar · Ctrl+S guardar código · Ctrl+Shift+E exportar · Ctrl+Shift+I importar · Insert sobrescribir · Emacs: Ctrl+A E M K · Ctrl+F buscar',
     Panel: 'se acopla (arrastrar su borde), flota o sale a ventana propia'
   }
@@ -267,7 +292,7 @@ function ejecutar(s, b, vuelta, c) {
   vm.pila = []; vm.objetivo = s; vm.vuelta = vuelta; vm.insertar = [];
   const fallo = e => { quitarCada(s); vm.decir('✗ pista ' + s.id + ': ' + e.message); };
   try {
-    const tarea = vm.pasos(b), r = tarea.next();
+    const tarea = vm.tarea(b), r = tarea.next();
     if (!r.done) {
       if (c) c.ocupado = true;
       Esperas.agendar(tarea, r.value, fallo, () => { if (c) c.ocupado = false; });

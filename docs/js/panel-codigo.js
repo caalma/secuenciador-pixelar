@@ -23,6 +23,7 @@ const PanelCodigo = {
     this.pintar();
     Editor.init(area);
     area.addEventListener('input', () => this.guardar());
+    area.addEventListener('input', () => this.sugerir(area, salida));
     vm.decir = t => { salida.textContent = t; };
     vm.insertar = [];
     caja.addEventListener('click', e => this.accion(e.target.closest('button')?.dataset.a));
@@ -37,8 +38,10 @@ const PanelCodigo = {
     document.addEventListener('keydown', e => {
       if (e.altKey && e.code === 'KeyE') { e.preventDefault(); this.alternar(); }
     });
+    this.atajos(document);
+    caja.querySelector('[data-a=ayu]').title = 'Ayuda (Alt+H)';
     const btn = document.createElement('button');
-    btn.textContent = 'PilaCode'; btn.title = 'Alt+E';
+    btn.textContent = 'PilaCode'; btn.title = 'Alt+E · Alt+P para escribir';
     btn.onclick = () => this.alternar();
     document.getElementById('sitio-codigo').replaceWith(btn);
     // los botones de la barra quedan resaltados mientras su panel está a la vista
@@ -60,7 +63,7 @@ const PanelCodigo = {
     const listar = () => {
       const q = filtro.value.toLowerCase();
       dl.textContent = '';
-      for (const [titulo, entradas] of agruparAyuda(vm.ayuda, orden.value === 'az')) {
+      for (const [titulo, entradas] of ayudaCompleta(orden.value === 'az')) {
         const vistas = entradas.filter(([n, t]) => (n + ' ' + t + ' ' + titulo).toLowerCase().includes(q));
         if (!vistas.length) continue;
         if (titulo) {
@@ -79,6 +82,13 @@ const PanelCodigo = {
     orden.addEventListener('change', listar);
     filtro.addEventListener('input', listar);
     listar();
+    // se rehace cuando aparecen o se quitan palabras documentadas
+    let pendiente = false;
+    vm.alDocumentar = () => {
+      if (pendiente) return;
+      pendiente = true;
+      setTimeout(() => { pendiente = false; listar(); });
+    };
     this.redimensionable();
     let ajuste = true;
     try { ajuste = localStorage.getItem('pixelar.ajuste') !== '0'; } catch {}
@@ -93,6 +103,23 @@ const PanelCodigo = {
     boton.setAttribute('aria-pressed', si);
     try { localStorage.setItem('pixelar.ajuste', si ? '1' : '0'); } catch {}
     this.pintar();
+  },
+
+  // Alt+H ayuda · Alt+P foco en el código. En captura: también desde el propio código
+  atajos(doc) {
+    doc.addEventListener('keydown', e => {
+      if (!e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || (e.code !== 'KeyH' && e.code !== 'KeyP')) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.repeat) return;
+      const oculto = !this.ventana && this.caja.classList.contains('hidden');
+      if (oculto) this.alternar();
+      if (e.code === 'KeyH') {
+        this.verAyuda(oculto || undefined);
+        // abierta: se escribe para buscar; cerrada: se vuelve al código
+        (this.ayuda.classList.contains('hidden') ? this.area : this.ayuda.querySelector('input')).focus();
+      } else { this.ventana?.focus(); this.area.focus(); }
+    }, true);
   },
 
   verAyuda(ver = this.ayuda.classList.contains('hidden')) {
@@ -118,7 +145,7 @@ const PanelCodigo = {
     const real = this.area.value.split('\n');
     const desde = real.slice(0, a).reduce((n, x) => n + x.length + 1, 0);
     this.rango = [desde, desde + real.slice(a, b + 1).join('\n').length];
-    return l.slice(a, b + 1).join('\n').replace(/\u0001/g, ' ');
+    return real.slice(a, b + 1).join('\n');   // con sus comentarios: "::" los lee
   },
 
   // reemplaza todo el código; con Ctrl+Z se recupera lo anterior
@@ -129,6 +156,22 @@ const PanelCodigo = {
     if (!t.ownerDocument.execCommand?.('insertText', false, texto)) t.value = texto;
     this.guardar();
     vm.decir('cargado ' + nombre + '   (Ctrl+Z recupera lo anterior)');
+  },
+
+  // mientras se escribe, el registro muestra las palabras que empiezan igual
+  sugerir(area, salida) {
+    const antes = area.value.slice(0, area.selectionStart);
+    const linea = antes.slice(antes.lastIndexOf('\n') + 1);
+    const parte = (linea.match(/[^\s"\[\]]+$/) || [''])[0].toUpperCase();
+    let texto = '';
+    if (parte.length >= 2 && !linea.includes('|')) {
+      const todas = [...new Set([...vm.palabras.keys(), ...vm.usuario.keys()])]
+        .filter(n => !n.includes('@') && n.toUpperCase().startsWith(parte)).sort();
+      if (todas.length === 1) texto = todas[0] + '   ' + (vm.docs.get(todas[0])?.texto || vm.ayuda.get(todas[0]) || '(definida por vos o por una librería)');
+      else texto = todas.slice(0, 12).join('  ') + (todas.length > 12 ? '  …' : '');
+    }
+    if (texto || this.sugerido) salida.textContent = texto;
+    this.sugerido = !!texto;
   },
 
   comentar() {
@@ -161,7 +204,7 @@ const PanelCodigo = {
     vm.decir('');
     const error = vm.eval(codigo);
     if (vm.insertar.length) this.insertar(vm.insertar.join('\n\n'), a !== 'get');
-    if (error) vm.decir('✗ ' + error);
+    if (error) vm.decir(['✗ ' + error, ...vm.mensajes].join('\n'));
     else vm.decir(vm.mensajes.join('\n') || (vm.pendiente ? '' : 'ok  [' + vm.pila.join(' ') + ']'));
     vm.mensajes = null;
     this.area.focus();
@@ -172,7 +215,7 @@ const PanelCodigo = {
   insertar(texto, reemplazar) {
     const t = this.area, fin = t.selectionEnd;
     let ini = t.selectionStart;
-    const m = reemplazar && t.value.slice(0, ini).match(/GETT?[ \t]*$/);
+    const m = reemplazar && t.value.slice(0, ini).match(/(?:GETT?|LIBLS|"[^"\n]*"[ \t]+LIBINC)[ \t]*$/);
     if (m) ini -= m[0].length;
     const antes = ini > 0 && t.value[ini - 1] !== '\n' ? '\n' : '';
     const despues = t.value[fin] && t.value[fin] !== '\n' ? '\n' : '';
@@ -223,6 +266,7 @@ const PanelCodigo = {
     Tema.aplicar();
     Archivos.atajos(v.document);
     App.atajoNueva(v.document);
+    this.atajos(v.document);
     document.querySelectorAll('link[rel=stylesheet]').forEach(l => {
       const c = v.document.createElement('link');
       c.rel = 'stylesheet'; c.href = l.href;

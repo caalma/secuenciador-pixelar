@@ -1,0 +1,10 @@
+|- estructura: palabras para armar y ordenar un proyecto.
+   ::  pública (se usa desde afuera)
+   :   privada (solo dentro de esta librería) -|
+
+: nombrar   DUP DUP PRJNAME CODNAME RECNAME ;                 | nombre →
+: ambiente  "grafito" TEMA  0 ZEN  0 RELOJ  0.9 VOL  -24 CMPUMB  1 CMPPRO ;
+
+| deja todo como para empezar de cero (borra pistas y código)
+:: RESET   | deja todo en cero: pistas, código y ajustes
+  DELT PARAR LC  "nuevo" nombrar  ambiente ;
