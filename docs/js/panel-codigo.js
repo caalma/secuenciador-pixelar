@@ -200,15 +200,37 @@ const PanelCodigo = {
     const codigo = { all: this.area.value, blk: this.bloque(), get: 'GET' }[a];
     const rango = a === 'all' ? [0, this.area.value.length] : a === 'blk' ? this.rango : null;
     vm.insertar = [];
+    vm.enLinea = [];
     vm.mensajes = [];
     vm.decir('');
     const error = vm.eval(codigo);
+    if (vm.enLinea.length) this.insertarEnLinea(vm.enLinea.join(' '), rango);
     if (vm.insertar.length) this.insertar(vm.insertar.join('\n\n'), a !== 'get');
     if (error) vm.decir(['✗ ' + error, ...vm.mensajes].join('\n'));
     else vm.decir(vm.mensajes.join('\n') || (vm.pendiente ? '' : 'ok  [' + vm.pila.join(' ') + ']'));
     vm.mensajes = null;
     this.area.focus();
     if (rango) Editor.pulso(rango[0], rango[1], !error);
+  },
+
+  // _IDS: inserta en la misma línea, en el cursor, y borra la palabra que lo pidió.
+  // Se busca en lo ejecutado: la que toca el cursor, si no la anterior más cercana, si no la siguiente.
+  insertarEnLinea(texto, rango) {
+    const t = this.area, v = t.value, [a, b] = rango || [0, v.length];
+    let ini = t.selectionStart, fin = t.selectionEnd;
+    // las comillas y los comentarios son un solo token: un _IDS ahí adentro no cuenta
+    const hay = [...v.slice(a, b).matchAll(Resaltado.RE)].filter(x => x[0] === '_IDS').map(x => a + x.index);
+    const antes = hay.filter(i => i <= ini).pop(), i = antes ?? hay[0];
+    if (i !== undefined) {
+      const j = i + '_IDS'.length;
+      if (antes !== undefined && /^[ \t]*$/.test(v.slice(j, ini))) { ini = i; fin = j; }
+      else {
+        t.setRangeText('', i, j);
+        if (i < ini) { ini -= j - i; fin -= j - i; }
+      }
+    }
+    t.setRangeText(texto, ini, fin, 'end');
+    this.guardar();
   },
 
   // inserta en el cursor; si justo antes está la palabra GET/GETT, la reemplaza

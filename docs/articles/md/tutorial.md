@@ -39,6 +39,8 @@ Podés tener muchas pistas sonando juntas, cada una con su sonido y su velocidad
 | PilaCode             | Muestra u oculta el panel de código                                |
 | ZenMode              | Deja solo las grillas, para mirar las secuencias                   |
 | ?                    | Ayuda general                                                      |
+| Guías                | Abre este tutorial y otras guías en otra pestaña                   |
+| Piezas               | Catálogo de composiciones para cargar y escuchar                   |
 
 ### En cada secuencia
 
@@ -157,6 +159,18 @@ Con **ZenMode**, **Alt+Z** o `1 ZEN` desaparecen el título y la barra, y quedan
 
 Para todo el proyecto: `0.7 VOL`, `1 TPLAY` (todas), `CERO` (alinear), `1 REC` y `0 REC` (grabar y detener), `DELT` (borra todas las pistas).
 
+## Saber qué pistas hay: IDS y _IDS
+
+`IDS` deja en la pila un texto con los nombres de todas las pistas, en su orden:
+
+```
+IDS DECIR                      | muestra, por ejemplo, uno,melo,bombo,10,memo
+IDS "," SPLIT                  | deja cada nombre por separado en la pila
+4 [ IDS N ELEG FOC  200 800 AZAR FREC ] turno CADA    | cada 4 pasos cambia la altura de otra pista
+```
+
+`_IDS` escribe esa lista en el código. Ponelo donde la quieras, dejá el cursor justo después y apretá **Alt+Enter**: la palabra `_IDS` se reemplaza por los nombres. Se ejecuta todo el bloque, como siempre. Si algún nombre tiene espacios, la lista se escribe entre comillas.
+
 ## Notas musicales
 
 En vez de frecuencias podés usar notas con número: `60 NOTA FREC` es un Do.
@@ -166,6 +180,32 @@ En vez de frecuencias podés usar notas con número: `60 NOTA FREC` es un Do.
 | 60 | 62 | 64 | 65 | 67  | 69 | 71 | 72 |
 
 Sumá 12 para subir una octava y restá 12 para bajarla.
+
+## Matemáticas
+
+Además de `SUM`, `RES`, `MUL`, `DIV` y `MOD`, hay funciones para dibujar curvas con los números.
+
+| Ejemplo      | Deja en la pila | Qué hace                                    |
+|--------------|-----------------|---------------------------------------------|
+| `1 FSIN`     | 0.8414…         | Seno                                        |
+| `0 FCOS`     | 1               | Coseno                                      |
+| `1 FTAN`     | 1.5574…         | Tangente                                    |
+| `10 FLOG`    | 2.3025…         | Logaritmo natural (solo mayores que 0)      |
+| `1 FEXP`     | 2.7182…         | El número e elevado a ese valor             |
+| `2 10 FPOW`  | 1024            | Potencia: 2 elevado a 10                    |
+| `16 4 FROOT` | 2               | Raíz: la raíz cuarta de 16 (`2` es cuadrada) |
+| `-5 FABS`    | 5               | Valor absoluto: quita el signo              |
+
+- Los ángulos van en **radianes**: una vuelta completa es `6.2832`. Para usar grados: `90 3.14159265 MUL 180 DIV FSIN`.
+- Si el resultado no existe o es enorme (`0 FLOG`, `-4 2 FROOT`), aparece un error.
+- Los decimales se guardan con la precisión habitual de una computadora: algo que debería dar 0 puede dar un número diminuto.
+
+El seno sube y baja suavemente entre -1 y 1, ideal para que un valor oscile solo. Con una pista `melodia` sonando, este filtro se abre y se cierra entre 300 y 1500:
+
+```
+melodia FOC  lp FILTRO
+1 [ N 0.4 MUL FSIN 600 MUL 900 SUM CUT ] ola CADA
+```
 
 ## Que la música cambie sola
 
@@ -397,7 +437,7 @@ RESET
 ```
 
 - `docs/lib/inicio.pila` se carga sola al abrir la aplicación. Ahí se listan las librerías de uso permanente.
-- Necesita servidor (`activar.sh` o la versión publicada). Abriendo `index.html` directamente, `LIB` avisa que no está disponible.
+- Necesita servidor (`activar.py`, `activar.sh` o la versión publicada). Abriendo `index.html` directamente, `LIB` avisa que no está disponible.
 - Cada librería se carga una sola vez, aunque varias la pidan. Después de editarla, usá `LIBRESET` y volvé a cargarla.
 - Si tiene un error, avisa cuál y no deja definiciones a medias. Lo que ya haya hecho sobre las pistas no se deshace.
 - `::` define una palabra pública; `:` una privada, visible solo dentro de esa librería.

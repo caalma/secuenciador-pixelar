@@ -55,6 +55,7 @@ Es el mismo criterio con el que avisa el intérprete."
      ;; cuentas, comparaciones y lógica
      "SUM" "RES" "MUL" "DIV" "MOD" "=" "<>" "<" ">" "<=" ">=" "Y" "O" "NO"
      "AND" "OR" "XOR" "NAND" "NOT" "SHL" "SHR"
+     "FSIN" "FCOS" "FTAN" "FLOG" "FEXP" "FPOW" "FROOT" "FABS"
      ;; datos y valores
      "AZAR" "AZARS" "ELEG" "NOTA" "," "SPLIT" "VAL" "PUT" "ENV" "P" "N" "POS" "DECIR")
     (font-lock-type-face
@@ -65,7 +66,7 @@ Es el mismo criterio con el que avisa el intérprete."
      ;; acciones sobre pistas
      "NVO" "FOC" "DEL" "DELT" "ID" "COPY" "MOV" "MAT" "COL" "FIL" "DATOS" "PIX"
      "LIMPIAR" "RELLENAR" "ROTAR" "PLAY" "STOP" "REV" "MUTE" "SOLO" "CTRL" "TCTRL"
-     "CAB" "TPLAY" "CERO")
+     "CAB" "TPLAY" "CERO" "IDS" "_IDS")
     (font-lock-preprocessor-face
      ;; global, audios, proyecto e interfaz
      "LIB" "VOL" "SYNC" "RELOJ" "CMPUMB" "CMPPRO" "REC" "RATE" "RECNAME"

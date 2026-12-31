@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' file: https: data:">
+<title>Guías - Secuenciador Pixelar</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<style>
+  :root { color-scheme: dark; --fondo: #0d1017; --panel: #151922; --campo: #10131a; --borde: #262d3d; --texto: #e6e9f0; --tenue: #98a2b3; --acento: #7aa2ff; }
+  @media (prefers-color-scheme: light) { :root { color-scheme: light; --fondo: #f6f7f9; --panel: #fff; --campo: #eef0f4; --borde: #d5d9e2; --texto: #1c2230; --tenue: #5b6475; --acento: #2451c4; } }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 64px; }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font: 16px/1.65 system-ui, sans-serif; }
+  a { color: var(--acento); }
+  header { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--borde); }
+  header a { text-decoration: none; }
+  header a[aria-current] { font-weight: 700; }
+  .marco { display: flex; gap: 32px; justify-content: center; padding: 16px; }
+  nav { position: sticky; top: 64px; align-self: flex-start; width: 230px; max-height: calc(100vh - 80px); overflow: auto; font-size: 14px; }
+  nav a { display: block; padding: 2px 0; color: var(--tenue); text-decoration: none; }
+  nav a:hover { color: var(--acento); }
+  nav a.sub { padding-left: 14px; }
+  main { flex: 1; min-width: 0; max-width: 760px; overflow-wrap: break-word; }
+  :not(pre) > code { overflow-wrap: anywhere; }
+  h1, h2, h3 { line-height: 1.3; }
+  h2 { margin-top: 2em; padding-bottom: 4px; border-bottom: 1px solid var(--borde); }
+  code { font: .9em 'Fira Code', ui-monospace, monospace; background: var(--campo); border-radius: 4px; padding: 1px 5px; }
+  .bloque { position: relative; }
+  pre { overflow-x: auto; background: var(--campo); border: 1px solid var(--borde); border-radius: 8px; padding: 12px; }
+  pre code { padding: 0; background: none; }
+  .bloque button { position: absolute; top: 6px; right: 6px; font-size: 12px; color: var(--texto); background: var(--panel); border: 1px solid var(--borde); border-radius: 6px; padding: 2px 8px; cursor: pointer; }
+  .tabla { overflow-x: auto; }
+  table { border-collapse: collapse; font-size: 14px; }
+  th, td { border: 1px solid var(--borde); padding: 5px 10px; text-align: left; vertical-align: top; }
+  blockquote { margin-left: 0; padding-left: 14px; border-left: 3px solid var(--acento); color: var(--tenue); }
+  img { max-width: 100%; }
+  @media (max-width: 860px) { .marco { flex-direction: column; gap: 0; } nav { position: static; width: auto; max-height: 220px; border-bottom: 1px solid var(--borde); } }
+  @media print { header, nav, .bloque button { display: none; } }
+</style>
+</head>
+<body>
+<header><a href="../index.html">← Secuenciador</a><span id="articulos"></span><a href="../catalog/index.html">Piezas</a></header>
+<div class="marco"><nav id="indice" aria-label="Contenido"></nav><main id="texto">Cargando…</main></div>
+
+<script src="marked.min.js"></script>
+<script>
+// Visor de los .md de la carpeta md/. La lista sale de md/indice.json.
+(async () => {
+  const texto = document.getElementById('texto');
+  const nuevo = (etiqueta, atributos = {}) => Object.assign(document.createElement(etiqueta), atributos);
+  const leer = async ruta => {
+    const r = await fetch(ruta);
+    if (!r.ok) throw new Error(ruta + ': respuesta ' + r.status);
+    return r.text();
+  };
+  // el HTML escrito dentro de un .md se muestra como texto, no se interpreta
+  const escapar = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  marked.use({ renderer: { html: t => escapar(t.text) } });
+
+  try {
+    const lista = JSON.parse(await leer('md/indice.json'));
+    // solo se abren artículos que figuran en la lista
+    const pedido = new URLSearchParams(location.search).get('a');
+    const actual = lista.find(x => x.nombre === pedido) || lista[0];
+    if (!actual) throw new Error('md/indice.json está vacío');
+    for (const x of lista) {
+      const a = nuevo('a', { href: '?a=' + encodeURIComponent(x.nombre), textContent: x.titulo, title: x.descripcion || '' });
+      if (x === actual) a.setAttribute('aria-current', 'page');
+      document.getElementById('articulos').append(a, ' ');
+    }
+    document.title = actual.titulo + ' - Secuenciador Pixelar';
+    texto.innerHTML = marked.parse(await leer('md/' + actual.nombre + '.md'));
+
+    // títulos con ancla e índice lateral
+    const usados = new Map();
+    for (const h of texto.querySelectorAll('h2, h3')) {
+      const base = h.textContent.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'seccion';
+      const n = (usados.get(base) || 0) + 1;
+      usados.set(base, n);
+      h.id = n > 1 ? base + '-' + n : base;
+      document.getElementById('indice').append(nuevo('a', { href: '#' + h.id, textContent: h.textContent, className: h.tagName === 'H3' ? 'sub' : '' }));
+    }
+    for (const a of texto.querySelectorAll('a[href]')) {
+      const href = a.getAttribute('href'), otro = href.match(/^(?:\.\/)?([\w-]+)\.md(#.*)?$/);
+      if (otro) a.href = '?a=' + otro[1] + (otro[2] || '');     // enlaces entre artículos
+      else if (/^javascript:/i.test(href)) a.removeAttribute('href');
+      else if (/^https?:/i.test(href)) { a.target = '_blank'; a.rel = 'noopener'; }
+    }
+    for (const t of texto.querySelectorAll('table')) {
+      const caja = nuevo('div', { className: 'tabla' });
+      t.replaceWith(caja);
+      caja.append(t);
+    }
+    for (const pre of texto.querySelectorAll('pre')) {
+      const caja = nuevo('div', { className: 'bloque' }), boton = nuevo('button', { type: 'button', textContent: 'Copiar' });
+      const codigo = pre.textContent;
+      boton.onclick = () => navigator.clipboard?.writeText(codigo)
+        .then(() => boton.textContent = 'Copiado', () => boton.textContent = 'No se pudo')
+        .finally(() => setTimeout(() => boton.textContent = 'Copiar', 1500));
+      if (!navigator.clipboard) boton.hidden = true;
+      pre.replaceWith(caja);
+      caja.append(pre, boton);
+    }
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  } catch (e) {
+    texto.textContent = location.protocol === 'file:'
+      ? 'Las guías necesitan un servidor: iniciá la aplicación con activar.py (o usá la versión publicada). También podés leer los archivos .md de la carpeta docs/articles/md/.'
+      : 'No pude cargar la guía. ' + e.message;
+  }
+})();
+</script>
+</body>
+</html>

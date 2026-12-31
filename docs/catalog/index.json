@@ -1,0 +1,373 @@
+[
+ {
+  "titulo": "Alboroto",
+  "descripcion": "",
+  "tipo": "pila",
+  "grupo": "",
+  "ruta": "exploraciones/alboroto.pila"
+ },
+ {
+  "titulo": "Alteridad",
+  "descripcion": "",
+  "tipo": "pila",
+  "grupo": "",
+  "ruta": "exploraciones/alteridad.pila"
+ },
+ {
+  "titulo": "Autoescritos replicados",
+  "descripcion": "",
+  "tipo": "pila",
+  "grupo": "",
+  "ruta": "exploraciones/autoescritos-replicados.pila"
+ },
+ {
+  "titulo": "Copia alterada",
+  "descripcion": "",
+  "tipo": "pila",
+  "grupo": "",
+  "ruta": "exploraciones/copia-alterada.pila"
+ },
+ {
+  "titulo": "Cubículos",
+  "descripcion": "",
+  "tipo": "pila",
+  "grupo": "",
+  "ruta": "exploraciones/cubiculos.pila"
+ },
+ {
+  "titulo": "Diálogos",
+  "descripcion": "",
+  "tipo": "pila",
+  "grupo": "",
+  "ruta": "exploraciones/dialogos.pila"
+ },
+ {
+  "titulo": "Fábrica de grillos",
+  "descripcion": "",
+  "tipo": "pila",
+  "grupo": "",
+  "ruta": "exploraciones/fabrica_de_grillos.pila"
+ },
+ {
+  "titulo": "Instantes irregulares",
+  "descripcion": "",
+  "tipo": "pila",
+  "grupo": "",
+  "ruta": "exploraciones/instantes-irregulares.pila"
+ },
+ {
+  "titulo": "Intercalado",
+  "descripcion": "",
+  "tipo": "pila",
+  "grupo": "",
+  "ruta": "exploraciones/intercalado.pila"
+ },
+ {
+  "titulo": "Laberinto",
+  "descripcion": "",
+  "tipo": "json",
+  "grupo": "",
+  "ruta": "exploraciones/laberinto.json"
+ },
+ {
+  "titulo": "Muestra de muestras",
+  "descripcion": "",
+  "tipo": "pila",
+  "grupo": "",
+  "ruta": "exploraciones/muestra-de-muestras.pila"
+ },
+ {
+  "titulo": "Oscila",
+  "descripcion": "",
+  "tipo": "pila",
+  "grupo": "",
+  "ruta": "exploraciones/oscila.pila"
+ },
+ {
+  "titulo": "Parametrización aislada",
+  "descripcion": "",
+  "tipo": "json",
+  "grupo": "",
+  "ruta": "exploraciones/parametrizacion-aislada.json"
+ },
+ {
+  "titulo": "Patio",
+  "descripcion": "",
+  "tipo": "pila",
+  "grupo": "",
+  "ruta": "exploraciones/patio.pila"
+ },
+ {
+  "titulo": "Ritmitos",
+  "descripcion": "",
+  "tipo": "pila",
+  "grupo": "",
+  "ruta": "exploraciones/ritmitos.pila"
+ },
+ {
+  "titulo": "Tema de Cian",
+  "descripcion": "",
+  "tipo": "pila",
+  "grupo": "",
+  "ruta": "exploraciones/tema-de-cian.pila"
+ },
+ {
+  "titulo": "Amanecer en la pampa",
+  "descripcion": "evaluá de a un bloque y dejá que cada ave se instale",
+  "tipo": "pila",
+  "grupo": "ia-claude",
+  "ruta": "exploraciones/ia-claude/amanecer.pila"
+ },
+ {
+  "titulo": "Antevíspera",
+  "descripcion": "Alt+Shift+Enter una vez, unos 3 minutos. ■ la detiene.",
+  "tipo": "pila",
+  "grupo": "ia-claude",
+  "ruta": "exploraciones/ia-claude/antevispera.pila"
+ },
+ {
+  "titulo": "Apariencias",
+  "descripcion": "",
+  "tipo": "pila",
+  "grupo": "ia-claude",
+  "ruta": "exploraciones/ia-claude/apariencias.pila"
+ },
+ {
+  "titulo": "Casa torcida",
+  "descripcion": "a la manera de Leila Arab, imaginada.",
+  "tipo": "pila",
+  "grupo": "ia-claude",
+  "ruta": "exploraciones/ia-claude/casa-torcida.pila"
+ },
+ {
+  "titulo": "Chapa",
+  "descripcion": "lluvia sobre un techo, de la llovizna al chaparrón",
+  "tipo": "pila",
+  "grupo": "ia-claude",
+  "ruta": "exploraciones/ia-claude/chapa.pila"
+ },
+ {
+  "titulo": "Colonia",
+  "descripcion": "vida sonora. 1) Alt+Enter en este bloque: define las leyes.",
+  "tipo": "pila",
+  "grupo": "ia-claude",
+  "ruta": "exploraciones/ia-claude/colonia--0.pila"
+ },
+ {
+  "titulo": "Colonia",
+  "descripcion": "vida sonora. 1) Alt+Enter en este bloque: define las leyes.",
+  "tipo": "pila",
+  "grupo": "ia-claude",
+  "ruta": "exploraciones/ia-claude/colonia--1.pila"
+ },
+ {
+  "titulo": "Enjambre",
+  "descripcion": "criaturas del aire. Se mueven, se irradian, mutan en vida.",
+  "tipo": "pila",
+  "grupo": "ia-claude",
+  "ruta": "exploraciones/ia-claude/enjambre.pila"
+ },
+ {
+  "titulo": "ENMIENDAS  (a partir de \"Autoescritos replicados\")",
+  "descripcion": "",
+  "tipo": "pila",
+  "grupo": "ia-claude",
+  "ruta": "exploraciones/ia-claude/enmiendas.pila"
+ },
+ {
+  "titulo": "Entre los dos",
+  "descripcion": "",
+  "tipo": "pila",
+  "grupo": "ia-claude",
+  "ruta": "exploraciones/ia-claude/entre-los-dos.pila"
+ },
+ {
+  "titulo": "Escampó",
+  "descripcion": "un canon: la misma melodía entra tres veces",
+  "tipo": "pila",
+  "grupo": "ia-claude",
+  "ruta": "exploraciones/ia-claude/escampo.pila"
+ },
+ {
+  "titulo": "Faro",
+  "descripcion": "100 BPM · La menor",
+  "tipo": "pila",
+  "grupo": "ia-claude",
+  "ruta": "exploraciones/ia-claude/faro.pila"
+ },
+ {
+  "titulo": "Gota",
+  "descripcion": "una gota de agua bajo el microscopio. Un bloque por vez.",
+  "tipo": "pila",
+  "grupo": "ia-claude",
+  "ruta": "exploraciones/ia-claude/gota.pila"
+ },
+ {
+  "titulo": "Hormigas",
+  "descripcion": "ritmo nervioso con una melodía tranquila encima",
+  "tipo": "pila",
+  "grupo": "ia-claude",
+  "ruta": "exploraciones/ia-claude/hormigas.pila"
+ },
+ {
+  "titulo": "Indulto en neo-tokio",
+  "descripcion": "Alt+Shift+Enter una vez (unos 4 minutos y medio)",
+  "tipo": "pila",
+  "grupo": "ia-claude",
+  "ruta": "exploraciones/ia-claude/indulto.pila"
+ },
+ {
+  "titulo": "Lo no dicho",
+  "descripcion": "con auriculares. Un bloque por vez, sin apuro.",
+  "tipo": "pila",
+  "grupo": "ia-claude",
+  "ruta": "exploraciones/ia-claude/lo-no-dicho.pila"
+ },
+ {
+  "titulo": "Luciérnagas",
+  "descripcion": "",
+  "tipo": "pila",
+  "grupo": "ia-claude",
+  "ruta": "exploraciones/ia-claude/luciernagas.pila"
+ },
+ {
+  "titulo": "Marea",
+  "descripcion": "tribus suaves: se funden y rejuvenecen",
+  "tipo": "json",
+  "grupo": "ia-claude",
+  "ruta": "exploraciones/ia-claude/marea.json"
+ },
+ {
+  "titulo": "Núcleo",
+  "descripcion": "pensando en que te gusta Melodicore.",
+  "tipo": "pila",
+  "grupo": "ia-claude",
+  "ruta": "exploraciones/ia-claude/nucleo.pila"
+ },
+ {
+  "titulo": "Oído",
+  "descripcion": "la selección natural sos vos",
+  "tipo": "pila",
+  "grupo": "ia-claude",
+  "ruta": "exploraciones/ia-claude/oido.pila"
+ },
+ {
+  "titulo": "Pecera",
+  "descripcion": "el cuerpo es la grilla: su luz es su fuerza.",
+  "tipo": "pila",
+  "grupo": "ia-claude",
+  "ruta": "exploraciones/ia-claude/pecera.pila"
+ },
+ {
+  "titulo": "PECERA (caso 1)",
+  "descripcion": "el cuerpo es la grilla: su luz es su fuerza.",
+  "tipo": "json",
+  "grupo": "ia-claude",
+  "ruta": "exploraciones/ia-claude/pecera--caso-1.json"
+ },
+ {
+  "titulo": "PECERA (caso 2)",
+  "descripcion": "el cuerpo es la grilla: su luz es su fuerza.",
+  "tipo": "json",
+  "grupo": "ia-claude",
+  "ruta": "exploraciones/ia-claude/pecera--caso-2.json"
+ },
+ {
+  "titulo": "PECERA (caso 3)",
+  "descripcion": "el cuerpo es la grilla: su luz es su fuerza.",
+  "tipo": "json",
+  "grupo": "ia-claude",
+  "ruta": "exploraciones/ia-claude/pecera--caso-3.json"
+ },
+ {
+  "titulo": "Pinceles",
+  "descripcion": "vos pintás, ellos interpretan.",
+  "tipo": "pila",
+  "grupo": "ia-claude",
+  "ruta": "exploraciones/ia-claude/pinceles.pila"
+ },
+ {
+  "titulo": "Prestado",
+  "descripcion": "cómo me imagino que sonaría. Un bloque por vez.",
+  "tipo": "pila",
+  "grupo": "ia-claude",
+  "ruta": "exploraciones/ia-claude/prestado.pila"
+ },
+ {
+  "titulo": "Reflejo",
+  "descripcion": "después de escuchar a Pärt. Alt+Shift+Enter una vez, unos 4 minutos.",
+  "tipo": "pila",
+  "grupo": "ia-claude",
+  "ruta": "exploraciones/ia-claude/reflejo.pila"
+ },
+ {
+  "titulo": "Regla 30",
+  "descripcion": "una grilla que se escribe sola.",
+  "tipo": "pila",
+  "grupo": "ia-claude",
+  "ruta": "exploraciones/ia-claude/regla-30.pila"
+ },
+ {
+  "titulo": "Repique",
+  "descripcion": "Plain Bob Minor, un repique de campanas inglés.",
+  "tipo": "pila",
+  "grupo": "ia-claude",
+  "ruta": "exploraciones/ia-claude/repique.pila"
+ },
+ {
+  "titulo": "Sobremesa",
+  "descripcion": "lo que queda en la mesa después de trabajar juntos.",
+  "tipo": "pila",
+  "grupo": "ia-claude",
+  "ruta": "exploraciones/ia-claude/sobremesa.pila"
+ },
+ {
+  "titulo": "Sueño de pájaro",
+  "descripcion": "qué soñaría un jilguero en la siesta",
+  "tipo": "pila",
+  "grupo": "ia-claude",
+  "ruta": "exploraciones/ia-claude/sueno-de-pajaro.pila"
+ },
+ {
+  "titulo": "Taller",
+  "descripcion": "tocado con tus sonidos.",
+  "tipo": "pila",
+  "grupo": "ia-claude",
+  "ruta": "exploraciones/ia-claude/taller.pila"
+ },
+ {
+  "titulo": "Tribus",
+  "descripcion": "cada gris dice qué hacer y con qué ánimo:  gris = verbo*32 + ánimo*8 + 4",
+  "tipo": "pila",
+  "grupo": "ia-claude",
+  "ruta": "exploraciones/ia-claude/tribus.pila"
+ },
+ {
+  "titulo": "Tu lluvia",
+  "descripcion": "cargá tu grabación con el botón Audio y poné su nombre acá",
+  "tipo": "pila",
+  "grupo": "ia-claude",
+  "ruta": "exploraciones/ia-claude/tu-lluvia.pila"
+ },
+ {
+  "titulo": "Verbívoros",
+  "descripcion": "su canción es su programa. Cada gris es un verbo,",
+  "tipo": "pila",
+  "grupo": "ia-claude",
+  "ruta": "exploraciones/ia-claude/verbivoros.pila"
+ },
+ {
+  "titulo": "Vidrio",
+  "descripcion": "ciclos de 7, 11 y 13 pasos que casi nunca coinciden",
+  "tipo": "pila",
+  "grupo": "ia-claude",
+  "ruta": "exploraciones/ia-claude/vidrio.pila"
+ },
+ {
+  "titulo": "Víspera",
+  "descripcion": "noche de verano antes de la lluvia (dos minutos)",
+  "tipo": "pila",
+  "grupo": "ia-claude",
+  "ruta": "exploraciones/ia-claude/vispera.pila"
+ }
+]

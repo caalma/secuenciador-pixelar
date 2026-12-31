@@ -57,6 +57,10 @@ kbd {
 /* Toolbar */
 
 .toolbar {
+  /* queda pegada arriba al hacer scroll; por debajo del panel de código y la ayuda */
+  position: sticky;
+  top: 0;
+  z-index: 40;
   width: min(1440px, 100%);
   display: flex;
   flex-wrap: wrap;
@@ -76,8 +80,11 @@ kbd {
   white-space: nowrap;
 }
 
-.toolbar button#tema-btn { font-size: 1.1rem; }
-.toolbar button#help-btn, .toolbar button#add-sequencer { font-weight: 900; }
+
+.toolbar .atenuate {
+    border: none;
+}
+.toolbar button#add-sequencer { font-weight: 900; }
 .toolbar select { font-size: 0.7rem!important; }
 
 #add-sequencer {

@@ -15,12 +15,13 @@ const Esperas = {
 
   seguir(e, tarea, ctx, fallo) {
     this.quitar(e);
-    const antes = { pila: vm.pila, vuelta: vm.vuelta, objetivo: vm.objetivo, insertar: vm.insertar };
-    Object.assign(vm, ctx, { insertar: [] });
+    const antes = { pila: vm.pila, vuelta: vm.vuelta, objetivo: vm.objetivo, insertar: vm.insertar, enLinea: vm.enLinea };
+    Object.assign(vm, ctx, { insertar: [], enLinea: [] });
     try {
       const r = tarea.next();
       if (!r.done) this.agendar(tarea, r.value, fallo, e.fin);
       else e.fin?.();
+      if (vm.enLinea.length) PanelCodigo.insertarEnLinea(vm.enLinea.join(' '));
       if (vm.insertar.length) PanelCodigo.insertar(vm.insertar.join('\n\n'), true);
     } catch (x) {
       e.fin?.();

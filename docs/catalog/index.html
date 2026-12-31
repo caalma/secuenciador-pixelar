@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' file:">
+<title>Piezas - Secuenciador Pixelar</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<style>
+  :root { color-scheme: dark; --fondo: #0d1017; --panel: #151922; --borde: #262d3d; --texto: #e6e9f0; --tenue: #98a2b3; --acento: #7aa2ff; }
+  @media (prefers-color-scheme: light) { :root { color-scheme: light; --fondo: #f6f7f9; --panel: #fff; --borde: #d5d9e2; --texto: #1c2230; --tenue: #5b6475; --acento: #2451c4; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font: 15px/1.5 system-ui, sans-serif; }
+  a { color: var(--acento); text-decoration: none; }
+  header { position: sticky; top: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--borde); }
+  input { flex: 1 1 200px; max-width: 360px; margin-left: auto; padding: 6px 10px; font: inherit; color: var(--texto); background: var(--fondo); border: 1px solid var(--borde); border-radius: 8px; }
+  main { max-width: 960px; margin: 0 auto; padding: 8px 16px 40px; }
+  h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .08em; color: var(--tenue); }
+  ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; padding: 0; list-style: none; }
+  li { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--borde); border-radius: 10px; }
+  li:hover { border-color: var(--acento); }
+  li button { flex: 1; text-align: left; padding: 10px 12px 4px; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  li b, li span { display: block; }
+  li span, li small { color: var(--tenue); font-size: 13px; }
+  li small { display: flex; justify-content: space-between; padding: 0 12px 8px; }
+  #aviso { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); width: max-content; max-width: 92vw; padding: 8px 14px; background: var(--panel); border: 1px solid var(--acento); border-radius: 8px; }
+  #aviso:empty { display: none; }
+</style>
+</head>
+<body>
+<header><a id="volver" href="../index.html">← Secuenciador</a><a href="../articles/index.html">Guías</a><input id="buscar" type="search" placeholder="Buscar piezas" aria-label="Buscar piezas"></header>
+<main id="lista">Cargando…</main>
+<div id="aviso" role="status"></div>
+<script>
+// Lista las piezas de index.json (lo genera activar.py a partir de docs/exploraciones).
+(async () => {
+  const lista = document.getElementById('lista'), buscar = document.getElementById('buscar');
+  const nuevo = (etiqueta, atributos = {}) => Object.assign(document.createElement(etiqueta), atributos);
+  let reloj;
+  const avisar = t => {
+    document.getElementById('aviso').textContent = t;
+    clearTimeout(reloj);
+    reloj = setTimeout(() => document.getElementById('aviso').textContent = '', 6000);
+  };
+
+  // pregunta qué pestañas del secuenciador están abiertas
+  const canal = window.BroadcastChannel && new BroadcastChannel('pixelar-piezas');
+  let respuestas = [];
+  if (canal) canal.onmessage = ({ data }) => { if (data.tipo === 'aqui') respuestas.push(data); };
+  const abiertas = () => new Promise(fin => {
+    if (!canal) return fin([]);
+    respuestas = [];
+    canal.postMessage({ tipo: 'hay' });
+    setTimeout(() => fin(respuestas), 250);
+  });
+  const abridora = () => {
+    try { return window.opener && !window.opener.closed && window.opener.Enlace; } catch { return null; }
+  };
+  const irALaApp = () => window.open('', 'pixelar')?.focus();   // solo si nos abrió la aplicación
+
+  document.getElementById('volver').onclick = e => {
+    if (abridora()) { e.preventDefault(); irALaApp(); }
+  };
+
+  const direccion = p => '../index.html?' + (p.tipo === 'json' ? 'proyecto' : 'codigo') + '=' + encodeURIComponent(p.ruta);
+
+  async function abrir(p) {
+    const hay = await abiertas();
+    const propia = abridora();
+    const destino = hay.find(x => propia && x.id === propia.id) || hay[hay.length - 1];
+    if (!destino) {
+      if (!window.open(direccion(p), 'pixelar')) avisar('El navegador bloqueó la pestaña: usá «pestaña nueva».');
+      return;
+    }
+    if (p.tipo === 'json' && destino.pistas && !confirm('«' + p.titulo + '» reemplaza las pistas y el código de la pestaña abierta. ¿Continuar?')) return;
+    canal.postMessage({ tipo: 'abrir', id: destino.id, ruta: p.ruta });
+    avisar('«' + p.titulo + '» cargada en la pestaña del secuenciador. Falta ejecutarla.');
+    if (propia && destino.id === propia.id) irALaApp();
+  }
+
+  function mostrar(piezas) {
+    const q = buscar.value.trim().toLowerCase(), grupos = new Map();
+    for (const p of piezas) {
+      if (!(p.titulo + ' ' + p.descripcion + ' ' + p.ruta).toLowerCase().includes(q)) continue;
+      if (!grupos.has(p.grupo)) grupos.set(p.grupo, []);
+      grupos.get(p.grupo).push(p);
+    }
+    lista.textContent = grupos.size ? '' : 'No hay piezas que coincidan.';
+    for (const [grupo, suyas] of grupos) {
+      const ul = nuevo('ul');
+      for (const p of suyas) {
+        const li = nuevo('li'), boton = nuevo('button', { type: 'button', onclick: () => abrir(p) });
+        boton.append(nuevo('b', { textContent: p.titulo }), nuevo('span', { textContent: p.descripcion }));
+        const pie = nuevo('small', { textContent: p.tipo === 'json' ? 'proyecto .json' : 'código .pila' });
+        pie.append(nuevo('a', { href: direccion(p), target: '_blank', rel: 'noopener', textContent: 'pestaña nueva ↗' }));
+        li.append(boton, pie);
+        ul.append(li);
+      }
+      lista.append(nuevo('h2', { textContent: (grupo || 'Exploraciones') + ' · ' + suyas.length }), ul);
+    }
+  }
+
+  try {
+    const r = await fetch('index.json', { cache: 'no-cache' });
+    if (!r.ok) throw new Error('respuesta ' + r.status);
+    const piezas = await r.json();
+    buscar.oninput = () => mostrar(piezas);
+    mostrar(piezas);
+  } catch (e) {
+    lista.textContent = location.protocol === 'file:'
+      ? 'El catálogo necesita un servidor: iniciá la aplicación con activar.py o usá la versión publicada.'
+      : 'No pude leer index.json (' + e.message + '). Se genera con: python3 activar.py --solo-catalogo';
+  }
+})();
+</script>
+</body>
+</html>

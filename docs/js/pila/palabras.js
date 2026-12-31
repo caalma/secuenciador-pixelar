@@ -47,6 +47,8 @@ function codigoCompleto() {
   return [...libs, ...definidas, ...globales, ...App.sequencers.map(codigoDe)].filter(Boolean).join('\n');
 }
 
+const idsPistas = () => App.sequencers.map(s => s.id).join(',');
+
 function codigoDe(s) {
   const e = s.getState(), n = v => Math.round(v * 1000) / 1000;
   const linea = g => Params.filter(p => p.grupo === g)
@@ -133,6 +135,12 @@ vm.usar({
     CTRL: m => { const v = bool(m), w = foco().view; if (w.abierta() !== v) w.toggleControls(); },
     TCTRL: () => foco().view.toggleControls(),
     CAB: m => foco().setCabeza(bool(m)),
+    IDS: m => m.push(idsPistas()),
+    _IDS: () => {
+      const ids = idsPistas();
+      // con espacios u otros separadores (o sin pistas) va entre comillas, para que siga siendo un solo texto
+      (vm.enLinea = vm.enLinea || []).push(!ids || /[\s\[\]|]/.test(ids) ? texto(ids) : ids);
+    },
     GET: () => { vm.insertar.push(codigoDe(foco())); },
     GETT: () => { vm.insertar.push(codigoCompleto()); }
   },
@@ -148,6 +156,7 @@ vm.usar({
     PLAY: '1|0 →', STOP: 'detiene', REV: '1|0 →  1 recorre la grilla al revés (del último píxel al primero)', MUTE: '1|0 →', SOLO: '1|0 →',
     CTRL: '1|0 →  muestra/oculta controles', TCTRL: 'conmuta controles',
     CAB: '1|0 →  muestra/oculta la cabeza lectora',
+    IDS: '→ "a,b,c"  nombres de las pistas, en su orden', _IDS: 'escribe los nombres de las pistas en el cursor y borra _IDS',
     GET: 'inserta el código de la pista enfocada', GETT: 'inserta todo: palabras definidas, ajustes globales y pistas'
   }
 });
@@ -180,6 +189,33 @@ vm.usar({
     DUP: 'a → a a', DRP: 'a →', SWP: 'a b → b a', AZAR: 'min max → n', AZARS: 'n →  patrón al azar',
     ROT: 'a b c → b c a', OVR: 'a b → a b a',
     ':': ': NOMBRE ... ;  define una palabra'
+  }
+});
+
+// Matemáticas. Los ángulos van en radianes. Un resultado que no sea un número finito es un error.
+const finito = n => {
+  if (!Number.isFinite(n)) throw new Error('resultado indefinido o demasiado grande');
+  return n;
+};
+const uno = f => m => m.push(finito(f(m.num())));
+const par = f => m => { const b = m.num(), a = m.num(); m.push(finito(f(a, b))); };
+vm.usar({
+  nombre: 'matematicas',
+  palabras: {
+    FSIN: uno(Math.sin), FCOS: uno(Math.cos), FTAN: uno(Math.tan),
+    FLOG: uno(Math.log), FEXP: uno(Math.exp), FABS: uno(Math.abs),
+    FPOW: par(Math.pow),
+    // raíz n-ésima; las impares admiten negativos
+    FROOT: par((a, n) => {
+      if (n === 2) return Math.sqrt(a);
+      if (n === 3) return Math.cbrt(a);
+      return a < 0 && Math.abs(n % 2) === 1 ? -Math.pow(-a, 1 / n) : Math.pow(a, 1 / n);
+    })
+  },
+  ayuda: {
+    FSIN: 'a → seno (a en radianes)', FCOS: 'a → coseno (a en radianes)', FTAN: 'a → tangente (a en radianes)',
+    FLOG: 'a → logaritmo natural (a > 0)', FEXP: 'a → e elevado a la a', FABS: 'a → valor absoluto',
+    FPOW: 'a b → a elevado a b', FROOT: 'a n → raíz n-ésima de a   (9 2 FROOT → 3)'
   }
 });
 

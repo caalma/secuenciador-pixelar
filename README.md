@@ -4,7 +4,7 @@ Sintetizador y secuenciador basado en matrices de píxeles: cada píxel es un pa
 
 Disponible online en: <https://caalma.github.io/secuenciador-pixelar/>
 
-**¿Primera vez?** El [tutorial](tutorial.md) explica la interfaz y el código desde cero, sin necesidad de saber programar.
+**¿Primera vez?** El [tutorial](docs/articles/md/tutorial.md) explica la interfaz y el código desde cero, sin necesidad de saber programar.
 
 ## Qué permite
 
@@ -28,6 +28,24 @@ sine ONDA  55 FREC  80 FADE
 1 PLAY
 ```
 
+## Servidor local (opcional)
+
+Las librerías (`LIB`) necesitan un servidor. Con Python 3.7 o más, en Linux, macOS o Windows:
+
+```
+python3 activar.py          (en Windows: py activar.py)
+```
+
+| Opción | Para qué |
+|---|---|
+| `--audios CARPETA` | Sirve tus audios para `SLURP` y `SLURPLIST` en el puerto 8000 |
+| `--puerto N` | Cambia el puerto (9500). El navegador guarda código y audios por separado en cada puerto |
+| `--sin-navegador` | No abre el navegador |
+| `--red` | Permite entrar desde otros equipos de tu red (solo en redes de confianza) |
+| `--registro` | Muestra cada pedido |
+
+Por defecto solo responde a tu propia máquina. Se detiene con Ctrl+C.
+
 ## Atajos principales
 
 | Atajo           | Acción                                        |
@@ -44,9 +62,12 @@ La lista completa de palabras está en el botón `?` del panel de código.
 
 ## Ejemplos
 
-En la carpeta `exploraciones/` hay piezas para importar arrastrandolas sobre la aplicación o copiando y pegando el código en el panel de PilaCode. Generalmente son para evaluar por bloques.
+En `docs/exploraciones/` hay piezas, y el botón **Piezas** abre su catálogo. Al elegir una se carga sin ejecutarse; generalmente son para evaluar por bloques.
+
+Para sumar una, guardá el `.pila` o `.json` en esa carpeta y corré `python3 activar.py` (o `python3 activar.py --solo-catalogo`): actualiza `docs/catalog/index.json`, que hay que incluir al publicar. El título y la descripción salen del primer comentario: `| Título · descripción`.
 
 ## Ampliarlo
 
+- Una guía nueva: guardar `nombre.md` en `docs/articles/md/` y sumarla en `indice.json` (nombre con letras sin tilde, números, `-` o `_`). Se lee desde el botón **Guías**; entre guías se enlazan con `[texto](otra.md)`.
 - Un parámetro nuevo de pista se define en `js/params.js`.
 - Una palabra nueva del lenguaje se agrega con `vm.usar({ nombre, palabras, ayuda })`, como en `js/pila/palabras.js`.
