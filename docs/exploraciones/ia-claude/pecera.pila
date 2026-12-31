@@ -1,7 +1,6 @@
-|- PECERA · el cuerpo es la grilla: su luz es su fuerza.
-   1) Alt+Enter en este bloque: las leyes.
--|
+| PECERA · el cuerpo es la grilla: su luz es su fuerza.
 
+| 1) Alt+Enter en este bloque: las leyes.
 : m "mundo,datos," SWP , ;  : m@ m VAL ;  : m! m SWP PUT ;
 : yo 16 m@ ;  : otro 17 m@ ;  : hijo 18 m@ ;  : pop 23 m@ ;
 : vivo m@ 0 > ;
