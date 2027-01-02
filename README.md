@@ -68,6 +68,8 @@ Para sumar una, guardá el `.pila` o `.json` en esa carpeta y corré `python3 ac
 
 ## Ampliarlo
 
+- Si cambia el nombre de una palabra, `python3 utils/renombrar.py` muestra qué cambiaría en piezas y librerías, y con `--aplicar` lo escribe. Acepta también otras rutas (`.pila`, `.json`, `.md`).
+
 - Una guía nueva: guardar `nombre.md` en `docs/articles/md/` y sumarla en `indice.json` (nombre con letras sin tilde, números, `-` o `_`). Se lee desde el botón **Guías**; entre guías se enlazan con `[texto](otra.md)`.
 - Un parámetro nuevo de pista se define en `js/params.js`.
 - Una palabra nueva del lenguaje se agrega con `vm.usar({ nombre, palabras, ayuda })`, como en `js/pila/palabras.js`.
