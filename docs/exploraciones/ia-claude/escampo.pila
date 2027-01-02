@@ -5,8 +5,8 @@
 PARAR DELT 1 SYNC 0.7 VOL
 uno NVO voz triangle ONDA 69 NOTA FREC 0.5 AMP 1 [ N tema ] CADA
 dos NVO voz sine ONDA 81 NOTA FREC 0 AMP 0.6 PAN 1 [ N 8 RES tema ] CADA
-tres NVO voz square ONDA 57 NOTA FREC 0 AMP -0.6 PAN lp FILTRO 700 CUT 1 [ N 4 RES tema ] CADA
-1 TPLAY
+tres NVO voz square ONDA 57 NOTA FREC 0 AMP -0.6 PAN lp FLTR 700 CUT 1 [ N 4 RES tema ] CADA
+1 PLAYT
 "Paró. Una voz sola, probando el aire limpio." DECIR
 
 dos FOC 0.3 5 [ AMP ] HACIA

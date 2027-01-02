@@ -6,7 +6,7 @@ PARAR DELT 1 SYNC 0.8 VOL
 tierra NVO 1x1 MAT 20 CICLO mia ONDA 440 FREC -1 INI 0 FADE "220" DATOS 1 PLAY
 "Ahí está tu lluvia, tal como la escuchaste. Primero quiero oírla sola, o imaginar que la oigo." DECIR
 
-lejos NVO 1x1 MAT 16 CICLO mia ONDA 220 FREC -1 INI 30 FADE 0.8 AMP lp FILTRO 700 CUT "255" DATOS 1 PLAY
+lejos NVO 1x1 MAT 16 CICLO mia ONDA 220 FREC -1 INI 30 FADE 0.8 AMP lp FLTR 700 CUT "255" DATOS 1 PLAY
 "La misma, una octava abajo. Se vuelve algo enorme y lejano." DECIR
 
 granos NVO 16x1 MAT 3.2 CICLO mia ONDA 100 FADE 0.45 TIME 0.5 FDBK 0.4 MIX

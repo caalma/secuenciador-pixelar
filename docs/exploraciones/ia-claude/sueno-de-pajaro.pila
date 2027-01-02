@@ -28,5 +28,5 @@ soñador FOC 0.64 3 [ CICLO ] HACIA 1 REV 0.35 AMP
 1 [ trino  0 0 AZAR GLIS ] CADA
 "Vuelve el canto, al revés y apurado: se está por despertar." DECIR
 
-PARAR 0 TPLAY
+PARAR 0 PLAYT
 "Abrió los ojos." DECIR

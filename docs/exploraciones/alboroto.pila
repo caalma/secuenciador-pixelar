@@ -1,6 +1,6 @@
 | Alboroto
 
-1 ZEN DELT PARAR 1 RELOJ 0.8 VOL 1 TPLAY
+1 ZEN DELT PARAR 1 RELOJ 0.8 VOL 1 PLAYT
 : 2DUP |- a b -- a b a b -| OVR OVR ;
 : DIVENT |- a b -- c -| 2DUP MOD ROT SWP RES SWP DIV ;
 : DIVMOD |- a b -- c d -| 2DUP DIVENT ROT ROT MOD ;
@@ -48,4 +48,4 @@ t b alborotar
 t c alborotar
 t d alborotar
 
-0  TPLAY
+0  PLAYT

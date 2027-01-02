@@ -1,68 +1,68 @@
 | ENJAMBRE · criaturas del aire. Se mueven, se irradian, mutan en vida.
 
 | 1) Alt+Enter en este bloque: las leyes.
-: m "mundo,datos," SWP , ;  : m@ m VAL ;  : m! m SWP PUT ;
+: m "mundo,datos," SWP , ;  : m@ m VAL ;  : m! m SWP VALSET ;
 : yo 16 m@ ;  : otro 17 m@ ;  : hijo 18 m@ ;  : pop 23 m@ ;
 : vivo m@ 0 > ;
 : org "o" SWP , ;
 : de SWP org "," , SWP , ;
-: busca 0 15 AZAR DUP vivo NO [ DRP busca ] SI ;
+: busca 0 15 AZAR DUP vivo LNOT [ DRP busca ] SI ;
 : libre 0 15 AZAR DUP vivo [ DRP libre ] SI ;
 : px DUP "col" de VAL SWP "fil" de VAL MUL 1 RES 0 SWP AZAR ;
 : celda SWP "datos" de "," , SWP , ;
 : azarcelda DUP px celda ;
-: gris+ SWP DUP VAL ROT SUM PUT ;
+: gris+ SWP DUP VAL ROT SUM VALSET ;
 : junta 22 m@ 1 > [ SUM 22 m@ 1 RES 22 m! junta ] SI ;
 : masa DUP "col" de VAL OVR "fil" de VAL MUL 22 m!  "datos" de VAL "," SPLIT junta ;
 : muere DUP vivo [ 0 OVR m!  pop 1 RES 23 m!  DUP org FOC DEL ] SI DRP ;
 : revisa DUP vivo [ DUP masa 250 < [ DUP muere ] SI ] SI DRP ;
 : clima 19 m@ 6 MUL 100 SUM ;
-: adaptada yo "frec" de VAL clima DIV DUP 0.75 > SWP 1.34 < Y ;
+: adaptada yo "frec" de VAL clima DIV DUP 0.75 > SWP 1.34 < LAND ;
 : sol 20 240 pop 14 MUL RES AZAR adaptada [ 2 MUL ] SI  yo azarcelda SWP gris+ ;
 : hambre yo azarcelda -150 0 AZAR gris+  yo azarcelda -150 0 AZAR gris+ ;
-: viento 0 120 AZAR 0 = [ "mundo,datos,19" 0 255 AZAR PUT  "aire,frec" clima PUT ] SI ;
+: viento 0 120 AZAR 0 = [ "mundo,datos,19" 0 255 AZAR VALSET  "aire,frec" clima VALSET ] SI ;
 : progenitor 0 1 AZAR [ yo ] [ otro ] SINO ;
-: gen DUP progenitor SWP de VAL SWP hijo SWP de SWP PUT ;
+: gen DUP progenitor SWP de VAL SWP hijo SWP de SWP VALSET ;
 : genes 22 m@ 0 > [ gen 22 m@ 1 RES 22 m! genes ] SI ;
 : ajusta DUP 2 < [ DRP 2 ] SI  DUP 8 > [ DRP 8 ] SI ;
 : tope DUP 1 < [ DRP 1 ] SI  DUP 4 > [ DRP 4 ] SI ;
 : forma yo "col" de VAL -1 1 AZAR SUM ajusta "x" , otro "fil" de VAL -1 1 AZAR SUM tope , ;
-: mu-tono hijo "frec" de DUP VAL "0.5,0.667,0.75,0.889,1.125,1.333,1.5,2" 0 7 AZAR ELEG MUL PUT ;
-: mu-tiempo hijo "ciclo" de "0.4,0.8,1.2,1.6,2.4,3.2,4.8" 0 6 AZAR ELEG PUT ;
-: mu-onda hijo "onda" de "sine,triangle,square,sawtooth,pink,white" 0 5 AZAR ELEG PUT ;
-: mu-eco hijo "time" de "0.1,0.2,0.3,0.45,0.6" 0 4 AZAR ELEG PUT  hijo "fdbk" de 0 60 AZAR 100 DIV PUT  hijo "mix" de 0 45 AZAR 100 DIV PUT ;
-: mu-filtro hijo "filtro" de "off,lp,hp,bp" 0 3 AZAR ELEG PUT  hijo "cut" de 200 4000 AZAR PUT  hijo "q" de 1 9 AZAR PUT ;
-: mu-gesto hijo "atq" de 0 60 AZAR 100 DIV PUT  hijo "cai" de 10 90 AZAR 100 DIV PUT  hijo "glis" de -5 5 AZAR PUT ;
-: mu-sala hijo "sala" de 0 70 AZAR 100 DIV PUT  hijo "cola" de "1,2.5,5" 0 2 AZAR ELEG PUT ;
+: mu-tono hijo "frec" de DUP VAL "0.5,0.667,0.75,0.889,1.125,1.333,1.5,2" 0 7 AZAR ELEG MUL VALSET ;
+: mu-tiempo hijo "ciclo" de "0.4,0.8,1.2,1.6,2.4,3.2,4.8" 0 6 AZAR ELEG VALSET ;
+: mu-onda hijo "onda" de "sine,triangle,square,sawtooth,pink,white" 0 5 AZAR ELEG VALSET ;
+: mu-eco hijo "time" de "0.1,0.2,0.3,0.45,0.6" 0 4 AZAR ELEG VALSET  hijo "fdbk" de 0 60 AZAR 100 DIV VALSET  hijo "mix" de 0 45 AZAR 100 DIV VALSET ;
+: mu-filtro hijo "filtro" de "off,lp,hp,bp" 0 3 AZAR ELEG VALSET  hijo "cut" de 200 4000 AZAR VALSET  hijo "q" de 1 9 AZAR VALSET ;
+: mu-gesto hijo "atq" de 0 60 AZAR 100 DIV VALSET  hijo "cai" de 10 90 AZAR 100 DIV VALSET  hijo "glis" de -5 5 AZAR VALSET ;
+: mu-sala hijo "sala" de 0 70 AZAR 100 DIV VALSET  hijo "cola" de "1,2.5,5" 0 2 AZAR ELEG VALSET ;
 : mutar "mu-tono,mu-tiempo,mu-onda,mu-eco,mu-filtro,mu-gesto,mu-sala" 0 6 AZAR ELEG EJEC ;
-: ajustar-tono hijo "frec" de VAL 70 < [ hijo "frec" de 220 PUT ] SI  hijo "frec" de VAL 2000 > [ hijo "frec" de 440 PUT ] SI ;
-: parte 22 m@ 0 > [ yo azarcelda 0 PUT 22 m@ 1 RES 22 m! parte ] SI ;
+: ajustar-tono hijo "frec" de VAL 70 < [ hijo "frec" de 220 VALSET ] SI  hijo "frec" de VAL 2000 > [ hijo "frec" de 440 VALSET ] SI ;
+: parte 22 m@ 0 > [ yo azarcelda 0 VALSET 22 m@ 1 RES 22 m! parte ] SI ;
 : alta 255 hijo m!  pop 1 SUM 23 m! ;
 : nace libre 18 m!  hijo org NVO  hijo org FOC  forma MAT
-  hijo "datos" de yo "datos" de VAL PUT
-  hijo azarcelda otro azarcelda VAL PUT
+  hijo "datos" de yo "datos" de VAL VALSET
+  hijo azarcelda otro azarcelda VAL VALSET
   "onda,frec,ciclo,atq,cai,glis,sala,cola,time,fdbk,mix,filtro,cut,q" "," SPLIT 14 22 m! genes
   mutar mutar ajustar-tono
-  hijo "pan" de -90 90 AZAR 100 DIV PUT  hijo "amp" de 0.2 PUT  24 ZOOM 1 PLAY  alta
+  hijo "pan" de -90 90 AZAR 100 DIV VALSET  hijo "amp" de 0.2 VALSET  24 ZOOM 1 PLAY  alta
   yo px 22 m!  parte ;
 : donde "mov" de VAL ;
 : lejos yo donde otro donde RES DUP 0 < [ -1 MUL ] SI ;
 : alcance yo masa 1500 > [ 4 ] [ 2 ] SINO ;
 : volar yo org FOC  POS -2 2 AZAR SUM DUP 2 < [ DRP 2 ] SI MOV
-  yo "pan" de POS 2 DIV pop 2 DIV 1 SUM DIV 1 RES PUT ;
-: destello yo "glis" de -24 24 AZAR PUT  yo azarcelda -60 gris+ ;
-: senal otro "datos,0" de yo "datos,0" de VAL PUT  otro "frec" de  otro "frec" de VAL 3 MUL yo "frec" de VAL SUM 4 DIV PUT ;
+  yo "pan" de POS 2 DIV pop 2 DIV 1 SUM DIV 1 RES VALSET ;
+: destello yo "glis" de -24 24 AZAR VALSET  yo azarcelda -60 gris+ ;
+: senal otro "datos,0" de yo "datos,0" de VAL VALSET  otro "frec" de  otro "frec" de VAL 3 MUL yo "frec" de VAL SUM 4 DIV VALSET ;
 : irradiar destello  otro 18 m!  mutar ajustar-tono  senal ;
 : fecundar pop 15 < [ yo masa 600 > [ nace  hijo org FOC  yo donde MOV ] SI ] SI ;
 : contacto busca 17 m!  otro yo <> [ lejos alcance <= [ "irradiar,irradiar,fecundar" 0 2 AZAR ELEG EJEC ] SI ] SI ;
 : turno viento pop 0 > [ busca 16 m!  volar  sol hambre yo revisa  yo vivo [ pop 1 > [ contacto contacto contacto ] SI ] SI ] SI ;
-: funda 18 m!  hijo org NVO  hijo org FOC  4x2 MAT  8 AZARS DATOS  hijo "frec" de 110 660 AZAR PUT
-  mu-tiempo mu-onda mu-gesto mu-sala  hijo "amp" de 0.2 PUT  24 ZOOM 1 PLAY  alta ;
+: funda 18 m!  hijo org NVO  hijo org FOC  4x2 MAT  8 AZARS DATOS  hijo "frec" de 110 660 AZAR VALSET
+  mu-tiempo mu-onda mu-gesto mu-sala  hijo "amp" de 0.2 VALSET  24 ZOOM 1 PLAY  alta ;
 "Las leyes del aire están escritas." DECIR
 
 | 2) Génesis: Alt+Enter una vez.
 PARAR DELT 0 SYNC 1 RELOJ 0.6 VOL 1 ZEN
-mundo NVO 24x1 MAT "0" DATOS 4.8 CICLO 1 MUTE 16 ZOOM  "mundo,datos,19" 60 PUT
+mundo NVO 24x1 MAT "0" DATOS 4.8 CICLO 1 MUTE 16 ZOOM  "mundo,datos,19" 60 VALSET
 aire NVO 1x1 MAT "200" DATOS pink ONDA 460 FREC 4 CICLO 0.5 ATQ 0.5 CAI 0.07 AMP 30 ZOOM 1 PLAY
 0 funda  1 funda  2 funda  3 funda  4 funda  5 funda  6 funda  7 funda
 mundo FOC 1 [ turno ] vida CADA 1 PLAY

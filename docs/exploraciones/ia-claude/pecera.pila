@@ -1,17 +1,17 @@
 | PECERA · el cuerpo es la grilla: su luz es su fuerza.
 
 | 1) Alt+Enter en este bloque: las leyes.
-: m "mundo,datos," SWP , ;  : m@ m VAL ;  : m! m SWP PUT ;
+: m "mundo,datos," SWP , ;  : m@ m VAL ;  : m! m SWP VALSET ;
 : yo 16 m@ ;  : otro 17 m@ ;  : hijo 18 m@ ;  : pop 23 m@ ;
 : vivo m@ 0 > ;
 : org "o" SWP , ;
 : de SWP org "," , SWP , ;
-: busca 0 15 AZAR DUP vivo NO [ DRP busca ] SI ;
+: busca 0 15 AZAR DUP vivo LNOT [ DRP busca ] SI ;
 : libre 0 15 AZAR DUP vivo [ DRP libre ] SI ;
 : px DUP "col" de VAL SWP "fil" de VAL MUL 1 RES 0 SWP AZAR ;
 : celda SWP "datos" de "," , SWP , ;
 : azarcelda DUP px celda ;
-: gris+ SWP DUP VAL ROT SUM PUT ;
+: gris+ SWP DUP VAL ROT SUM VALSET ;
 : junta 22 m@ 1 > [ SUM 22 m@ 1 RES 22 m! junta ] SI ;
 : masa DUP "col" de VAL OVR "fil" de VAL MUL 22 m!  "datos" de VAL "," SPLIT junta ;
 : muere DUP vivo [ 0 OVR m!  pop 1 RES 23 m!  DUP org FOC DEL ] SI DRP ;
@@ -19,37 +19,37 @@
 : sol yo azarcelda 0 220 pop 15 MUL RES AZAR gris+ ;
 : hambre yo azarcelda -120 0 AZAR gris+  yo azarcelda -120 0 AZAR gris+ ;
 : progenitor 0 1 AZAR [ yo ] [ otro ] SINO ;
-: gen DUP progenitor SWP de VAL SWP hijo SWP de SWP PUT ;
+: gen DUP progenitor SWP de VAL SWP hijo SWP de SWP VALSET ;
 : genes 22 m@ 0 > [ gen 22 m@ 1 RES 22 m! genes ] SI ;
 : ajusta DUP 2 < [ DRP 2 ] SI  DUP 8 > [ DRP 8 ] SI ;
 : tope DUP 1 < [ DRP 1 ] SI  DUP 4 > [ DRP 4 ] SI ;
 : forma yo "col" de VAL -1 1 AZAR SUM ajusta "x" , otro "fil" de VAL -1 1 AZAR SUM tope , ;
-: mu-tono hijo "frec" de DUP VAL "0.5,0.667,0.75,0.889,1.125,1.333,1.5,2" 0 7 AZAR ELEG MUL PUT ;
-: mu-tiempo hijo "ciclo" de "0.4,0.8,1.2,1.6,2.4,3.2,4.8" 0 6 AZAR ELEG PUT ;
-: mu-onda hijo "onda" de "sine,triangle,square,sawtooth,pink,white" 0 5 AZAR ELEG PUT ;
-: mu-eco hijo "time" de "0.1,0.2,0.3,0.45,0.6" 0 4 AZAR ELEG PUT  hijo "fdbk" de 0 60 AZAR 100 DIV PUT  hijo "mix" de 0 45 AZAR 100 DIV PUT ;
-: mu-filtro hijo "filtro" de "off,lp,hp,bp" 0 3 AZAR ELEG PUT  hijo "cut" de 200 4000 AZAR PUT  hijo "q" de 1 9 AZAR PUT ;
-: mu-gesto hijo "atq" de 0 60 AZAR 100 DIV PUT  hijo "cai" de 10 90 AZAR 100 DIV PUT  hijo "glis" de -5 5 AZAR PUT ;
-: mu-sala hijo "sala" de 0 70 AZAR 100 DIV PUT  hijo "cola" de "1,2.5,5" 0 2 AZAR ELEG PUT ;
+: mu-tono hijo "frec" de DUP VAL "0.5,0.667,0.75,0.889,1.125,1.333,1.5,2" 0 7 AZAR ELEG MUL VALSET ;
+: mu-tiempo hijo "ciclo" de "0.4,0.8,1.2,1.6,2.4,3.2,4.8" 0 6 AZAR ELEG VALSET ;
+: mu-onda hijo "onda" de "sine,triangle,square,sawtooth,pink,white" 0 5 AZAR ELEG VALSET ;
+: mu-eco hijo "time" de "0.1,0.2,0.3,0.45,0.6" 0 4 AZAR ELEG VALSET  hijo "fdbk" de 0 60 AZAR 100 DIV VALSET  hijo "mix" de 0 45 AZAR 100 DIV VALSET ;
+: mu-filtro hijo "filtro" de "off,lp,hp,bp" 0 3 AZAR ELEG VALSET  hijo "cut" de 200 4000 AZAR VALSET  hijo "q" de 1 9 AZAR VALSET ;
+: mu-gesto hijo "atq" de 0 60 AZAR 100 DIV VALSET  hijo "cai" de 10 90 AZAR 100 DIV VALSET  hijo "glis" de -5 5 AZAR VALSET ;
+: mu-sala hijo "sala" de 0 70 AZAR 100 DIV VALSET  hijo "cola" de "1,2.5,5" 0 2 AZAR ELEG VALSET ;
 : mutar "mu-tono,mu-tiempo,mu-onda,mu-eco,mu-filtro,mu-gesto,mu-sala" 0 6 AZAR ELEG EJEC ;
-: ajustar-tono hijo "frec" de VAL 70 < [ hijo "frec" de 220 PUT ] SI  hijo "frec" de VAL 2000 > [ hijo "frec" de 440 PUT ] SI ;
-: parte 22 m@ 0 > [ yo azarcelda 0 PUT 22 m@ 1 RES 22 m! parte ] SI ;
+: ajustar-tono hijo "frec" de VAL 70 < [ hijo "frec" de 220 VALSET ] SI  hijo "frec" de VAL 2000 > [ hijo "frec" de 440 VALSET ] SI ;
+: parte 22 m@ 0 > [ yo azarcelda 0 VALSET 22 m@ 1 RES 22 m! parte ] SI ;
 : alta 255 hijo m!  pop 1 SUM 23 m! ;
 : nace libre 18 m!  hijo org NVO  hijo org FOC  forma MAT
-  hijo "datos" de yo "datos" de VAL PUT
-  hijo azarcelda otro azarcelda VAL PUT
+  hijo "datos" de yo "datos" de VAL VALSET
+  hijo azarcelda otro azarcelda VAL VALSET
   "onda,frec,ciclo,atq,cai,glis,sala,cola,time,fdbk,mix,filtro,cut,q" "," SPLIT 14 22 m! genes
   mutar mutar ajustar-tono
-  hijo "pan" de -90 90 AZAR 100 DIV PUT  hijo "amp" de 0.2 PUT  24 ZOOM 1 PLAY  alta
+  hijo "pan" de -90 90 AZAR 100 DIV VALSET  hijo "amp" de 0.2 VALSET  24 ZOOM 1 PLAY  alta
   yo px 22 m!  parte ;
-: morder otro masa 64 DIV 21 m!  yo masa 64 DIV 21 m@ > [ otro azarcelda DUP VAL yo azarcelda SWP gris+ 0 PUT ] SI ;
-: imitar "frec,ciclo,onda,time,cut,glis" 0 5 AZAR ELEG DUP yo SWP de SWP otro SWP de VAL PUT ;
+: morder otro masa 64 DIV 21 m!  yo masa 64 DIV 21 m@ > [ otro azarcelda DUP VAL yo azarcelda SWP gris+ 0 VALSET ] SI ;
+: imitar "frec,ciclo,onda,time,cut,glis" 0 5 AZAR ELEG DUP yo SWP de SWP otro SWP de VAL VALSET ;
 : cortejar pop 15 < [ yo masa 1000 > [ nace ] SI ] SI ;
 : nada ;
 : encuentro busca 17 m!  otro yo <> [ "morder,morder,imitar,cortejar,cortejar" 0 4 AZAR ELEG EJEC  otro revisa ] SI ;
 : turno pop 0 > [ busca 16 m!  sol hambre yo revisa  yo vivo [ pop 1 > [ encuentro ] SI ] SI ] SI ;
-: funda 18 m!  hijo org NVO  hijo org FOC  4x2 MAT  8 AZARS DATOS  hijo "frec" de 110 660 AZAR PUT
-  mu-tiempo mu-onda mu-gesto mu-sala  hijo "amp" de 0.2 PUT  24 ZOOM 1 PLAY  alta ;
+: funda 18 m!  hijo org NVO  hijo org FOC  4x2 MAT  8 AZARS DATOS  hijo "frec" de 110 660 AZAR VALSET
+  mu-tiempo mu-onda mu-gesto mu-sala  hijo "amp" de 0.2 VALSET  24 ZOOM 1 PLAY  alta ;
 "Las leyes del agua están escritas." DECIR
 
 | 2) Génesis: Alt+Enter una vez.

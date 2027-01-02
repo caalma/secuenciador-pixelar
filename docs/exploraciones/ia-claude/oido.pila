@@ -23,26 +23,26 @@ PARAR DELT  0 SYNC  1 RELOJ  0.8 VOL  -18 CMPUMB  3 CMPPRO  1 ZEN
 : cuenta  DUP ",mute" , VAL ROT SUM SWP 1 SUM  DUP 7 < [ cuenta ] SI ;
 : vivo    1 6 AZAR  DUP ",mute" , VAL [ DRP vivo ] SI ;
 
-: fosil   "fosiles,datos," R 8 MUL I SUM ,  H ",datos," , I , VAL PUT
+: fosil   "fosiles,datos," R 8 MUL I SUM ,  H ",datos," , I , VAL VALSET
           I 1 SUM =I  I 8 < [ fosil ] SI ;
 : copia   I K < [ A ] [ B ] SINO ",datos," , I , VAL    | un tramo de cada padre
           0 9 AZAR 0 = [ DRP gen ] SI  =V               | y a veces, una errata
-          H ",datos," , I , V PUT
+          H ",datos," , I , V VALSET
           I 1 SUM =I  I 8 < [ copia ] SI ;
 : timbre  H ",onda" ,  A ",onda" , VAL
-          0 7 AZAR 0 = [ DRP "sine,triangle,square,sawtooth" 0 3 AZAR ELEG ] SI  PUT ;
+          0 7 AZAR 0 = [ DRP "sine,triangle,square,sawtooth" 0 3 AZAR ELEG ] SI  VALSET ;
 : nace    vivo =A  vivo =B  1 7 AZAR =K
           0 =I fosil  R 1 SUM 24 MOD =R
           0 =I copia  timbre ;
 
 : barre   DUP ",mute" , VAL [ DUP =H nace ] SI  1 SUM  DUP 7 < [ barre ] SI ;
-: revive  DUP ",mute" , 0 PUT  1 SUM  DUP 7 < [ revive ] SI ;
+: revive  DUP ",mute" , 0 VALSET  1 SUM  DUP 7 < [ revive ] SI ;
 : diluvio DUP =H  0 =I fosil  R 1 SUM 24 MOD =R
-          DUP ",datos" , 8 AZARS PUT  1 SUM  DUP 7 < [ diluvio ] SI ;
+          DUP ",datos" , 8 AZARS VALSET  1 SUM  DUP 7 < [ diluvio ] SI ;
 
 : generacion
   0 1 cuenta DRP =M
-  M 0 = [ 1 6 AZAR =H  H ",mute" , 1 PUT
+  M 0 = [ 1 6 AZAR =H  H ",mute" , 1 VALSET
           "Nadie eligió: el azar se llevó al " H , DECIR ] SI
   M 6 = [ 1 diluvio DRP  "Extinción. Empieza otra vida." DECIR ] [ 1 barre DRP ] SINO
   1 revive DRP
@@ -54,20 +54,20 @@ PARAR DELT  0 SYNC  1 RELOJ  0.8 VOL  -18 CMPUMB  3 CMPPRO  1 ZEN
 3 ser square ONDA -0.2 PAN      4 ser triangle ONDA 0.2 PAN
 5 ser sine ONDA 0.5 PAN         6 ser sawtooth ONDA 0.8 PAN
 
-fosiles NVO  8x24 MAT  LIMPIAR  2 CICLO  1 MUTE  8 ZOOM  0 CTRL  sine ONDA  220 FREC  0.5 SALA
+fosiles NVO  8x24 MAT  CLRGRI  2 CICLO  1 MUTE  8 ZOOM  0 CTRL  sine ONDA  220 FREC  0.5 SALA
 
-oido NVO  1x1 MAT  LIMPIAR  1 CICLO  1 MUTE  0 CTRL
+oido NVO  1x1 MAT  CLRGRI  1 CICLO  1 MUTE  0 CTRL
 1 [ N 16 MOD 12 = [ "Cuatro segundos para elegir." DECIR ] SI
     N 16 MOD 0 = [ generacion ] SI ] era CADA
 
 1 FOC
-CERO 1 TPLAY
+CERO 1 PLAYT
 "Generación 1. Escuchá, y silenciá con M lo que no quieras que siga." DECIR
 
 | PARA ESCUCHAR EL PASADO
 
 |-
-PARAR 0 TPLAY
+PARAR 0 PLAYT
 : escala "0,0,3,5,7,10,12,15" SWP ELEG ;
 : cantafosil "fosiles,datos," P 1 SUM 192 MOD , VAL 32 DIV 0 OR escala 50 SUM NOTA FREC ;
 fosiles FOC STOP 0 MUTE 220 FREC 1 [ cantafosil ] voz CADA 1 PLAY

@@ -11,7 +11,8 @@ var AudioEngine = {
     var AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
 
-    this.ctx = new AC();
+    // 50 ms de búfer: tolera picos de carga sin que el ritmo se sienta demorado
+    this.ctx = new AC({ latencyHint: 0.05 });
 
     this.bus = this.ctx.createGain();
     this.bus.gain.value = 1;
@@ -81,6 +82,7 @@ var AudioEngine = {
 
       return {
         out: filter,
+        nodo: src,
         start: function (t) {
           src.start(t);
         },
@@ -98,6 +100,7 @@ var AudioEngine = {
 
     return {
       out: osc,
+      nodo: osc,
       start: function (t) {
         osc.start(t);
       },

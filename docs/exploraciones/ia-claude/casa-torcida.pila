@@ -19,12 +19,12 @@ polvo NVO 16x1 MAT 2.24 CICLO pink ONDA 2200 FREC 100 FADE 0.5 AMP
 1 [ cojea  900 3500 AZAR FREC  -60 60 AZAR 100 DIV PAN ] CADA 1 PLAY
 "El ritmo cojea, y así camina." DECIR
 
-abrigo NVO 16x1 MAT 2.24 CICLO sawtooth ONDA 40 NOTA FREC 80 FADE 0.22 AMP lp FILTRO 500 CUT 7 Q
+abrigo NVO 16x1 MAT 2.24 CICLO sawtooth ONDA 40 NOTA FREC 80 FADE 0.22 AMP lp FLTR 500 CUT 7 Q
 "200,0,0,200,0,0,150,0,0,0,220,0,0,180,0,0" DATOS
 1 [ "40,0,0,40,0,0,47,0,0,0,36,0,0,38,0,0" toca ] CADA 1 PLAY
 "Algo tibio y rasposo abajo." DECIR
 
-voz NVO 8x1 MAT 8.96 CICLO square ONDA 64 NOTA FREC 100 FADE 0.12 AMP 0.4 PAN lp FILTRO 900 CUT 3 Q
+voz NVO 8x1 MAT 8.96 CICLO square ONDA 64 NOTA FREC 100 FADE 0.12 AMP 0.4 PAN lp FLTR 900 CUT 3 Q
 0.56 TIME 0.55 FDBK 0.5 MIX "180,220,200,0,160,230,0,0" DATOS
 1 [ "64,67,66,0,71,69,0,0" P 1 SUM ELEG DUP 0 > [ NOTA cinta  -1 1 AZAR GLIS ] [ DRP ] SINO ] CADA 1 PLAY
 "Alguien tararea en el cuarto de al lado." DECIR
@@ -41,4 +41,4 @@ voz FOC 0 24 [ AMP ] HACIA
 caja-musica FOC 0.7 FDBK 0 30 [ AMP ] HACIA
 "Queda la cajita, cada vez más lejos. Que descanses." DECIR
 
-PARAR 0 TPLAY
+PARAR 0 PLAYT

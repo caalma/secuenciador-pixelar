@@ -121,6 +121,7 @@ SequencerView.prototype.setId = function (id) {
 
 SequencerView.prototype.markDirty = function () {
   this.dirty = true;
+  RenderLoop.pedir();
 };
 
 SequencerView.prototype.updateStepDurationFromCycle = function () {
@@ -317,7 +318,9 @@ SequencerView.prototype._buildDOM = function (state) {
   var canvasDiv = this._el('div', 'lienzo');
   this.canvas = document.createElement('canvas');
   canvasDiv.appendChild(this.canvas);
-  this.ctx = this.canvas.getContext('2d', { willReadFrequently: true });
+  this.ctx = this.canvas.getContext('2d');
+  // si el navegador pierde el lienzo, se repinta entero
+  this.canvas.addEventListener('contextrestored', function () { self.forma = null; self.markDirty(); });
 
   this.tag = this._el('div', 'tag');
   this.tag.appendChild(this._el('i', 'dot'));
@@ -617,8 +620,12 @@ SequencerView.prototype.render = function () {
 
   var ctx = this.ctx;
 
-  ctx.fillStyle = '#000';
-  ctx.fillRect(0, 0, displayWidth, displayHeight);
+  // solo se repintan las celdas que cambiaron
+  var forma = w + 'x' + h + 'x' + z;
+  if (forma !== this.forma) {
+    this.forma = forma;
+    this.pintado = new Int16Array(w * h).fill(-1);
+  }
 
   var playing = seq.isPlaying;
   var activeIndex = seq.cabeza ? seq.activeIndex : -1;
@@ -629,13 +636,12 @@ SequencerView.prototype.render = function () {
       var idx = y * w + x;
       var gray = grid.get(idx);
 
-      if (playing && idx === activeIndex) {
-        ctx.fillStyle = '#0f0';
-      } else if (!playing && idx === currentIndex) {
-        ctx.fillStyle = '#06f';
-      } else {
-        ctx.fillStyle = 'rgb(' + gray + ',' + gray + ',' + gray + ')';
-      }
+      // 0..255 gris, 256 cabeza sonando, 257 cabeza detenida
+      var color = playing && idx === activeIndex ? 256 : !playing && idx === currentIndex ? 257 : gray;
+      if (this.pintado[idx] === color) continue;
+      this.pintado[idx] = color;
+
+      ctx.fillStyle = color === 256 ? '#0f0' : color === 257 ? '#06f' : 'rgb(' + gray + ',' + gray + ',' + gray + ')';
 
       ctx.fillRect(x * z, y * z, z, z);
     }

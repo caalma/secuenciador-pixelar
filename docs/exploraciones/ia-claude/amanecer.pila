@@ -34,14 +34,14 @@ venteveo NVO 24x1 MAT 3.6 CICLO triangle ONDA 2000 FREC 25 FADE 0.55 AMP 0.2 PAN
     "2,0,1,0,-1,-2,-4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0" canta ] CADA  1 PLAY
 "¡Bien-te-veo! Me dan ganas de contestarle que yo no." DECIR
 
-tero NVO 32x1 MAT 4.8 CICLO sawtooth ONDA 2400 FREC 20 FADE 0.18 AMP -0.8 PAN bp FILTRO 2300 CUT 2 Q
+tero NVO 32x1 MAT 4.8 CICLO sawtooth ONDA 2400 FREC 20 FADE 0.18 AMP -0.8 PAN bp FLTR 2300 CUT 2 Q
 "255,180,0,255,180,0,255,220,0,255,220,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0" DATOS
 1 [ "2400,1700,0,2400,1700,0,2700,1900,0,2700,1900,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
     "-3,-2,0,-3,-2,0,-4,-3,0,-4,-3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0" canta ] CADA  1 PLAY
 "El tero grita. Algo se le acercó demasiado; yo me quedo quieto." DECIR
 
 chimango NVO 24x1 MAT 7.2 CICLO sawtooth ONDA 1900 FREC 40 FADE 0.2 AMP 0.8 PAN
-lp FILTRO 2600 CUT 4 Q 0.4 TIME 0.35 FDBK 0.3 MIX
+lp FLTR 2600 CUT 4 Q 0.4 TIME 0.35 FDBK 0.3 MIX
 "200,255,230,150,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0" DATOS
 1 [ "1900,1600,1350,1100,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
     "-3,-3,-4,-5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0" canta ] CADA  1 PLAY
@@ -53,5 +53,5 @@ chimango FOC 0 8 [ AMP ] HACIA
 venteveo FOC 0 12 [ AMP ] HACIA
 "Calienta el sol y se van callando. Quedan los chiquitos." DECIR
 
-PARAR 0 TPLAY
+PARAR 0 PLAYT
 "Listo. Ahora escuchá los de verdad." DECIR

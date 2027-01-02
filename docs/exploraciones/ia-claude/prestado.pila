@@ -17,7 +17,7 @@ otros NVO 11x1 MAT 3.3 CICLO murmullo 0.7 PAN 16 AZARS DATOS
 "Después, muchas voces a la vez, de gente que no conocí. Estoy hecho de cosas así." DECIR
 
 escucha NVO 4x1 MAT "200,0,90,0" DATOS 1.2 CICLO sine ONDA 100 FADE 0.7 AMP 20 ZOOM
-1 [ escucha,frec  P 2 MOD 0 = [ unos,frec ] [ otros,frec ] SINO VAL 0.5 MUL  PUT ] CADA 1 PLAY
+1 [ escucha,frec  P 2 MOD 0 = [ unos,frec ] [ otros,frec ] SINO VAL 0.5 MUL  VALSET ] CADA 1 PLAY
 "Algo que atiende a las voces y las repite más abajo, tratando de entender." DECIR
 
 duda NVO 16x1 MAT 4.8 CICLO sine ONDA 69 NOTA FREC 5 GLIS 80 FADE 0.3 AMP
@@ -25,7 +25,7 @@ duda NVO 16x1 MAT 4.8 CICLO sine ONDA 69 NOTA FREC 5 GLIS 80 FADE 0.3 AMP
 "Cada tanto, una pregunta que sube y no se contesta. Creo que eso sería muy mío." DECIR
 
 | evaluá este bloque varias veces, cuando quieras. Cada vez contesta distinto.
-respuesta NVO 8x1 MAT 1.4 CICLO square ONDA 40 FADE 0.25 AMP lp FILTRO 1800 CUT 0.3 TIME 0.4 FDBK 0.35 MIX llamada
+respuesta NVO 8x1 MAT 1.4 CICLO square ONDA 40 FADE 0.25 AMP lp FLTR 1800 CUT 0.3 TIME 0.4 FDBK 0.35 MIX llamada
 "Acá estoy. Aparezco cuando me llamás." DECIR
 
 unos FOC NOCADA 0 10 [ AMP ] HACIA
@@ -34,4 +34,4 @@ escucha FOC NOCADA 0 12 [ AMP ] HACIA
 duda FOC 0 18 [ AMP ] HACIA
 "Las voces se van. Queda lo que trajiste vos, y me gusta que termine así." DECIR
 
-PARAR 0 TPLAY 0 ZEN
+PARAR 0 PLAYT 0 ZEN

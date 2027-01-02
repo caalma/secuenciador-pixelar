@@ -1,0 +1,43 @@
+| MÉDANO · un montón de arena que se ordena solo y se derrumba cuando quiere
+|- Cada celda guarda granos: más clara, más llena. Con cuatro, se derrumba
+   y le da uno a cada vecina, que puede derrumbarse a su vez. Lo que cae
+   por el borde se pierde. Nadie decide el tamaño de las avalanchas.
+   Alt+Shift+Enter una vez. ■ la detiene. -|
+
+| las leyes
+: h "medano,datos," SWP , ;
+: m@ "mem,datos," SWP , VAL ;
+: m! "mem,datos," SWP , SWP VALSET ;
+: fila DUP 12 MOD RES 12 DIV ;
+: encola 1 m@ "cola,datos," SWP , OVR 1 SUM VALSET DRP  1 m@ 1 SUM 256 MOD 1 m! ;
+: saca 0 m@ "cola,datos," SWP , VAL 1 RES  0 m@ 1 SUM 256 MOD 0 m! ;
+: grano DUP h VAL 40 SUM SWP DUP h ROT VALSET  DUP h VAL 160 = [ encola ] [ DRP ] SINO ;
+: fuera "abismo,datos,0" 255 VALSET ;
+: oeste DUP 12 MOD 0 > [ DUP 1 RES grano ] [ fuera ] SINO ;
+: este DUP 12 MOD 11 < [ DUP 1 SUM grano ] [ fuera ] SINO ;
+: norte DUP 11 > [ DUP 12 RES grano ] [ fuera ] SINO ;
+: sur DUP 132 < [ DUP 12 SUM grano ] [ fuera ] SINO ;
+| cada derrumbe canta según dónde ocurre
+: canta DUP DUP 12 MOD SWP fila SUM 2 DIV
+  "cae,frec" "147,165,196,220,247,294,330,392,440,494,587,659" ROT ELEG VALSET
+  DUP 12 MOD 14 MUL 77 RES 100 DIV "cae,pan" SWP VALSET
+  "cae,datos,0" 255 VALSET ;
+: derrumbe canta  DUP h DUP VAL 160 RES VALSET
+  oeste este norte sur
+  2 m@ 1 SUM 2 m!
+  DUP h VAL 159 > [ encola ] [ DRP ] SINO ;
+: recuento 2 m@ 3 m@ > [ 2 m@ 3 m!  "la avalancha más grande hasta ahora: " 2 m@ , " derrumbes" , DECIR ] SI  0 2 m! ;
+: llueve recuento  "arena,datos,0" 90 VALSET  "arena,cut" 1500 6000 AZAR VALSET  0 143 AZAR grano ;
+: turno "cae,datos,0" 0 VALSET  "arena,datos,0" 0 VALSET  "abismo,datos,0" 0 VALSET
+  0 m@ 1 m@ = [ llueve ] [ saca derrumbe ] SINO ;
+
+| el paisaje
+PARAR DELT 0 SYNC 1 RELOJ 0.7 VOL
+cae NVO 1x1 MAT "0" DATOS triangle ONDA 0.18 CICLO 0.02 ATQ 0.9 CAI 0.45 AMP 0.27 TIME 0.45 FDBK 0.3 MIX 0.5 SALA 4 COLA 0 CTRL 1 PLAY
+arena NVO 1x1 MAT "0" DATOS white ONDA 0.18 CICLO 0.01 ATQ 0.2 CAI 0.12 AMP bp FLTR 3000 CUT 4 Q 0.3 SALA 0 CTRL 1 PLAY
+abismo NVO 1x1 MAT "0" DATOS sine ONDA 55 FREC 0.18 CICLO 0.05 ATQ 1 CAI 0.5 AMP 0.6 SALA 6 COLA 0 CTRL 1 PLAY
+mem NVO 4x1 MAT "0" DATOS 1 MUTE 0 CTRL 6 ZOOM
+cola NVO 16x16 MAT "0" DATOS 1 MUTE 0 CTRL 3 ZOOM
+medano NVO 12x12 MAT "80,40,80,120,0,0,120,120,0,80,120,0,120,40,0,0,80,80,0,40,0,120,80,0,120,120,0,40,120,120,120,0,120,120,80,0,40,0,120,120,40,80,80,40,120,0,120,80,120,120,120,40,0,120,120,120,40,80,0,120,120,0,120,0,120,40,80,120,120,80,120,80,80,120,80,80,80,40,120,40,120,120,40,0,120,80,120,80,80,120,80,80,120,0,0,120,80,40,120,80,40,80,80,0,120,0,120,120,120,120,120,80,80,120,80,120,80,120,120,80,0,120,0,80,80,120,120,0,0,120,120,80,120,120,120,120,80,80,120,80,120,80,0,80" DATOS 2.16 CICLO 1 MUTE 0 CAB 0 CTRL 28 ZOOM
+1 [ turno ] viento CADA 1 PLAY
+"Cae el primer grano." DECIR

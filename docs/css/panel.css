@@ -22,6 +22,7 @@ body.con-dock { padding-right: calc(var(--dock) + 16px); }
 #panel-codigo dt { color: var(--accent); cursor: pointer; }
 #panel-codigo dd { color: var(--muted); }
 #panel-codigo pre { flex: none; min-height: 2.4em; max-height: 140px; overflow: auto; color: var(--muted); white-space: pre-wrap; padding: 4px 8px; }
+#panel-codigo pre.con-error { border: 1px dashed #f00; }
 .id-input { position: absolute; top: -9px; right: -6px; width: 7ch; height: 20px; z-index: 20; text-align: center; font-size: 11px; background: var(--panel-2); color: var(--accent); border: 1px solid var(--border-soft); border-radius: 999px; }
 .id-input.vivo { border-color: var(--accent); background: #1c2741; }
 .grp-canvas { min-width: 48px; min-height: 40px; }

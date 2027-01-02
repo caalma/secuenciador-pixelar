@@ -37,7 +37,7 @@ vm.usar({
       if (s.isPlaying) copia.start();
       if (vm.objetivo) vm.objetivo = copia;
     },
-    LC: m => { PanelCodigo.reemplazar('',''); },
+    _LC: () => escribir('_LC', null),
     RECNAME: m => {
       const n = String(m.pop()).trim().replace(/[\\/:*?"<>|]+/g, '-').replace(/\.wav$/i, '');
       Recorder.filename = (n || 'registro') + '.wav';
@@ -52,6 +52,6 @@ vm.usar({
     PRJNAME: 'a →  Setea el nombre del proyecto con el TOS',
     COPY: 'original nueva →  duplica una pista con otro nombre',
     RECNAME: 'a →  nombre del archivo WAV que graba REC',
-    LC: 'Limpia/borra todo el código del panel PilaCode'
+    _LC: 'borra todo el código del panel (Ctrl+Z lo recupera)'
   }
 });

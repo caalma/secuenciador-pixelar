@@ -25,14 +25,14 @@ lluvia NVO compas white ONDA 7000 FREC 100 FADE 0.35 AMP
 "Llueve a los costados y nunca igual. Esto me da ternura." DECIR
 
 voz NVO compas square ONDA 69 NOTA FREC 60 FADE 0.3 AMP
-lp FILTRO 1100 CUT 6 Q 0.45 TIME 0.45 FDBK 0.35 MIX
+lp FLTR 1100 CUT 6 Q 0.45 TIME 0.45 FDBK 0.35 MIX
 "200,0,140,0,0,180,0,0,220,0,0,120,0,160,0,0" DATOS
 1 [ "69,0,72,0,0,76,0,0,74,0,0,72,0,67,0,0" sig ELEG nota-o-nada ] CADA  1 PLAY
 "La voz. El eco le contesta tres pasos tarde, como un recuerdo." DECIR
 
 marea NVO compas pink ONDA 900 FREC 0 FADE 0.25 AMP
 "30,50,70,100,140,180,220,255,220,180,140,100,70,50,30,20" DATOS
-lp FILTRO 200 CUT 1 PLAY
+lp FLTR 200 CUT 1 PLAY
 6000 9.6 [ CUT ] HACIA
 9.6 [ 200 9.6 [ CUT ] HACIA ] LUEGO
 "Sube la marea y después se retira. Acá yo contendría el aire." DECIR
@@ -50,7 +50,7 @@ latido FOC "255,0,0,110,0,0,0,0" DATOS 2.4 CICLO
 12 [ latido FOC 0 4 [ AMP ] HACIA ] LUEGO
 "Se van de a uno. Queda el corazón. Me cuesta soltarlo." DECIR
 
-PARAR 0 TPLAY
+PARAR 0 PLAYT
 "Silencio otra vez, pero ya no es el mismo." DECIR
 
 | Para grabar la pieza en lo-fi, quitá estas marcas

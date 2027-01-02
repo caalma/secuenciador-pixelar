@@ -74,6 +74,7 @@ Maquina.prototype.pasos = function* (tokens, nivel = 0) {
     try {
       if (this.usuario.has(t)) yield* this.tarea(this.usuario.get(t), nivel + 1);
       else if (this.palabras.has(t)) {
+        this.previo = tokens[i - 1];
         // una palabra que ejecuta código o espera devuelve un generador
         const r = this.palabras.get(t)(this);
         if (r && typeof r.next === 'function') yield* r;
@@ -89,8 +90,16 @@ Maquina.prototype.tarea = function* (tokens, nivel = 0) {
   try { yield* this.pasos(tokens, nivel); }
   catch (e) { if (!e.salir) throw e; }
 };
+// nombres anteriores, para avisar al ejecutar código viejo
+const RENOMBRADAS = { GET: '_GET', GETT: '_GETT', LIBINC: '_LIBINC', LC: '_LC', TPLAY: 'PLAYT', TCTRL: 'CTRLA', CLEART: 'CLRAUDT',
+  CLEAR: 'CLRAUD', LIMPIAR: 'CLRGRI', NO: 'LNOT', Y: 'LAND', O: 'LOR', 'T=': ',=', 'T#': ',#', PUT: 'VALSET', FILTRO: 'FLTR' };
 // algo en MAYÚSCULAS que no es palabra suele ser un error de tipeo: se avisa una vez
 Maquina.prototype.avisar = function (t) {
+  if (RENOMBRADAS[t] && !this.avisadas.has(t)) {
+    this.avisadas.add(t);
+    this.aviso('⚠ ' + t + ' ahora es ' + RENOMBRADAS[t] + ' (queda como texto; ver utils/renombrar.py)');
+    return;
+  }
   if (!/^[A-ZÁÉÍÓÚÑ_]{2,}[0-9]*$/.test(t) || this.avisadas.has(t)) return;
   this.avisadas.add(t);
   this.aviso('⚠ ' + t + ': no es una palabra conocida (queda como texto)');

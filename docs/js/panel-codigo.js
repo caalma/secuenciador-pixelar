@@ -25,6 +25,9 @@ const PanelCodigo = {
     area.addEventListener('input', () => this.guardar());
     area.addEventListener('input', () => this.sugerir(area, salida));
     vm.decir = t => { salida.textContent = t; };
+    // borde rojo mientras el registro muestra un error (las líneas de error empiezan con ✗)
+    new MutationObserver(() => salida.classList.toggle('con-error', /^✗/m.test(salida.textContent)))
+      .observe(salida, { childList: true, characterData: true, subtree: true });
     vm.insertar = [];
     caja.addEventListener('click', e => this.accion(e.target.closest('button')?.dataset.a));
     caja.addEventListener('keydown', e => {
@@ -197,54 +200,90 @@ const PanelCodigo = {
     if (a === 'stop') return vm.eval('PARAR');
     if (a === 'ins') return Editor.alternarModo();
     this.rango = null;
-    const codigo = { all: this.area.value, blk: this.bloque(), get: 'GET' }[a];
+    const codigo = { all: this.area.value, blk: this.bloque(), get: '_GET' }[a];
     const rango = a === 'all' ? [0, this.area.value.length] : a === 'blk' ? this.rango : null;
-    vm.insertar = [];
-    vm.enLinea = [];
+    vm.pedidos = [];
+    this.ultimoRango = rango;
     vm.mensajes = [];
     vm.decir('');
     const error = vm.eval(codigo);
-    if (vm.enLinea.length) this.insertarEnLinea(vm.enLinea.join(' '), rango);
-    if (vm.insertar.length) this.insertar(vm.insertar.join('\n\n'), a !== 'get');
     if (error) vm.decir(['✗ ' + error, ...vm.mensajes].join('\n'));
     else vm.decir(vm.mensajes.join('\n') || (vm.pendiente ? '' : 'ok  [' + vm.pila.join(' ') + ']'));
     vm.mensajes = null;
     this.area.focus();
-    if (rango) Editor.pulso(rango[0], rango[1], !error);
+    // si hay que escribir, el texto cambia y el destello ya no coincidiría
+    if (vm.pedidos.length) this.escribirPedidos(vm.pedidos, rango);
+    else if (rango) Editor.pulso(rango[0], rango[1], !error);
   },
 
-  // _IDS: inserta en la misma línea, en el cursor, y borra la palabra que lo pidió.
-  // Se busca en lo ejecutado: la que toca el cursor, si no la anterior más cercana, si no la siguiente.
-  insertarEnLinea(texto, rango) {
-    const t = this.area, v = t.value, [a, b] = rango || [0, v.length];
-    let ini = t.selectionStart, fin = t.selectionEnd;
-    // las comillas y los comentarios son un solo token: un _IDS ahí adentro no cuenta
-    const hay = [...v.slice(a, b).matchAll(Resaltado.RE)].filter(x => x[0] === '_IDS').map(x => a + x.index);
-    const antes = hay.filter(i => i <= ini).pop(), i = antes ?? hay[0];
-    if (i !== undefined) {
-      const j = i + '_IDS'.length;
-      if (antes !== undefined && /^[ \t]*$/.test(v.slice(j, ini))) { ini = i; fin = j; }
-      else {
-        t.setRangeText('', i, j);
-        if (i < ini) { ini -= j - i; fin -= j - i; }
+  // Palabras "_": borran la palabra (y el valor que usaron) y escriben en una línea nueva
+  // después de la línea del cursor. Con rango null (Alt+G) solo escriben.
+  escribirPedidos(pedidos, rango) {
+    const t = this.area, v = t.value;
+    const nuevo = pedidos.map(p => p.texto).filter(x => x !== null).join('\n');
+    let cursor = t.selectionStart, salida = '';
+
+    if (!pedidos.some(p => p.palabra === '_LC')) {
+      // tokens con su posición, sin comentarios; lo que está dentro de ": ... ;" no se toca
+      const tokens = [];
+      let enDef = false;
+      for (const x of v.matchAll(Resaltado.RE)) {
+        const s = x[0];
+        if (!s.trim() || s.startsWith('|')) continue;
+        if (s === ':' || s === '::') enDef = true;
+        tokens.push({ s, i: x.index, fin: x.index + s.length, enDef });
+        if (s === ';') enDef = false;
       }
+      const [a, b] = rango || [0, 0], borrar = [], usadas = new Set();
+      for (const p of pedidos) {
+        const k = tokens.findIndex((x, n) => !usadas.has(n) && !x.enDef && x.s === p.palabra && x.i >= a && x.fin <= b);
+        if (k < 0) continue; // vino de una palabra definida o de un texto: solo se escribe
+        usadas.add(k);
+        borrar.push([tokens[p.usa && k ? k - 1 : k].i, tokens[k].fin]);
+      }
+
+      // se rearma el texto línea por línea; las que quedan vacías por el borrado se quitan
+      let pos = 0, lineaCursor = -1;
+      const lineas = v.split('\n').map((linea, n) => {
+        const ini = pos, fin = pos + linea.length;
+        pos = fin + 1;
+        if (cursor >= ini && cursor <= fin) lineaCursor = n;
+        let queda = '', desde = ini, toco = false;
+        for (const [i, j] of borrar.slice().sort((x, y) => x[0] - y[0])) {
+          if (j <= ini || i >= fin) continue;
+          queda += v.slice(desde, Math.max(desde, i));
+          desde = Math.min(fin, j);
+          toco = true;
+        }
+        queda += v.slice(desde, fin);
+        return { texto: toco ? queda.replace(/[ \t]+$/, '') : queda, vacia: toco && !queda.trim() };
+      });
+
+      const partes = [];
+      lineas.forEach((l, n) => {
+        if (n === lineaCursor && nuevo) {
+          if (l.texto.trim()) partes.push(l.texto);
+          partes.push(nuevo);
+          cursor = partes.join('\n').length;
+        } else if (!l.vacia) partes.push(l.texto);
+      });
+      salida = partes.join('\n');
+      if (!nuevo) cursor = Math.min(cursor, salida.length);
+    } else {
+      salida = nuevo;
+      cursor = salida.length;
     }
-    t.setRangeText(texto, ini, fin, 'end');
+
+    // con execCommand, Ctrl+Z deshace el cambio
+    if (this.caja.classList.contains('hidden')) this.alternar();
+    t.focus();
+    t.select();
+    if (!salida) t.ownerDocument.execCommand?.('delete');
+    else t.ownerDocument.execCommand?.('insertText', false, salida);
+    if (t.value !== salida) t.value = salida;
+    t.setSelectionRange(cursor, cursor);
     this.guardar();
   },
-
-  // inserta en el cursor; si justo antes está la palabra GET/GETT, la reemplaza
-  insertar(texto, reemplazar) {
-    const t = this.area, fin = t.selectionEnd;
-    let ini = t.selectionStart;
-    const m = reemplazar && t.value.slice(0, ini).match(/(?:GETT?|LIBLS|"[^"\n]*"[ \t]+LIBINC)[ \t]*$/);
-    if (m) ini -= m[0].length;
-    const antes = ini > 0 && t.value[ini - 1] !== '\n' ? '\n' : '';
-    const despues = t.value[fin] && t.value[fin] !== '\n' ? '\n' : '';
-    t.setRangeText(antes + texto + despues, ini, fin, 'end');
-    this.guardar();
-  },
-
 
   modo(m) {
     this.volver();

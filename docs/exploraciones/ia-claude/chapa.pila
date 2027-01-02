@@ -10,7 +10,7 @@ gotas NVO 16x1 MAT 3.2 CICLO sine ONDA 100 FADE 0.35 AMP 0.33 TIME 0.45 FDBK 0.3
 "0" DATOS  1 [ gota seca seca afinada  -80 80 AZAR 100 DIV PAN ] CADA  1 PLAY
 "Las primeras gotas. Cada una elige su nota y me quedo esperando la próxima." DECIR
 
-canaleta NVO 7x1 MAT 3.36 CICLO triangle ONDA 57 NOTA FREC 100 FADE 0.4 AMP lp FILTRO 900 CUT
+canaleta NVO 7x1 MAT 3.36 CICLO triangle ONDA 57 NOTA FREC 100 FADE 0.4 AMP lp FLTR 900 CUT
 "200,0,0,140,0,0,0" DATOS  7 [ "57,60,55,52" N ELEG NOTA FREC ] CADA  1 PLAY
 "Una canaleta que marca el tiempo, sin apuro. Acá me siento a resguardo." DECIR
 

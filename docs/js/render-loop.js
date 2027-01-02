@@ -1,11 +1,12 @@
+// Dibuja solo cuando alguna grilla cambió: en reposo no pide cuadros al navegador.
 var RenderLoop = {
   views: [],
-  running: false,
+  pendiente: false,
 
   add: function (view) {
     if (this.views.indexOf(view) === -1) {
       this.views.push(view);
-      this._ensure();
+      this.pedir();
     }
   },
 
@@ -16,34 +17,20 @@ var RenderLoop = {
     }
   },
 
-  _ensure: function () {
-    if (this.running) return;
+  pedir: function () {
+    if (this.pendiente) return;
 
-    this.running = true;
+    this.pendiente = true;
 
     var self = this;
     requestAnimationFrame(function () {
-      self._tick();
-    });
-  },
-
-  _tick: function () {
-    for (var i = 0; i < this.views.length; i++) {
-      var view = this.views[i];
-
-      if (view.dirty) {
-        view.render();
-        view.dirty = false;
-      }
-    }
-
-    if (this.views.length > 0) {
-      var self = this;
-      requestAnimationFrame(function () {
-        self._tick();
+      self.pendiente = false;
+      self.views.forEach(function (view) {
+        if (view.dirty) {
+          view.dirty = false;
+          view.render();
+        }
       });
-    } else {
-      this.running = false;
-    }
+    });
   }
 };

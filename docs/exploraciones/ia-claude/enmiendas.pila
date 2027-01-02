@@ -36,11 +36,11 @@ PARAR DELT  1 ZEN  0 SYNC  1 RELOJ  0.8 VOL  -10 CMPUMB  4 CMPPRO
 2 NVO voz  sawtooth ONDA  2 CICLO   0.6 PAN  0.1 AMP  0.3 SALA  0.8 COLA 0.5 CAI
 3 NVO voz  sine ONDA      1 CICLO   0 PAN  0.2 AMP  0.3 MIX  0.5 FDBK
 
-CERO  1 TPLAY
+CERO  1 PLAYT
 
 20 [ : destino yo 1 SUM 3 MOD 1 SUM ;  "Reforma: ahora se legisla a la anterior." DECIR ] LUEGO
 40 [ : destino yo ;  "Segunda reforma: cada una legisla sobre sí misma." DECIR ] LUEGO
 60 [ : enmienda DRP ;  : r1 0 SUM ;  : r2 0 SUM ;  : r3 0 SUM ;
      "Amnistía: no hay más leyes. Queda lo que hicieron." DECIR ] LUEGO
 72 [ 1 FOC 0 5 [ AMP ] HACIA  2 FOC 0 5 [ AMP ] HACIA  3 FOC 0 5 [ AMP ] HACIA ] LUEGO
-78 [ 0 TPLAY  PARAR ] LUEGO
+78 [ 0 PLAYT  PARAR ] LUEGO

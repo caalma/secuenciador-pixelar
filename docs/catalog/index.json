@@ -238,6 +238,13 @@
   "ruta": "exploraciones/ia-claude/marea.json"
  },
  {
+  "titulo": "Médano",
+  "descripcion": "un montón de arena que se ordena solo y se derrumba cuando quiere",
+  "tipo": "pila",
+  "grupo": "ia-claude",
+  "ruta": "exploraciones/ia-claude/medano.pila"
+ },
+ {
   "titulo": "Núcleo",
   "descripcion": "pensando en que te gusta Melodicore.",
   "tipo": "pila",

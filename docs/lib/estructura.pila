@@ -7,4 +7,4 @@
 
 | deja todo como para empezar de cero (borra pistas y código)
 :: RESET   | deja todo en cero: pistas, código y ajustes
-  DELT PARAR LC  "nuevo" nombrar  ambiente ;
+  DELT PARAR _LC  "nuevo" nombrar  ambiente ;

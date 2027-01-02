@@ -32,23 +32,22 @@ function TrackFX() {
 
   this.saturador = ctx.createWaveShaper();
   this.saturador.oversample = '2x';
-  this.input.connect(this.saturador);
-  this.saturador.connect(this.filter);
+  this.filter.frequency.value = 20000;
+  this.filter.Q.value = 0.0001;
 
-  this.filter.connect(this.dry);
+  // solo se conecta lo que se usa; ver _cablear y despertar
+  this.satActiva = false;
+  this.mezcla = 0;
+  this.tiempoEco = 0.25;
+  this.realimentacion = 0.3;
+  this.hasta = 0;
+  this.despierta = false;
   this.dry.connect(this.sum);
-
-  this.filter.connect(this.delay);
-  this.delay.connect(this.wet);
   this.wet.connect(this.sum);
-
-  this.delay.connect(this.feedback);
-  this.feedback.connect(this.delay);
 
   this.sum.connect(this.muteSolo);
   this.muteSolo.connect(this.panner);
   this.panner.connect(this.output);
-  this.output.connect(AudioEngine.bus);
 
   this.setFilterMode('off');
   this.setCutoff(1000);
@@ -58,10 +57,83 @@ function TrackFX() {
   this.setMix(0);
   this.setPan(0);
   this.setAudible(true);
+  this._cablear();
 }
 
 TrackFX.prototype._time = function () {
   return AudioEngine.ctx ? AudioEngine.ctx.currentTime : 0;
+};
+
+// input → [saturador] → [filtro] → directo  (y, si hay mezcla, → eco)
+TrackFX.prototype._cablear = function () {
+  if (!this.input) return;
+
+  var sat = this.satActiva, filtro = this.mode !== 'off', eco = this.mezcla > 0 || !!this.apagandoEco;
+  var forma = [sat, filtro, eco].join();
+  if (forma === this.forma) return;
+
+  var habiaEco = this.conEco;
+  this.forma = forma;
+  this.conEco = eco;
+
+  this.input.disconnect();
+  this.saturador.disconnect();
+  this.filter.disconnect();
+
+  // un eco que vuelve a conectarse empieza vacío, sin repeticiones viejas
+  if (!eco || !habiaEco) {
+    this.delay.disconnect();
+    this.feedback.disconnect();
+  }
+  if (eco && !habiaEco) {
+    var ctx = AudioEngine.ctx;
+    this.delay = ctx.createDelay(2.0);
+    this.feedback = ctx.createGain();
+    this.delay.delayTime.value = this.tiempoEco;
+    this.feedback.gain.value = this.realimentacion;
+    this.delay.connect(this.wet);
+    this.delay.connect(this.feedback);
+    this.feedback.connect(this.delay);
+  }
+
+  var salida = this.input;
+  if (sat) { salida.connect(this.saturador); salida = this.saturador; }
+  if (filtro) { salida.connect(this.filter); salida = this.filter; }
+  salida.connect(this.dry);
+  if (eco) salida.connect(this.delay);
+};
+
+// La cadena de la pista solo se procesa mientras suena algo: una pista quieta no gasta CPU.
+TrackFX.prototype.despertar = function (hasta) {
+  if (!this.output) return;
+
+  this.hasta = Math.max(this.hasta, hasta);
+  if (!this.despierta) {
+    this.despierta = true;
+    this.output.connect(AudioEngine.bus);
+    if (this.envio) this.output.connect(this.envio);
+  }
+  if (!this.sueno) this._vigilar();
+};
+
+// cuánto siguen sonando las repeticiones del eco (hasta caer 60 dB)
+TrackFX.prototype._resto = function () {
+  if (!this.conEco) return 0.5;
+  var fb = this.realimentacion;
+  return 0.5 + this.tiempoEco * (1 + (fb > 0.001 ? Math.log(0.001) / Math.log(fb) : 0));
+};
+
+TrackFX.prototype._vigilar = function () {
+  var self = this;
+  var falta = this.hasta + this._resto() - this._time();
+
+  if (falta <= 0) {
+    this.sueno = null;
+    this.despierta = false;
+    this.output.disconnect();
+    return;
+  }
+  this.sueno = setTimeout(function () { self._vigilar(); }, falta * 1000 + 100);
 };
 
 TrackFX.prototype.setFilterMode = function (mode) {
@@ -75,14 +147,9 @@ TrackFX.prototype.setFilterMode = function (mode) {
     this.filter.type = 'highpass';
   } else if (mode === 'bp') {
     this.filter.type = 'bandpass';
-  } else {
-    this.filter.type = 'allpass';
   }
 
-  if (mode === 'off') {
-    this.filter.frequency.setTargetAtTime(20000, this._time(), 0.01);
-    this.filter.Q.setTargetAtTime(0.0001, this._time(), 0.01);
-  }
+  this._cablear();
 };
 
 TrackFX.prototype.setCutoff = function (v) {
@@ -108,21 +175,15 @@ TrackFX.prototype.setQ = function (v) {
 TrackFX.prototype.setDelayTime = function (v) {
   if (!this.delay) return;
 
-  this.delay.delayTime.setTargetAtTime(
-    clamp(v, 0.01, 1.8),
-    this._time(),
-    0.01
-  );
+  this.tiempoEco = clamp(v, 0.01, 1.8);
+  this.delay.delayTime.setTargetAtTime(this.tiempoEco, this._time(), 0.01);
 };
 
 TrackFX.prototype.setFeedback = function (v) {
   if (!this.feedback) return;
 
-  this.feedback.gain.setTargetAtTime(
-    clamp(v, 0, 0.95),
-    this._time(),
-    0.01
-  );
+  this.realimentacion = clamp(v, 0, 0.95);
+  this.feedback.gain.setTargetAtTime(this.realimentacion, this._time(), 0.01);
 };
 
 TrackFX.prototype.setMix = function (v) {
@@ -130,8 +191,23 @@ TrackFX.prototype.setMix = function (v) {
 
   v = clamp(v, 0, 1);
 
+  var antes = this.mezcla;
+  this.mezcla = v;
+  clearTimeout(this.apagandoEco);
+  this.apagandoEco = null;
+
+  // al bajar a 0 se desconecta recién cuando terminó el fundido, para que no haga click
+  if (!v && antes) {
+    var self = this;
+    this.apagandoEco = setTimeout(function () {
+      self.apagandoEco = null;
+      self._cablear();
+    }, 150);
+  }
+
   this.dry.gain.setTargetAtTime(1 - v, this._time(), 0.01);
   this.wet.gain.setTargetAtTime(v, this._time(), 0.01);
+  this._cablear();
 };
 
 TrackFX.prototype.setPan = function (v) {
@@ -159,8 +235,12 @@ TrackFX.prototype.setAudible = function (audible) {
 };
 
 TrackFX.prototype.dispose = function () {
+  clearTimeout(this.sueno);
+  clearTimeout(this.apagandoEco);
   var nodes = [
     this.input,
+    this.saturador,
+    this.envio,
     this.filter,
     this.delay,
     this.feedback,

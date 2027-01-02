@@ -13,10 +13,10 @@
 : siete "Se desarma, capa por capa." DECIR  contra FOC 0 12 [ AMP ] HACIA  granos FOC 0 18 [ AMP ] HACIA  pulso FOC 0 24 [ AMP ] HACIA  bajo FOC 0 30 [ AMP ] HACIA ;
 : ocho nucleo FOC triangle ONDA 900 15 [ CUT ] HACIA  halo FOC 0 20 [ AMP ] HACIA  "Queda el núcleo. Dormí bien." DECIR ;
 : nueve nucleo FOC 0 14 [ AMP ] HACIA ;
-: fin 0 TPLAY ;
+: fin 0 PLAYT ;
 PARAR DELT 1 SYNC 0.7 VOL
 
-nucleo NVO 16x1 MAT 2.56 CICLO square ONDA 69 NOTA FREC 40 FADE 0 AMP lp FILTRO 900 CUT 4 Q 0.48 TIME 0.45 FDBK 0.3 MIX
+nucleo NVO 16x1 MAT 2.56 CICLO square ONDA 69 NOTA FREC 40 FADE 0 AMP lp FLTR 900 CUT 4 Q 0.48 TIME 0.45 FDBK 0.3 MIX
 "230,120,170,0,210,110,0,160,230,0,170,120,0,200,130,0" DATOS
 1 [ "69,72,76,0,74,72,0,67,69,0,76,79,0,74,72,0" toca ] CADA
 bajo NVO 16x1 MAT 2.56 CICLO sine ONDA 45 NOTA FREC 70 FADE 0 AMP "255,0,0,0,0,0,180,0,220,0,0,0,0,0,0,0" DATOS
@@ -28,6 +28,6 @@ granos NVO 16x1 MAT 2.56 CICLO white ONDA 6000 FREC 100 FADE 0 AMP "0,0,90,0,200
 contra NVO 16x1 MAT 2.56 CICLO triangle ONDA 81 NOTA FREC 50 FADE 0 AMP -0.6 PAN 0.32 TIME 0.5 FDBK 0.4 MIX
 "0,0,0,180,0,0,150,0,0,0,0,160,0,0,0,190" DATOS
 1 [ "0,0,0,81,0,0,79,0,0,0,0,84,0,0,0,76" toca ] CADA
-1 TPLAY CERO
+1 PLAYT CERO
 uno  20 [ dos ] LUEGO  45 [ tres ] LUEGO  80 [ cuatro ] LUEGO  125 [ cinco ] LUEGO  145 [ seis ] LUEGO
 175 [ siete ] LUEGO  205 [ ocho ] LUEGO  230 [ nueve ] LUEGO  246 [ fin ] LUEGO

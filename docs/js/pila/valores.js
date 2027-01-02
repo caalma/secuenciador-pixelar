@@ -1,4 +1,4 @@
-// VAL y PUT: leer y escribir cualquier valor de cualquier pista con una ruta
+// VAL y VALSET: leer y escribir cualquier valor de cualquier pista con una ruta
 //   pista,parametro        1,pan   melodia,onda   ave1.frec
 //   pista,datos,indice     bombo,datos,3   (índice desde 0, como PIX)
 //   parametro              frec   (la pista en foco)
@@ -60,7 +60,8 @@
     // acepta el nombre de la palabra (frec, amp, onda) o el del archivo JSON (freq, vol, wave)
     const buscar = nombre => {
         const n = nombre.toLowerCase();
-        return Params.find(p => p.palabra.toLowerCase() === n || p.clave.toLowerCase() === n) || (n in EXTRAS ? n : null);
+        const alias = n === 'filtro' ? 'fltr' : n; // el filtro se sigue pudiendo nombrar así en las rutas
+        return Params.find(p => p.palabra.toLowerCase() === alias || p.clave.toLowerCase() === alias) || (n in EXTRAS ? n : null);
     };
 
     function ruta(texto) {
@@ -82,15 +83,23 @@
         nombre: 'valores',
         palabras: {
             ENV: m => {
-                const k = String(m.pop()), f = ENVIRONMENT[k];
+                const k = String(m.pop()), f = ENVIRONMENT[k.toLowerCase()];
                 if (!f) throw new Error('valor de entorno desconocido: ' + k);
-                m.push(f());
+                m.push(f() ?? '');
+            },
+            ENVSET: m => {
+                const valor = m.pop(), k = String(m.pop());
+                const n = k.toLowerCase();
+                if (!ENVIRONMENT[n]) throw new Error('valor de entorno desconocido: ' + k);
+                // cada valor de entorno se escribe con la palabra del mismo nombre
+                m.push(valor);
+                m.palabras.get(n.toUpperCase())(m);
             },
             VAL: m => {
                 const { pista, param, indice } = ruta(m.pop());
                 m.push(typeof param === 'string' ? EXTRAS[param](pista, indice) : leerParam(pista.view, param));
             },
-            PUT: m => {
+            VALSET: m => {
                 const valor = m.pop(), { pista, param, indice } = ruta(m.pop());
                 if (param === 'p') throw new Error('p es de solo lectura');
                 // se reutiliza la palabra de siempre, apuntando un momento a esa pista
@@ -116,7 +125,8 @@
         ayuda: {
             ENV: 'parámetro → valor   Devuelve valores de entorno. Ej: vol ENV · cmpumb ENV · reloj ENV ',
             VAL: 'ruta → valor   Ej: 1,pan VAL · bombo,datos,3 VAL · melodia,onda VAL · frec VAL',
-            PUT: 'ruta valor →   Ej: bombo,amp 0.9 PUT',
+            VALSET: 'ruta valor →   Ej: bombo,amp 0.9 VALSET',
+            ENVSET: 'nombre valor →   escribe un valor de entorno:  vol 0.5 ENVSET',
             ',': 'a b → ab   une dos valores:  hola " " , "mundo" , DECIR',
             SPLIT: 'texto corte →  partes:  2x6 x SPLIT  deja  2 6',
             COL: 'n →  cambia las columnas · ruta id,col', FIL: 'n →  cambia las filas · ruta id,fil'

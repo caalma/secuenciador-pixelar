@@ -38,7 +38,7 @@ const Params = [
   { grupo: 'sonido', clave: 'pos', atajo: 'j', palabra: 'INI', etiqueta: 'INICIO', ctl: 'posSlider', min: -1, max: 1, step: 0.01, def: -1,
     fmt: v => v < 0 ? 'sigue' : fmtPct(v), ayuda: 'solo audios: -1 sigue · 0..1 punto de arranque' },
     /* Panel FX */
-  { grupo: 'fx', clave: 'filterMode', atajo: 'i', palabra: 'FILTRO', etiqueta: 'FILTRO', ctl: 'filterSelect', def: 'off', opciones: () => FILTER_OPTIONS,
+  { grupo: 'fx', clave: 'filterMode', atajo: 'i', palabra: 'FLTR', etiqueta: 'FILTRO', ctl: 'filterSelect', def: 'off', opciones: () => FILTER_OPTIONS,
     aplicar: (vista, v) => {
       const fx = vista.sequencer.fx;
       fx.setFilterMode(v);

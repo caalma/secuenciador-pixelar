@@ -19,7 +19,7 @@ DELT PARAR  1 ZEN  -20 CMPUMB  10 CMPPRO  1 RELOJ
 1 [ P id VAL .datos. proxPix , , VAL altA PIX  ] pi CADA
 
 | Control de finalización
-60 [ 0 TPLAY  0 ZEN ] LUEGO
+60 [ 0 PLAYT  0 ZEN ] LUEGO
 
 | Primer copia
 espera

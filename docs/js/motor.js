@@ -96,7 +96,7 @@ TrackFX.prototype.setReverb = function (v) {
   if (!this.envio) {
     this.envio = AudioEngine.ctx.createGain();
     this.envio.gain.value = 0;
-    this.output.connect(this.envio);
+    if (this.despierta) this.output.connect(this.envio);
     this.cola = this.cola || 2.5;
     this.conectarSala();
   }

@@ -51,8 +51,6 @@ Sequencer.prototype.playStep = function (index, cuando) {
   if (index < 0 || index >= this.getTotal()) return;
 
   AudioEngine.resume();
-  if (!cuando) this._killCurrent(); // con reloj de audio cada voz termina sola
-
   var gray = this.grid.get(index);
   var volume = Math.max(gray / 255, 0.0001);
 
@@ -117,6 +115,15 @@ Sequencer.prototype.playStep = function (index, cuando) {
     altura.setValueAtTime(altura.value, now);
     altura.exponentialRampToValueAtTime(altura.value * Math.pow(2, glis / 12), stepEnd);
   }
+
+  this.fx.despertar(stepEnd);
+
+  // cada voz termina sola y ahí se suelta, sin esperar al recolector del navegador
+  src.nodo.onended = function () {
+    src.nodo.disconnect();
+    src.out.disconnect();
+    gain.disconnect();
+  };
 
   src.start(now);
   src.stop(stepEnd);

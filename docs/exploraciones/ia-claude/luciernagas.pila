@@ -17,8 +17,8 @@ PARAR DELT  0 SYNC  1 RELOJ  0.8 VOL  -18 CMPUMB  3 CMPPRO  1 ZEN
 0 =F
 
 : pos    "mem,datos," SWP , VAL ;
-: pinta  J 1 SUM ",datos," , X ,  OVR PUT  "mirador,datos," J 16 MUL X SUM ,  SWP PUT ;
-: guarda "mem,datos," J , X PUT ;
+: pinta  J 1 SUM ",datos," , X ,  OVR VALSET  "mirador,datos," J 16 MUL X SUM ,  SWP VALSET ;
+: guarda "mem,datos," J , X VALSET ;
 : mueve  J pos =X  0 pinta  X D SUM 16 SUM 16 MOD =X  255 pinta  guarda ;
 
 | dos leyes. δ = cuántos pasos le faltan a la otra  →  cuánto se corre
@@ -29,7 +29,7 @@ PARAR DELT  0 SYNC  1 RELOJ  0.8 VOL  -18 CMPUMB  3 CMPPRO  1 ZEN
 : ganas  0 3 AZAR 0 = ;              | no siempre prestan atención
 
 : otras  DUP =J
-         J 1 SUM id VAL <>  ganas Y
+         J 1 SUM id VAL <>  ganas LAND
          [ J pos P RES 16 SUM 16 MOD ley =D  D 0 <> [ mueve ] SI ] SI
          1 SUM DUP 8 < [ otras ] SI ;
 : mira   id VAL 1 RES pos P = [ 0 otras DRP ] SI ;
@@ -38,18 +38,18 @@ PARAR DELT  0 SYNC  1 RELOJ  0.8 VOL  -18 CMPUMB  3 CMPPRO  1 ZEN
 : suma-luz  DUP pos 1 SWP SHL  ROT OR  SWP 1 SUM  DUP 8 < [ suma-luz ] SI ;
 : observa
   0 0 suma-luz DRP =M
-  F 0 =  M M 1 RES AND 0 =  Y
+  F 0 =  M M 1 RES AND 0 =  LAND
     [ 1 =F  "Coro: las ocho a la vez." DECIR
       8 [ ": ley separarse ;" EJEC  ": ganas 1 ;" EJEC  2 =F
           "Misma vida, ley contraria: ahora se esquivan." DECIR ] LUEGO ] SI
-  F 2 =  M 21845 =  M 43690 =  O  Y
+  F 2 =  M 21845 =  M 43690 =  LOR  LAND
     [ 3 =F  "Melodía: cada una encontró su lugar." DECIR
-      16 [ "mirador,play" 0 PUT  0 TPLAY  PARAR ] LUEGO ] SI ;
+      16 [ "mirador,play" 0 VALSET  0 PLAYT  PARAR ] LUEGO ] SI ;
 
-mem NVO  8x1 MAT LIMPIAR  1 MUTE  0 CTRL
-mirador NVO  16x8 MAT LIMPIAR  2 CICLO  1 MUTE  22 ZOOM  0 CTRL
+mem NVO  8x1 MAT CLRGRI  1 MUTE  0 CTRL
+mirador NVO  16x8 MAT CLRGRI  2 CICLO  1 MUTE  22 ZOOM  0 CTRL
 
-: nace   NVO  16x1 MAT LIMPIAR  2 CICLO  triangle ONDA  0.01 ATQ  0.9 CAI
+: nace   NVO  16x1 MAT CLRGRI  2 CICLO  triangle ONDA  0.01 ATQ  0.9 CAI
          0.4 SALA  3 COLA  0.22 AMP  4 ZOOM  0 CTRL  1 [ mira ] vida CADA ;
 1 nace 57 NOTA FREC -0.8 PAN    2 nace 60 NOTA FREC -0.55 PAN
 3 nace 62 NOTA FREC -0.3 PAN    4 nace 64 NOTA FREC -0.1 PAN
@@ -60,5 +60,5 @@ mirador NVO  16x8 MAT LIMPIAR  2 CICLO  1 MUTE  22 ZOOM  0 CTRL
 0 siembra DRP
 
 mirador FOC  16 [ observa ] ojo CADA
-CERO 1 TPLAY
+CERO 1 PLAYT
 "Ocho luciérnagas, cada una a su tiempo." DECIR

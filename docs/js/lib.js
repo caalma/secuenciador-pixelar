@@ -80,14 +80,15 @@ vm.usar({
   nombre: 'librerias',
   palabras: {
     LIB: m => cargarLib(m, String(m.pop())),
-    LIBLS: m => { m.insertar.push('"' + [...m.libs.keys()].join(',') + '"'); },
-    LIBINC: m => { m.insertar.push(leerLib(String(m.pop()).replace(/\.pila$/i, '')).trimEnd()); },
+    LIBLS: m => m.push([...m.libs.keys()].join(',')),
+    _LIBLS: m => escribir('_LIBLS', texto([...m.libs.keys()].join(','))),
+    _LIBINC: m => escribir('_LIBINC', leerLib(String(m.pop()).replace(/\.pila$/i, '')).trimEnd(), 1),
     LIBRESET: m => quitarLibs(m)
   },
   ayuda: {
     LIB: '"nombre" →  carga lib/nombre.pila (una sola vez; requiere servidor)',
-    LIBLS: 'inserta las librerías cargadas, en un texto separado por comas',
-    LIBINC: '"nombre" →  inserta en el código el contenido de la librería',
+    LIBLS: '→ "a,b"  librerías cargadas', _LIBLS: 'escribe en el código las librerías cargadas',
+    _LIBINC: '"nombre" →  escribe en el código el contenido de la librería',
     LIBRESET: 'olvida las librerías cargadas y sus palabras',
     '::': ':: NOMBRE | ayuda  ... ;  →  define una palabra pública y la suma a la ayuda'
   }

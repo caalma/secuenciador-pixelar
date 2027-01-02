@@ -53,25 +53,25 @@ Es el mismo criterio con el que avisa el intérprete."
      ;; pila
      "DUP" "DRP" "SWP" "ROT" "OVR"
      ;; cuentas, comparaciones y lógica
-     "SUM" "RES" "MUL" "DIV" "MOD" "=" "<>" "<" ">" "<=" ">=" "Y" "O" "NO"
+     "SUM" "RES" "MUL" "DIV" "MOD" "=" "<>" "<" ">" "<=" ">=" "LAND" "LOR" "LNOT"
      "AND" "OR" "XOR" "NAND" "NOT" "SHL" "SHR"
      "FSIN" "FCOS" "FTAN" "FLOG" "FEXP" "FPOW" "FROOT" "FABS"
      ;; datos y valores
-     "AZAR" "AZARS" "ELEG" "NOTA" "," "SPLIT" "VAL" "PUT" "ENV" "P" "N" "POS" "DECIR")
+     "AZAR" "AZARS" "ELEG" "NOTA" "," "SPLIT" "VAL" "VALSET" "ENVSET" "ENV" "P" "N" "POS" "DECIR")
     (font-lock-type-face
      ;; parámetros de la pista
      "ZOOM" "GRIS" "PINCEL" "ONDA" "FREC" "GLIS" "CICLO" "FADE" "ATQ" "CAI" "AMP"
-     "PAN" "INI" "FILTRO" "CUT" "Q" "TIME" "FDBK" "MIX" "SALA" "COLA" "SAT")
+     "PAN" "INI" "FLTR" "CUT" "Q" "TIME" "FDBK" "MIX" "SALA" "COLA" "SAT")
     (font-lock-function-name-face
      ;; acciones sobre pistas
      "NVO" "FOC" "DEL" "DELT" "ID" "COPY" "MOV" "MAT" "COL" "FIL" "DATOS" "PIX"
-     "LIMPIAR" "RELLENAR" "ROTAR" "PLAY" "STOP" "REV" "MUTE" "SOLO" "CTRL" "TCTRL"
-     "CAB" "TPLAY" "CERO" "IDS" "_IDS")
+     "CLRGRI" "RELLENAR" "ROTAR" "PLAY" "STOP" "REV" "MUTE" "SOLO" "CTRL" "CTRLT" "CTRLA"
+     "CAB" "PLAYT" "CERO" "IDS" "_IDS")
     (font-lock-preprocessor-face
      ;; global, audios, proyecto e interfaz
      "LIB" "VOL" "SYNC" "RELOJ" "CMPUMB" "CMPPRO" "REC" "RATE" "RECNAME"
-     "CARGAR" "SLURP" "SLURPLIST" "BANCO" "CLEAR" "CLEART" "AUDIOS"
-     "GET" "GETT" "LC" "AYU" "ZEN" "MENUG" "MENUC"
+     "CARGAR" "SLURP" "SLURPLIST" "BANCO" "CLRAUD" "CLRAUDT" "AUDIOS"
+     "_GET" "_GETT" "_LC" "AYU" "ZEN" "MENUG" "MENUC"
      "PRJLOAD" "PRJNAME" "CODLOAD" "CODNAME"
      ;; apariencia
      "TEMA" "APARIENCIA" "TONO" "SATURA" "FONDO" "TEXTO" "ACENTO" "ACENTOS"

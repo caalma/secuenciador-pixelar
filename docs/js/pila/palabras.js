@@ -7,6 +7,20 @@ const foco = () => {
 };
 const porId = id => App.sequencers.findIndex(s => s.id === String(id));
 const bool = m => m.num() !== 0;
+const esLiteral = t => t !== undefined && t !== ']' && !vm.palabras.has(t) && !vm.usuario.has(t);
+// Nombre de pista opcional: se toma de la pila si es una pista que existe. Si justo antes de la
+// palabra se escribió un texto que no lo es, es un error; si no, vale la pista en foco.
+function pistaOpcional(m) {
+  const previo = m.previo; // se lee antes: foco() y pop no lo cambian
+  if (m.pila.length) {
+    const i = porId(m.pila[m.pila.length - 1]);
+    if (i >= 0) { m.pop(); return { pista: App.sequencers[i], usa: 1 }; }
+    if (esLiteral(previo)) throw new Error('no existe la pista ' + String(m.pop()).replace(/^"|"$/g, ''));
+  }
+  return { pista: foco(), usa: 0 };
+}
+// las palabras que empiezan con "_" anotan qué escribir; el panel lo hace al terminar
+const escribir = (palabra, texto, usa = 0) => (vm.pedidos = vm.pedidos || []).push({ palabra, texto, usa });
 const opcion = (m, lista) => {
   const v = String(m.pop()).toLowerCase();
   if (!lista.some(o => o.value === v)) throw new Error('opciones: ' + lista.map(o => o.value).join(' '));
@@ -65,6 +79,8 @@ function codigoDe(s) {
 }
 
 // palabras de los selectores: validan la opción y aplican su efecto solo si cambia
+function ponerControles(ver, s) { if (s.view.abierta() !== ver) s.view.toggleControls(); }
+
 function elegir(m, clave) {
   const p = Params.find(x => x.clave === clave), vista = foco().view;
   const v = opcion(m, p.opciones()), antes = vista[p.ctl].value;
@@ -86,7 +102,7 @@ vm.usar({
       if (i >= 0) App.setFocused(i); else App.addSequencer({ id }, false);
       if (vm.objetivo) vm.objetivo = App.sequencers[porId(id)];
     },
-    DEL: () => App.removeSequencer(foco()),
+    DEL: m => App.removeSequencer(pistaOpcional(m).pista),
     DELT: () => App.clearAll(),
     ID: m => foco().view.setId(String(m.pop())),
     MAT: m => {
@@ -103,25 +119,24 @@ vm.usar({
       const v = m.num(), i = m.num(), s = foco();
       s.grid.set(i, clamp(v, 0, 255)); s.view.markDirty();
     },
-    LIMPIAR: () => foco().view.clearBtn.click(),
+    CLRGRI: () => foco().view.clearBtn.click(),
     RELLENAR: () => foco().view.fillBtn.click(),
     ROTAR: m => {
       const s = foco(), t = s.getTotal(), k = ((Math.round(m.num()) % t) + t) % t, d = s.grid.toJSON();
       poner(s, d.map((_, i) => d[(i - k + t) % t]));
     },
     ONDA: m => elegir(m, 'wave'),
-    FILTRO: m => elegir(m, 'filterMode'),
     CARGAR: () => Muestras.elegir(),
     SLURP: m => { Muestras.desdeUrl(String(m.pop())); },
-    CLEAR: m => {
+    CLRAUD: m => {
       const n = String(m.pop()).toLowerCase();
       if (!Muestras.es(n)) throw new Error('no hay un audio llamado ' + n);
       Muestras.borrar([n]);
     },
-    CLEART: () => { Muestras.borrar(WAVE_OPTIONS.filter(o => o.muestra).map(o => o.value)); },
+    CLRAUDT: () => { Muestras.borrar(WAVE_OPTIONS.filter(o => o.muestra).map(o => o.value)); },
     ZEN: m => Zen.poner(bool(m)),
-    AUDIOS: () => { const t = [...Muestras.buffers.keys()].join('  ') || 'no hay audios cargados'; vm.mensajes ? vm.mensajes.push(t) : vm.decir(t); },
-    FILTRO: m => {
+    AUDIOS: m => m.push([...Muestras.buffers.keys()].join(',')),
+    FLTR: m => {
       const s = foco(), v = opcion(m, FILTER_OPTIONS);
       s.view.filterSelect.value = v;
       s.fx.setFilterMode(v);
@@ -132,46 +147,53 @@ vm.usar({
     REV: m => { const v = bool(m), s = foco(); if (s.isReversed !== v) s.toggleReverse(); },
     MUTE: m => foco().setMute(bool(m)),
     SOLO: m => foco().setSolo(bool(m)),
-    CTRL: m => { const v = bool(m), w = foco().view; if (w.abierta() !== v) w.toggleControls(); },
-    TCTRL: () => foco().view.toggleControls(),
+    CTRL: m => ponerControles(bool(m), foco()),
+    CTRLT: m => { const v = bool(m); App.sequencers.forEach(s => ponerControles(v, s)); },
+    CTRLA: () => foco().view.toggleControls(),
     CAB: m => foco().setCabeza(bool(m)),
     IDS: m => m.push(idsPistas()),
     _IDS: () => {
       const ids = idsPistas();
       // con espacios u otros separadores (o sin pistas) va entre comillas, para que siga siendo un solo texto
-      (vm.enLinea = vm.enLinea || []).push(!ids || /[\s\[\]|]/.test(ids) ? texto(ids) : ids);
+      escribir('_IDS', !ids || /[\s\[\]|]/.test(ids) ? texto(ids) : ids);
     },
-    GET: () => { vm.insertar.push(codigoDe(foco())); },
-    GETT: () => { vm.insertar.push(codigoCompleto()); }
+    _GET: m => { const { pista, usa } = pistaOpcional(m); escribir('_GET', codigoDe(pista), usa); },
+    _GETT: () => escribir('_GETT', codigoCompleto())
   },
   ayuda: {
     FOC: 'id →  enfoca la pista', NVO: 'id →  crea la pista (o la enfoca si ya existe)',
-    DEL: 'borra la pista enfocada', DELT: 'borra todas', ID: 'id →  renombra',
+    DEL: '[nombre] →  borra esa pista, o la enfocada', DELT: 'borra todas', ID: 'id →  renombra',
     MAT: 'WxH →  redimensiona (conserva los píxeles en orden)', DATOS: '"0,255,22" →  patrón (se repite hasta llenar)', PIX: 'índice gris →',
-    LIMPIAR: 'matriz a negro', RELLENAR: 'matriz con GRIS', ROTAR: 'n →  desplaza el patrón',
+    CLRGRI: 'matriz a negro', RELLENAR: 'matriz con GRIS', ROTAR: 'n →  desplaza el patrón',
     ONDA: WAVE_OPTIONS.map(o => o.value).join('|') + ' o nombre de audio →',
     ZEN: '1|0 →  modo zen (también Alt+Z)',
-    SLURP: '"url" →  carga un audio desde la red', CLEAR: 'nombre →  borra un audio', CLEART: 'borra todos los audios',
-    CARGAR: 'elige audios del disco (también botón Audio)', AUDIOS: 'lista los audios cargados', FILTRO: 'off|lp|hp|bp →',
+    SLURP: '"url" →  carga un audio desde la red', CLRAUD: 'nombre →  borra un audio', CLRAUDT: 'borra todos los audios',
+    CARGAR: 'elige audios del disco (también botón Audio)', AUDIOS: '→ "a,b"  audios cargados', FLTR: 'off|lp|hp|bp →  filtro',
     PLAY: '1|0 →', STOP: 'detiene', REV: '1|0 →  1 recorre la grilla al revés (del último píxel al primero)', MUTE: '1|0 →', SOLO: '1|0 →',
-    CTRL: '1|0 →  muestra/oculta controles', TCTRL: 'conmuta controles',
+    CTRL: '1|0 →  muestra/oculta controles', CTRLT: '1|0 →  controles de todas las pistas', CTRLA: 'alterna los controles de la pista',
     CAB: '1|0 →  muestra/oculta la cabeza lectora',
-    IDS: '→ "a,b,c"  nombres de las pistas, en su orden', _IDS: 'escribe los nombres de las pistas en el cursor y borra _IDS',
-    GET: 'inserta el código de la pista enfocada', GETT: 'inserta todo: palabras definidas, ajustes globales y pistas'
+    IDS: '→ "a,b,c"  nombres de las pistas, en su orden', _IDS: 'escribe los nombres de las pistas en el código',
+    _GET: '[nombre] →  escribe el código de esa pista, o de la enfocada', _GETT: 'escribe todo: palabras definidas, ajustes globales y pistas'
   }
 });
+
+const divisor = m => {
+  const b = m.num();
+  if (b === 0) throw new Error('no se puede dividir por cero');
+  return b;
+};
 
 vm.usar({
   nombre: 'globales',
   palabras: {
     VOL: m => App.globalVolSlider.setValue(m.num(), true),
     SYNC: m => { const v = bool(m), c = document.getElementById('sync-switch'); if (c.checked !== v) c.click(); },
-    TPLAY: m => { const v = bool(m); App.sequencers.forEach(s => v ? s.start() : s.pause()); },
+    PLAYT: m => { const v = bool(m); App.sequencers.forEach(s => v ? s.start() : s.pause()); },
     CERO: () => App.alignAllToZero(),
     SUM: m => { const b = m.num(); m.push(m.num() + b); },
     RES: m => { const b = m.num(); m.push(m.num() - b); },
     MUL: m => { const b = m.num(); m.push(m.num() * b); },
-    DIV: m => { const b = m.num(); m.push(m.num() / b); },
+    DIV: m => { const b = divisor(m); m.push(m.num() / b); },
     DUP: m => { const a = m.pop(); m.push(a); m.push(a); },
     ROT: m => { const c = m.pop(), b = m.pop(), a = m.pop(); m.push(b); m.push(c); m.push(a); },
     OVR: m => { const b = m.pop(), a = m.pop(); m.push(a); m.push(b); m.push(a); },
@@ -179,12 +201,12 @@ vm.usar({
     SWP: m => { const b = m.pop(), a = m.pop(); m.push(b); m.push(a); },
     AZAR: m => { const b = m.num(), a = m.num(); m.push(Math.floor(a + Math.random() * (b - a + 1))); },
     AZARS: m => { const n = clamp(m.num(), 1, 10000); m.push(Array.from({ length: n }, () => Math.random() < 0.5 ? 0 : Math.floor(Math.random() * 256)).join(',')); },
-    AYU: () => PanelCodigo.verAyuda(true),
+    AYU: m => PanelCodigo.verAyuda(bool(m)),
     REC: m => { if (bool(m) !== Recorder.recording) document.getElementById('rec-btn').click(); }
   },
   ayuda: {
-    VOL: 'n →  volumen general 0..1', SYNC: '1|0 →  con 1 reinicia todas juntas, ahora y al agregar o quitar pistas, para que queden alineadas', TPLAY: '1|0 →  todas las pistas',
-    CERO: 'alinea todas al inicio', REC: '1 graba, 0 detiene y descarga', AYU: 'abre esta ayuda',
+    VOL: 'n →  volumen general 0..1', SYNC: '1|0 →  con 1 reinicia todas juntas, ahora y al agregar o quitar pistas, para que queden alineadas', PLAYT: '1|0 →  todas las pistas',
+    CERO: 'alinea todas al inicio', REC: '1 graba, 0 detiene y descarga', AYU: '1|0 →  abre o cierra esta ayuda',
     SUM: 'a b → a+b', RES: 'a b → a−b', MUL: 'a b → a×b', DIV: 'a b → a÷b',
     DUP: 'a → a a', DRP: 'a →', SWP: 'a b → b a', AZAR: 'min max → n', AZARS: 'n →  patrón al azar',
     ROT: 'a b c → b c a', OVR: 'a b → a b a',
@@ -228,11 +250,11 @@ vm.usar({
     '=': comparar((a, b) => a === b), '<>': comparar((a, b) => a !== b),
     '<': comparar((a, b) => a < b), '>': comparar((a, b) => a > b),
     '<=': comparar((a, b) => a <= b), '>=': comparar((a, b) => a >= b),
-    MOD: m => { const b = m.num(), a = m.num(); m.push(a % b); },
-    Y: comparar((a, b) => a && b), O: comparar((a, b) => a || b),
-    NO: m => m.push(+!m.num()),
-    'T=': m => { const b = String(m.pop()), a = String(m.pop()); m.push(a === b ? 1 : 0); },
-    'T#': m => { m.push([...String(m.pop())].length); },
+    MOD: m => { const b = divisor(m); m.push(m.num() % b); },
+    LAND: comparar((a, b) => a && b), LOR: comparar((a, b) => a || b),
+    LNOT: m => m.push(+!m.num()),
+    ',=': m => { const b = String(m.pop()), a = String(m.pop()); m.push(a === b ? 1 : 0); },
+    ',#': m => { m.push([...String(m.pop())].length); },
     SI: m => { const b = m.bloque(); if (bool(m)) return m.pasos(b, 1); },
     SINO: m => { const no = m.bloque(), si = m.bloque(); return m.pasos(bool(m) ? si : no, 1); },
     // n [ ... ] nombre CADA   (sin nombre usa "cada")
@@ -299,9 +321,10 @@ vm.usar({
   },
   ayuda: {
     P: '→ n  paso actual de la pista (desde 0)',
-    '=': 'a b → 1|0   también <> < > <= >=',
-    'T=': '"a" "b" →  1 si los textos son iguales, 0 si no', 'T#': '"texto" →  cantidad de caracteres',
-    '.': 'sale de la palabra en curso (en un CADA, termina ese turno)', MOD: 'a b → resto', Y: 'a b → 1|0', O: 'a b → 1|0', NO: 'a → 1|0',
+    '=': 'a b → 1 si son iguales (números)', '<>': 'a b → 1 si son distintos', '<': 'a b → 1 si a es menor que b',
+    '>': 'a b → 1 si a es mayor que b', '<=': 'a b → 1 si a es menor o igual que b', '>=': 'a b → 1 si a es mayor o igual que b',
+    ',=': '"a" "b" →  1 si los textos son iguales, 0 si no', ',#': '"texto" →  cantidad de caracteres',
+    '.': 'sale de la palabra en curso (en un CADA, termina ese turno)', MOD: 'a b → resto', LAND: 'a b → 1|0  (y)', LOR: 'a b → 1|0  (o)', LNOT: 'a → 1|0  (no)',
     SI: 'cond [ ... ] →', SINO: 'cond [ si ] [ no ] →',
     CADA: 'n [ ... ] nombre →  repite cada n pasos (varios por pista, uno por nombre)',
     NOCADA: 'nombre →  quita ese CADA', NOCADAT: 'quita todos los CADA de la pista', PARAR: 'quita repeticiones, rampas y esperas',
@@ -325,7 +348,7 @@ const relojes = new Set();
 function ejecutar(s, b, vuelta, c) {
   if (!App.sequencers.includes(s) || (c && c.ocupado)) return;
   const pila = vm.pila;
-  vm.pila = []; vm.objetivo = s; vm.vuelta = vuelta; vm.insertar = [];
+  vm.pila = []; vm.objetivo = s; vm.vuelta = vuelta; vm.pedidos = [];
   const fallo = e => { quitarCada(s); vm.decir('✗ pista ' + s.id + ': ' + e.message); };
   try {
     const tarea = vm.tarea(b), r = tarea.next();

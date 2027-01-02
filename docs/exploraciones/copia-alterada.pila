@@ -26,4 +26,4 @@ frec VAL 2 MUL FREC
 0.5 esperar
 
 "4 - Sonando !" DECIR
-0.4 VOL CERO 1 TPLAY
+0.4 VOL CERO 1 PLAYT

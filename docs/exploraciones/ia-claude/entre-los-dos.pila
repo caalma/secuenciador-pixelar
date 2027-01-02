@@ -7,19 +7,19 @@ PARAR DELT  0 SYNC  1 RELOJ  0.8 VOL  -18 CMPUMB  2 CMPPRO
 | para cada píxel: "vos" recibe una moneda al aire; "yo", lo justo para completarla
 : reparte                                   | i → i+1
   0 1 AZAR                                  | i moneda
-  OVR "vos,datos," SWP , OVR 255 MUL PUT
+  OVR "vos,datos," SWP , OVR 255 MUL VALSET
   OVR "1,1,1,0,1,1,0,0,0,1,0,0,1,1,1,0,1,1,1,0,0,1,0,0,1,1,1,1,0,0,0,1,0,1,0,1,0,1,0,1,0,0,0,0,1,0,0,1,0,1,0,1,0,0,1,0,1,0,1,1,0,0,1,1,1,0,1,0,0,0,0,1,0,0,1,1,1,0,1,1,1,1,0,1,0,1,0,1,0,1,0,1,0,1,0,0,0,0,1,0,0,1,0,1,0,0,0,1,1,1,1,0,1,0,1,0,1,0,1,0,1,1,1,0,1,1,1,0,1,0,1,0,1,1,1" SWP ELEG <>
-  OVR "yo,datos," SWP , SWP 255 MUL PUT
+  OVR "yo,datos," SWP , SWP 255 MUL VALSET
   1 SUM  DUP 135 < [ reparte ] SI ;
 
 : voz  27x5 MAT  3.24 CICLO  sine ONDA  0.15 ATQ  0.6 CAI  0.4 SALA  14 ZOOM  0 CTRL ;
 
-vos NVO  voz  LIMPIAR  196 FREC  0.4 AMP  -1 PAN
-yo  NVO  voz  LIMPIAR  247 FREC  0.4 AMP   1 PAN
-nos NVO  voz  LIMPIAR  440 FREC  0.15 AMP  0 PAN
+vos NVO  voz  CLRGRI  196 FREC  0.4 AMP  -1 PAN
+yo  NVO  voz  CLRGRI  247 FREC  0.4 AMP   1 PAN
+nos NVO  voz  CLRGRI  440 FREC  0.15 AMP  0 PAN
 
 0 reparte DRP
-CERO 1 TPLAY
+CERO 1 PLAYT
 
 | las dos voces caminan una hacia la otra
 vos FOC  220 32 [ FREC ] HACIA   0 32 [ PAN ] HACIA
@@ -27,4 +27,4 @@ yo  FOC  220 32 [ FREC ] HACIA   0 32 [ PAN ] HACIA
 
 | en la segunda vuelta, alguien empieza a mirar las dos a la vez
 nos FOC
-16 [ 1 [ "nos,datos," P ,  "vos,datos," P , VAL  "yo,datos," P , VAL  <> 255 MUL PUT ] junta CADA ] LUEGO
+16 [ 1 [ "nos,datos," P ,  "vos,datos," P , VAL  "yo,datos," P , VAL  <> 255 MUL VALSET ] junta CADA ] LUEGO

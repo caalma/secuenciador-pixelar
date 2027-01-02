@@ -109,6 +109,7 @@ const Muestras = {
     const desde = ini >= 0 ? (ini * buffer.duration) % buffer.duration : (ctx.currentTime * vel) % buffer.duration;
     return {
       out: src,
+      nodo: src,
       start: t => src.start(t, desde),
       stop: t => { try { src.stop(t); } catch {} }
     };

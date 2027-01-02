@@ -7,12 +7,12 @@
 PARAR DELT 0 SYNC 0.7 VOL 1 ZEN
 "Pongo la gota en el vidrio. A simple vista no hay nada." DECIR
 
-agua NVO 16x1 MAT 8 CICLO pink ONDA 500 FREC 100 FADE 0.12 AMP "90,140,110,170" DATOS lp FILTRO 250 CUT 1 PLAY
+agua NVO 16x1 MAT 8 CICLO pink ONDA 500 FREC 100 FADE 0.12 AMP "90,140,110,170" DATOS lp FLTR 250 CUT 1 PLAY
 2500 20 [ CUT ] HACIA
 "Muevo el tornillo del foco. De a poco, el agua deja de ser borrosa." DECIR
 
 ameba NVO 7x7 MAT "0" DATOS 9.1 CICLO sine ONDA 130 FREC 100 FADE 0.7 AMP 4 ZOOM
-0.4 TIME 0.35 FDBK 0.3 MIX ameba,datos,24 255 PUT
+0.4 TIME 0.35 FDBK 0.3 MIX ameba,datos,24 255 VALSET
 1 [ late  "110,130,147,165" 0 3 AZAR ELEG FREC ] CADA 1 PLAY
 26 12 [ ZOOM ] HACIA
 "Una ameba. No tiene forma: la va decidiendo." DECIR
@@ -47,4 +47,4 @@ diatomea FOC 0 25 [ AMP ] HACIA
 oso FOC 0 28 [ AMP ] HACIA
 "La gota se seca. El tardígrado es el último: él puede esperar el agua." DECIR
 
-PARAR 0 TPLAY 0 ZEN
+PARAR 0 PLAYT 0 ZEN

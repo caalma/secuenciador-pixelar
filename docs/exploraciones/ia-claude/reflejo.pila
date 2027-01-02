@@ -4,7 +4,7 @@
 : grado "0,1,-1,0,2,1,0,-2,-1,0,3,1,2,0,-3,-1,0,4,2,1,0" SWP ELEG ;
 : nota 11 SUM escala SWP ELEG NOTA ;
 : cuerda 1x1 MAT "255" DATOS 5.4 CICLO 0.3 ATQ 0.4 CAI 6 COLA 0.45 SALA ;
-: luz N 8 MOD 9 MUL 4 SUM OVR SUM 255 "espejo,datos," ROT , SWP PUT  N 8 MOD 9 MUL 4 SUM SWP RES "espejo,datos," SWP , 110 PUT ;
+: luz N 8 MOD 9 MUL 4 SUM OVR SUM 255 "espejo,datos," ROT , SWP VALSET  N 8 MOD 9 MUL 4 SUM SWP RES "espejo,datos," SWP , 110 VALSET ;
 : entra FOC 12 [ AMP ] HACIA ;
 : sale FOC 0 18 [ AMP ] HACIA ;
 : uno 0.22 gotas entra  "Tres notas que suben. Se quedan ahí, sosteniendo." DECIR ;
@@ -25,5 +25,5 @@ hondo NVO cuerda sine ONDA 0 nota 0.5 MUL FREC 0.8 SALA -0.6 PAN 0 AMP 40 ZOOM
 1 [ N 2 RES grado nota 0.5 MUL FREC ] devuelve CADA
 raiz NVO 1x1 MAT "255" DATOS 10.8 CICLO sine ONDA 43 NOTA FREC 0.05 ATQ 0.6 CAI 0.3 SALA 0 AMP 40 ZOOM
 1 [ "43,43,48,43,50,43" N ELEG NOTA FREC ] apoya CADA
-1 TPLAY CERO
-uno  11 [ dos ] LUEGO  43 [ tres ] LUEGO  97 [ cuatro ] LUEGO  170 [ cinco ] LUEGO  196 [ seis ] LUEGO  232 [ 0 TPLAY 0 ZEN ] LUEGO
+1 PLAYT CERO
+uno  11 [ dos ] LUEGO  43 [ tres ] LUEGO  97 [ cuatro ] LUEGO  170 [ cinco ] LUEGO  196 [ seis ] LUEGO  232 [ 0 PLAYT 0 ZEN ] LUEGO

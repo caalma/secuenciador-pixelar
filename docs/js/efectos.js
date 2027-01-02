@@ -2,11 +2,13 @@
 TrackFX.prototype.setSat = function (v) {
   if (!this.saturador) return;
   v = clamp(v, 0, 1);
-  if (!v) { this.saturador.curve = null; return; }
+  this.satActiva = v > 0;
+  if (!v) { this.saturador.curve = null; this._cablear(); return; }
   // curva tanh: redondea las puntas; la compensación evita que suba demasiado el volumen
   const k = 1 + v * 20, n = 2048, curva = new Float32Array(n), nivel = (1 - 0.45 * v) / Math.tanh(k);
   for (let i = 0; i < n; i++) curva[i] = Math.tanh(k * (2 * i / (n - 1) - 1)) * nivel;
   this.saturador.curve = curva;
+  this._cablear();
 };
 
 const Compresor = {

@@ -42,5 +42,5 @@ canto FOC 0.375 TIME 0.45 FDBK 1 [ "69,72,0,76,74,0,72,0,79,0,76,0,81,0,0,0" toc
 22000 WAIT
 canto sale
 10000 WAIT
-PARAR 0 TPLAY 0 ZEN 1 MENUG "grafito" TEMA
+PARAR 0 PLAYT 0 ZEN 1 MENUG "grafito" TEMA
 "Feliz año, compañero." DECIR

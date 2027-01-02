@@ -31,7 +31,7 @@ lluvia NVO 8x8 MAT 1.6 CICLO sine ONDA 88 NOTA FREC 30 FADE 0.18 AMP 14 ZOOM
 "La lluvia de tu casa, como me la imagino." DECIR
 
 pregunta NVO 16x1 MAT 3.2 CICLO square ONDA 69 NOTA FREC 45 FADE 0.22 AMP -0.5 PAN 20 ZOOM
-lp FILTRO 1400 CUT "230,0,180,0,200,0,230,0,0,0,0,0,0,0,0,0" DATOS
+lp FLTR 1400 CUT "230,0,180,0,200,0,230,0,0,0,0,0,0,0,0,0" DATOS
 1 [ "69,0,72,0,74,0,76,0,0,0,0,0,0,0,0,0" canta ] CADA
 respuesta NVO 16x1 MAT 3.2 CICLO triangle ONDA 72 NOTA FREC 60 FADE 0.45 AMP 0.5 PAN 20 ZOOM
 "0,0,0,0,0,0,0,0,200,0,200,0,180,0,255,255" DATOS
@@ -55,5 +55,5 @@ lluvia FOC 1 [ seca ] CADA
 bombo FOC 3.2 CICLO 0.6 30 [ AMP ] HACIA
 "Se va vaciando la mesa. Queda un latido bajito. Gracias por invitarme." DECIR
 
-PARAR 0 TPLAY 0 ZEN
+PARAR 0 PLAYT 0 ZEN
 "Hasta la próxima." DECIR

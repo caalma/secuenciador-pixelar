@@ -465,5 +465,5 @@
       "zoomManual": false
     }
   ],
-  "codigo": "| Laberinto \n\n1 TPLAY 1 ZEN\n\n1 FOC 1 [ -7 7 AZAR 10 DIV PAN ] pa CADA\n10 [ 0 9 AZAR 0 = [ triangle,sawtooth,square 0 2 AZAR ELEG ONDA ] SI ] on CADA\n\n2 FOC 1 [ -7 7 AZAR 10 DIV PAN ] pa CADA\n4 [ -3 3 AZAR ROTAR ] ro CADA\n \n3 FOC 1 [ ciclo VAL -1 1  AZAR SUM CICLO ] ci  CADA\n1 [ 2,datos,0 VAL 3,frec VAL XOR FREC ] fr  CADA\n5 [ 0 col VAL fil VAL MUL 1 RES AZAR 0 255 AZAR PIX ] fr  CADA"
+  "codigo": "| Laberinto \n\n1 PLAYT 1 ZEN\n\n1 FOC 1 [ -7 7 AZAR 10 DIV PAN ] pa CADA\n10 [ 0 9 AZAR 0 = [ triangle,sawtooth,square 0 2 AZAR ELEG ONDA ] SI ] on CADA\n\n2 FOC 1 [ -7 7 AZAR 10 DIV PAN ] pa CADA\n4 [ -3 3 AZAR ROTAR ] ro CADA\n \n3 FOC 1 [ ciclo VAL -1 1  AZAR SUM CICLO ] ci  CADA\n1 [ 2,datos,0 VAL 3,frec VAL XOR FREC ] fr  CADA\n5 [ 0 col VAL fil VAL MUL 1 RES AZAR 0 255 AZAR PIX ] fr  CADA"
 }

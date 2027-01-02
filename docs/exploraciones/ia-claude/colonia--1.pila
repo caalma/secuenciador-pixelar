@@ -2,7 +2,7 @@
 
 : m "mundo,datos," SWP , ;
 : m@ m VAL ;
-: m! m SWP PUT ;
+: m! m SWP VALSET ;
 | memoria: 0..23 energía · 24 yo · 25 otro · 26 cría · 27..30 padres
 : yo 24 m@ ;  : otro 25 m@ ;  : cria 26 m@ ;
 : org "o" SWP , ;
@@ -10,27 +10,27 @@
 : dado 0 23 AZAR ;
 : vivo m@ 0 > ;
 : suma DUP m@ ROT SUM SWP m! ;
-: revisa DUP vivo NO [ DUP "datos" de "0" PUT  DUP "amp" de 0 PUT ] SI DRP ;
-: cerca yo "frec" de VAL otro "frec" de VAL DIV DUP 0.8 > SWP 1.25 < Y ;
+: revisa DUP vivo LNOT [ DUP "datos" de "0" VALSET  DUP "amp" de 0 VALSET ] SI DRP ;
+: cerca yo "frec" de VAL otro "frec" de VAL DIV DUP 0.8 > SWP 1.25 < LAND ;
 : gana 25 yo suma -40 otro suma ;
 : pierde -40 yo suma 25 otro suma ;
 : lucha yo m@ otro m@ > [ gana ] [ pierde ] SINO otro revisa ;
-: compite dado 25 m!  otro yo <>  otro vivo  Y [ cerca [ lucha ] SI ] SI ;
-: pareja dado DUP vivo NO [ DRP yo ] SI ;
+: compite dado 25 m!  otro yo <>  otro vivo  LAND [ cerca [ lucha ] SI ] SI ;
+: pareja dado DUP vivo LNOT [ DRP yo ] SI ;
 : progenitor 28 0 27 m@ 1 RES AZAR SUM m@ ;
-: hereda DUP progenitor SWP de VAL SWP cria SWP de SWP PUT ;
+: hereda DUP progenitor SWP de VAL SWP cria SWP de SWP VALSET ;
 : genes DUP 9 < [ DUP "datos," SWP , hereda 1 SUM genes ] SI ;
-: muta-ritmo cria "datos," 0 8 AZAR , de "0,0,90,160,255" 0 4 AZAR ELEG PUT ;
-: muta-tono cria "frec" de DUP VAL "0.5,0.75,1,1,1,1,1.125,1.333,1.5,2" 0 9 AZAR ELEG MUL PUT ;
-: grave cria "frec" de VAL 90 < [ cria "frec" de DUP VAL 2 MUL PUT ] SI ;
-: agudo cria "frec" de VAL 1400 > [ cria "frec" de DUP VAL 2 DIV PUT ] SI ;
+: muta-ritmo cria "datos," 0 8 AZAR , de "0,0,90,160,255" 0 4 AZAR ELEG VALSET ;
+: muta-tono cria "frec" de DUP VAL "0.5,0.75,1,1,1,1,1.125,1.333,1.5,2" 0 9 AZAR ELEG MUL VALSET ;
+: grave cria "frec" de VAL 90 < [ cria "frec" de DUP VAL 2 MUL VALSET ] SI ;
+: agudo cria "frec" de VAL 1400 > [ cria "frec" de DUP VAL 2 DIV VALSET ] SI ;
 : nace 1 3 AZAR 27 m!  yo 28 m!  pareja 29 m!  pareja 30 m!
   0 genes DRP muta-ritmo
   "frec" hereda muta-tono grave agudo
   "onda" hereda "atq" hereda "cai" hereda "ciclo" hereda "glis" hereda
-  cria "pan" de -90 90 AZAR 100 DIV PUT  cria "amp" de 0.22 PUT
+  cria "pan" de -90 90 AZAR 100 DIV VALSET  cria "amp" de 0.22 VALSET
   100 cria m!  -90 yo suma ;
-: cria-si yo m@ 160 > [ dado 26 m!  cria vivo NO [ nace ] SI ] SI ;
+: cria-si yo m@ 160 > [ dado 26 m!  cria vivo LNOT [ nace ] SI ] SI ;
 : turno dado 24 m!  yo vivo [ -30 30 AZAR yo suma  compite  yo revisa  yo vivo [ cria-si ] SI ] SI ;
 : cuna DUP 24 < [ DUP org NVO  DUP org FOC 9x1 MAT "0" DATOS 0 AMP 1.6 CICLO 0.05 ATQ 0.5 CAI 3 COLA 0.3 SALA 20 ZOOM 1 PLAY 1 SUM cuna ] SI ;
 "Las leyes están escritas. Todavía no hay nadie." DECIR

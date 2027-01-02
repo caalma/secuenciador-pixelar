@@ -11,14 +11,14 @@ PARAR DELT  0 SYNC  1 RELOJ  0.8 VOL  -18 CMPUMB  3 CMPPRO  "noche" TEMA  1 ZEN
 | la regla. En la pila: lugar (0..5) y fila
 : cruzan  DUP 2 MOD 2 MUL 1 SWP RES SUM ;       | 1-2 3-4 5-6
 : medias  DUP 2 MOD 2 MUL 1 RES SUM ;           | 2-3 4-5
-: puntas-quietas  DUP 0 > OVR 5 < Y [ medias ] SI ;
+: puntas-quietas  DUP 0 > OVR 5 < LAND [ medias ] SI ;
 : dos-quietas     DUP 1 > [ cruzan ] SI ;       | fin de cada guía
 : mueve  SWP OVR 12 MOD  DUP 11 =
          [ DRP dos-quietas ] [ 2 MOD [ puntas-quietas ] [ cruzan ] SINO ] SINO  SWP ;
 
 : golpe  OVR OVR  DUP 6.5 MUL SWP 2 MOD 0.5 MUL RES SUM  255 PIX ;
 : camino golpe mueve 1 SUM  DUP 60 < [ camino ] SI ;
-: campana  13x30 MAT LIMPIAR  0 camino DRP DRP
+: campana  13x30 MAT CLRGRI  0 camino DRP DRP
            2.86 CICLO  sine ONDA  0.01 ATQ  0.9 CAI  0.55 SALA  3.5 COLA  12 ZOOM  0 CTRL ;
 
 | 1 es la aguda, 6 la grave
@@ -33,7 +33,7 @@ PARAR DELT  0 SYNC  1 RELOJ  0.8 VOL  -18 CMPUMB  3 CMPPRO  "noche" TEMA  1 ZEN
 : metal  DUP "t" , OVR OVR COPY  SWP DRP  DUP FOC  DUP ",frec" , VAL 2.4 MUL FREC  DRP  0.07 AMP  0.6 CAI ;
 1 metal  2 metal  3 metal  4 metal  5 metal  6 metal
 
-CERO 1 TPLAY
+CERO 1 PLAYT
 "Suenan las rondas: de aguda a grave. Después empiezan a trenzarse." DECIR
 
 |- Para escuchar (de a una línea, Alt+Enter):
